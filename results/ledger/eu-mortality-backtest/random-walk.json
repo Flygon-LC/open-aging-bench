@@ -1,0 +1,24 @@
+{
+  "task": "eu-mortality-backtest",
+  "slug": "random-walk",
+  "file": "submissions/eu-mortality-backtest/random-walk.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-11-28T19:27:55Z",
+  "commit": "dfada1b55849cd25b6d943dbe24e1c5b650ef5bd",
+  "verdict": "new-best",
+  "score": 0.099758,
+  "perOrigin": {
+    "2008": 0.105232,
+    "2013": 0.093999,
+    "2018": 0.100042
+  },
+  "cells": 31050,
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20",
+  "forecastSha256": "a160aaf2d2db6fd93128825594e3a716a7f2f70a0cadee4b5ae45bceb30ef61c"
+}

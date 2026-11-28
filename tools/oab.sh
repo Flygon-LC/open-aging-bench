@@ -23,17 +23,10 @@ case "${1:-}" in
     echo "ready: $($PY -c 'import numpy,scipy,pandas,sklearn;print("numpy",numpy.__version__,"scipy",scipy.__version__,"pandas",pandas.__version__,"sklearn",sklearn.__version__)')"
     ;;
   tasks)
-    python3 -I -c '
-import json
-lb=json.load(open("results/leaderboard.json"))
-for t in lb["tasks"]:
-    if t["status"]!="open": continue
-    sc=[e for e in t["entries"] if isinstance(e["score"],(int,float))]
-    best=f"best {sc[0][\"score\"]:.6f} ({sc[0][\"slug\"]})" if sc else "no score yet"
-    print(f"{t[\"id\"]:28} {t[\"kind\"]:12} {best}" + (f"  closes {t[\"closes\"]}" if t.get("closes") else ""))
-    print(f"   brief: tasks/{t[\"id\"]}/README.md")'
+    python3 -I tools/tasks.py
     ;;
   new)
+    [ $# -eq 3 ] || { echo "usage: tools/oab.sh new <task> <slug>"; exit 2; }
     task_ok "${2:-}" || { echo "usage: tools/oab.sh new <task> <slug>  (task: a directory in tasks/)"; exit 2; }
     slug_ok "${3:-}" || { echo "slug: 3-60 characters of a-z, 0-9 and -, starting with a letter or digit"; exit 2; }
     f="submissions/$2/$3.py"; [ -e "$f" ] && { echo "$f exists: pick another slug"; exit 2; }
@@ -55,7 +48,7 @@ for t in lb["tasks"]:
     git switch -
     ;;
   note)
-    task_ok "${2:-}" && slug_ok "${3:-}" || { echo "usage: tools/oab.sh note <task> <slug>"; exit 2; }
+    [ $# -eq 3 ] && task_ok "$2" && slug_ok "$3" || { echo "usage: tools/oab.sh note <task> <slug>"; exit 2; }
     f="notes/$2/$3.md"; mkdir -p "notes/$2"; [ -e "$f" ] && { echo "$f exists"; exit 2; }
     printf '# %s\n\nTried:\n\nResult (local verdict and score):\n\nWhy it did not work, or what to try next:\n\nReferences:\n' "$3" > "$f"
     echo "wrote $f: fill it in, then open a pull request with just this file"

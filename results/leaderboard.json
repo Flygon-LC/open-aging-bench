@@ -1,5 +1,5 @@
 {
-  "asOf": null,
+  "asOf": "2026-11-28T19:27:55Z",
   "tasks": [
     {
       "id": "eu-mortality-2025",
@@ -10,7 +10,53 @@
       "closes": "2027-02-28",
       "metric": "mae_log_mx",
       "lowerIsBetter": true,
-      "entries": [],
+      "entries": [
+        {
+          "slug": "age-drift",
+          "file": "submissions/eu-mortality-2025/age-drift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-11-28T19:27:55Z",
+          "verdict": "locked",
+          "score": null,
+          "perOrigin": {
+            "2024": null
+          }
+        },
+        {
+          "slug": "lee-carter",
+          "file": "submissions/eu-mortality-2025/lee-carter.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-11-28T19:27:55Z",
+          "verdict": "locked",
+          "score": null,
+          "perOrigin": {
+            "2024": null
+          }
+        },
+        {
+          "slug": "random-walk",
+          "file": "submissions/eu-mortality-2025/random-walk.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-11-28T19:27:55Z",
+          "verdict": "locked",
+          "score": null,
+          "perOrigin": {
+            "2024": null
+          }
+        }
+      ],
       "best": null,
       "notes": []
     },
@@ -23,8 +69,60 @@
       "closes": null,
       "metric": "mae_log_mx",
       "lowerIsBetter": true,
-      "entries": [],
-      "best": null,
+      "entries": [
+        {
+          "slug": "age-drift",
+          "file": "submissions/eu-mortality-backtest/age-drift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-11-28T19:27:55Z",
+          "verdict": "scored",
+          "score": 0.098903,
+          "perOrigin": {
+            "2008": 0.083977,
+            "2013": 0.086984,
+            "2018": 0.125747
+          }
+        },
+        {
+          "slug": "lee-carter",
+          "file": "submissions/eu-mortality-backtest/lee-carter.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-11-28T19:27:55Z",
+          "verdict": "scored",
+          "score": 0.09926,
+          "perOrigin": {
+            "2008": 0.099298,
+            "2013": 0.084678,
+            "2018": 0.113804
+          }
+        },
+        {
+          "slug": "random-walk",
+          "file": "submissions/eu-mortality-backtest/random-walk.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-11-28T19:27:55Z",
+          "verdict": "new-best",
+          "score": 0.099758,
+          "perOrigin": {
+            "2008": 0.105232,
+            "2013": 0.093999,
+            "2018": 0.100042
+          }
+        }
+      ],
+      "best": "age-drift",
       "notes": []
     }
   ]

@@ -1,0 +1,23 @@
+{
+  "task": "eu-mortality-2025",
+  "slug": "random-walk",
+  "file": "submissions/eu-mortality-2025/random-walk.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-11-28T19:27:55Z",
+  "commit": "dfada1b55849cd25b6d943dbe24e1c5b650ef5bd",
+  "verdict": "locked",
+  "score": null,
+  "perOrigin": {
+    "2024": null
+  },
+  "cells": 0,
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20",
+  "forecastSha256": "016c730f48fe39940ac46801e2195af8d5415f10f0fb095c671cf8baebd78d53",
+  "forecastFile": "results/forecasts/eu-mortality-2025/random-walk.json.gz"
+}

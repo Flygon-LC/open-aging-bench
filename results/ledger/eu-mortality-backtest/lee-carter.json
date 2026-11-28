@@ -1,0 +1,27 @@
+{
+  "task": "eu-mortality-backtest",
+  "slug": "lee-carter",
+  "file": "submissions/eu-mortality-backtest/lee-carter.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-11-28T19:27:55Z",
+  "commit": "dfada1b55849cd25b6d943dbe24e1c5b650ef5bd",
+  "verdict": "scored",
+  "score": 0.09926,
+  "perOrigin": {
+    "2008": 0.099298,
+    "2013": 0.084678,
+    "2018": 0.113804
+  },
+  "cells": 31050,
+  "seconds": 0.05,
+  "bestBefore": {
+    "score": 0.099758,
+    "slug": "random-walk"
+  },
+  "dataSha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20",
+  "forecastSha256": "7814c76240b339982aeb099d3a569a946877800b0e27a1a3fe296397e2e6b4f5"
+}

@@ -37,7 +37,7 @@ def markdown(lb):
         if not t["entries"]:
             out += ["No entries yet.", ""]
             continue
-        out += ["| # | Submission | Score | Result | By | Agent · model | Merged |", "|---|---|---|---|---|---|---|"]
+        out += ["| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |", "|---|---|---|---|---|---|---|"]
         for i, e in enumerate(t["entries"], 1):
             score = f"{e['score']:.6f}" if isinstance(e["score"], (int, float)) else "pending"
             by = f"[{e['handle']}](https://github.com/{e['handle']})" + (" (baseline)" if e["baseline"] else "")
