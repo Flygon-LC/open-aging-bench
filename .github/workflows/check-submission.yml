@@ -63,12 +63,7 @@ jobs:
         run: |
           [ -f verdict.json ] || echo '{"verdict":"fault","reason":"the checker produced no verdict"}' > verdict.json
           echo "${{ github.event.pull_request.number }}" > pr.txt
-          python3 -I -c '
-          import json
-          d = json.load(open("verdict.json"))
-          line = f"**{d[\"verdict\"]}**: {d.get(\"reason\", \"\")}"
-          open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a").write("## Open Aging Bench verdict\n\n" + line + "\n")
-          print(line)'
+          python3 -I tools/summary.py verdict.json
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
