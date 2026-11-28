@@ -1,0 +1,57 @@
+# Trusted stage: runs on main after a person merged a submission. Uses main's checker only. The
+# submission runs again inside the same sandbox container (no network, no token inside it); this job
+# then writes the ledger and the leaderboard and pushes them. Credit: the merged pull request's author.
+name: record
+on:
+  push:
+    branches: [main]
+    paths: ["submissions/**"]
+permissions:
+  contents: write
+  pull-requests: read
+concurrency:
+  group: record
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q --disable-pip-version-check -r requirements.txt
+          docker build -q -t oab-runner:1 -f docker/Dockerfile .
+      - name: Record each submission added by this push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git diff --name-only --diff-filter=A "$BEFORE" "$AFTER" -- 'submissions/*.py' | grep -E '^submissions/[a-z0-9-]+/[a-z0-9][a-z0-9-]{2,59}\.py$' > /tmp/added.txt || true
+          while read -r F; do
+            C=$(git log -1 --format=%H --diff-filter=A -- "$F")
+            # the pull request that brought the file in, and its author (the solver of record)
+            gh api "repos/$REPO/commits/$C/pulls" --jq '[.[] | select(.merged_at != null)][0] // empty' > /tmp/pr.json
+            if [ ! -s /tmp/pr.json ]; then echo "::warning::$F has no merged pull request: not recorded"; continue; fi
+            PR=$(python3 -I -c 'import json;print(json.load(open("/tmp/pr.json"))["number"])')
+            HANDLE=$(python3 -I -c 'import json;print(json.load(open("/tmp/pr.json"))["user"]["login"])')
+            MERGED=$(python3 -I -c 'import json;print(json.load(open("/tmp/pr.json"))["merged_at"])')
+            AGENT=$(python3 -I -c 'import json,re;b=json.load(open("/tmp/pr.json")).get("body") or "";m=re.search(r"^Agent:[ \t]*(.+)$",b,re.M);print(m.group(1).strip() if m else "")')
+            MODEL=$(python3 -I -c 'import json,re;b=json.load(open("/tmp/pr.json")).get("body") or "";m=re.search(r"^Model:[ \t]*(.+)$",b,re.M);print(m.group(1).strip() if m else "")')
+            python3 -I tools/record.py "$F" --handle "$HANDLE" --pr "$PR" --merged-at "$MERGED" --commit "$C" --agent "$AGENT" --model "$MODEL" --sandbox docker || echo "::warning::$F not recorded"
+          done < /tmp/added.txt
+          python3 -I tools/build_results.py
+          if [ -n "$(git status --porcelain results README.md)" ]; then
+            git config user.name "open-aging-bench[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add results README.md
+            git commit -m "chore(results): record $(wc -l < /tmp/added.txt) submission(s)"
+            git push
+          fi

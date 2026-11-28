@@ -1,0 +1,22 @@
+# The checker's own tests, and the generated results must be up to date.
+name: test
+on:
+  pull_request:
+    paths: ["bench/**", "tools/**", "tests/**", "tasks/**", "results/**", "requirements.txt", "README.md"]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q --disable-pip-version-check -r requirements.txt
+      - run: python3 -I -m unittest discover -s tests -t . -v
+      - run: python3 -I tools/build_results.py --check

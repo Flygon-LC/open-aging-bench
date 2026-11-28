@@ -1,0 +1,23 @@
+# Re-score every ledger entry with main's checker and the current snapshot, and report any score that
+# moved or any entry that no longer passes. Run after a snapshot refresh, a pin change or a checker
+# change. Read-only: it reports; a maintainer re-records if needed.
+name: audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q --disable-pip-version-check -r requirements.txt
+          docker build -q -t oab-runner:1 -f docker/Dockerfile .
+      - run: python3 -I tools/audit.py --sandbox docker | tee -a "$GITHUB_STEP_SUMMARY"

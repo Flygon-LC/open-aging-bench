@@ -1,0 +1,68 @@
+{
+  "id": "eu-mortality-2025",
+  "title": "Forecast 2025 European death rates before Eurostat publishes them",
+  "kind": "prospective",
+  "status": "open",
+  "opened": "2026-11-28",
+  "closes": "2027-02-28",
+  "closesRule": "submissions merged after this date (UTC) are not recorded; if Eurostat publishes any 2025 value in demo_mlifetable before then, the task closes the day the snapshot first shows it",
+  "data": "eurostat-mx",
+  "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "EL",
+    "ES",
+    "FI",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "sexes": [
+    "F",
+    "M"
+  ],
+  "inputAges": [
+    0,
+    84
+  ],
+  "scoredAges": [
+    40,
+    84
+  ],
+  "firstYear": 1995,
+  "metric": {
+    "name": "mae_log_mx",
+    "floor": 1e-05,
+    "lowerIsBetter": true,
+    "definition": "mean over every scored cell (origin, country, sex, age 40-84, forecast year) of |ln max(m_hat, floor) - ln max(m, floor)|"
+  },
+  "limits": {
+    "seconds": 600,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "forecast(history, horizon) -> {(geo, sex): array (horizon, n_ages)} of death rates; see bench/sandbox.py",
+  "origins": [
+    2024
+  ],
+  "horizon": 1,
+  "targetYear": 2025,
+  "record": {
+    "rule": "no records until scored: every forecast recorded before the close is scored once Eurostat publishes 2025"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "eu-mortality-backtest",
+  "title": "Forecast European death rates five years ahead (backtest)",
+  "kind": "backtest",
+  "status": "open",
+  "opened": "2026-11-28",
+  "data": "eurostat-mx",
+  "countries": [
+    "AT",
+    "BE",
+    "BG",
+    "CH",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "EL",
+    "ES",
+    "FI",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "NL",
+    "NO",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "sexes": [
+    "F",
+    "M"
+  ],
+  "inputAges": [
+    0,
+    84
+  ],
+  "scoredAges": [
+    40,
+    84
+  ],
+  "firstYear": 1995,
+  "metric": {
+    "name": "mae_log_mx",
+    "floor": 1e-05,
+    "lowerIsBetter": true,
+    "definition": "mean over every scored cell (origin, country, sex, age 40-84, forecast year) of |ln max(m_hat, floor) - ln max(m, floor)|"
+  },
+  "limits": {
+    "seconds": 600,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "forecast(history, horizon) -> {(geo, sex): array (horizon, n_ages)} of death rates; see bench/sandbox.py",
+  "origins": [
+    2008,
+    2013,
+    2018
+  ],
+  "horizon": 5,
+  "record": {
+    "relativeImprovement": 0.01,
+    "rule": "a new best must beat the current best score by at least 1% (relative)"
+  }
+}

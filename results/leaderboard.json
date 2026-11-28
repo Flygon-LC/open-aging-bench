@@ -1,0 +1,31 @@
+{
+  "asOf": null,
+  "tasks": [
+    {
+      "id": "eu-mortality-2025",
+      "title": "Forecast 2025 European death rates before Eurostat publishes them",
+      "kind": "prospective",
+      "status": "open",
+      "opened": "2026-11-28",
+      "closes": "2027-02-28",
+      "metric": "mae_log_mx",
+      "lowerIsBetter": true,
+      "entries": [],
+      "best": null,
+      "notes": []
+    },
+    {
+      "id": "eu-mortality-backtest",
+      "title": "Forecast European death rates five years ahead (backtest)",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-11-28",
+      "closes": null,
+      "metric": "mae_log_mx",
+      "lowerIsBetter": true,
+      "entries": [],
+      "best": null,
+      "notes": []
+    }
+  ]
+}

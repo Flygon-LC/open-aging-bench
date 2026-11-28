@@ -1,0 +1,40 @@
+{
+  "eurostat-mx": {
+    "file": "data/eurostat/mx.csv.gz",
+    "title": "Eurostat demo_mlifetable: age-specific death rate m_x, females and males, ages 0-84",
+    "page": "https://ec.europa.eu/eurostat/databrowser/view/demo_mlifetable/default/table",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_mlifetable?format=TSV&compressed=true",
+    "license": "CC BY 4.0, Eurostat (https://ec.europa.eu/eurostat/about-us/policies/copyright)",
+    "retrieved": "2026-11-28T19:20:42Z",
+    "countries": [
+      "AT",
+      "BE",
+      "BG",
+      "CH",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "EL",
+      "ES",
+      "FI",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "NL",
+      "NO",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "firstYear": 1995,
+    "lastYearWithData": 2024,
+    "maxAge": 84,
+    "rows": 117300,
+    "sha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20"
+  }
+}

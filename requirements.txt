@@ -1,0 +1,7 @@
+# The only libraries a submission may import (besides the standard library), pinned. The same pins are
+# installed in the sandbox image (docker/Dockerfile) and by tools/oab.sh setup, so a local check and CI
+# compute the same numbers. Changing a pin can move every score: re-run the audit workflow after one.
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+scikit-learn==1.7.2

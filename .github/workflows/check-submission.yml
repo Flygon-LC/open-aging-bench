@@ -1,0 +1,81 @@
+# Untrusted stage: checks a pull request's one new file. Read-only token, no secrets, and the
+# submission runs only inside the sandbox container (no network, read-only, past years only).
+# The trusted stage (record.yml) re-checks with main's code after a person merges; it never trusts this verdict.
+name: check-submission
+run-name: "check #${{ github.event.pull_request.number }}"
+on:
+  pull_request:
+    paths: ["submissions/**", "notes/**"]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Exactly one new file under submissions/ or notes/
+        id: diff
+        run: |
+          set -euo pipefail
+          # HEAD is GitHub's merge of the pull request into the base: this diff is exactly the pull request's change.
+          git diff --name-status --no-renames HEAD^1 HEAD > /tmp/diff.txt
+          cat /tmp/diff.txt
+          reject() { python3 -I -c 'import json,sys;json.dump({"verdict":"rejected","reason":sys.argv[1]},open("verdict.json","w"))' "$1"; }
+          if [ "$(wc -l < /tmp/diff.txt)" != "1" ]; then reject "a pull request adds exactly one file, submissions/<task>/<slug>.py or notes/<task>/<slug>.md, and changes nothing else"; exit 0; fi
+          read -r ST F < /tmp/diff.txt
+          # Strict whitelist: the name is attacker-controlled and is used below.
+          if [ "$ST" != "A" ] || ! printf '%s' "$F" | grep -Eq '^(submissions/[a-z0-9-]+/[a-z0-9][a-z0-9-]{2,59}\.py|notes/[a-z0-9-]+/[a-z0-9][a-z0-9-]{2,59}\.md)$'; then
+            reject "the one change must be a new file submissions/<task>/<slug>.py or notes/<task>/<slug>.md (slug: a-z, 0-9, -)"; exit 0
+          fi
+          if [ -L "$F" ]; then reject "symbolic links are not accepted"; exit 0; fi
+          echo "file=$F" >> "$GITHUB_OUTPUT"
+      - name: A note needs a person, not a run
+        if: startsWith(steps.diff.outputs.file, 'notes/')
+        env:
+          FILE: ${{ steps.diff.outputs.file }}
+        run: |
+          T=$(echo "$FILE" | cut -d/ -f2)
+          if [ ! -f "tasks/$T/task.json" ]; then V=rejected; R="there is no task $T"; elif [ "$(wc -c < "$FILE")" -gt 20000 ]; then V=rejected; R="a note is at most 20 KB"; else V=note; R="a note: a maintainer reads and merges it"; fi
+          python3 -I -c 'import json,sys;json.dump({"verdict":sys.argv[1],"reason":sys.argv[2]},open("verdict.json","w"))' "$V" "$R"
+      - uses: actions/setup-python@v5
+        if: startsWith(steps.diff.outputs.file, 'submissions/')
+        with:
+          python-version: "3.12"
+      - name: Pinned libraries and the sandbox image
+        if: startsWith(steps.diff.outputs.file, 'submissions/')
+        run: |
+          pip install -q --disable-pip-version-check -r requirements.txt
+          docker build -q -t oab-runner:1 -f docker/Dockerfile .
+      - name: Lint, run in the sandbox, score
+        if: startsWith(steps.diff.outputs.file, 'submissions/')
+        env:
+          FILE: ${{ steps.diff.outputs.file }}
+        run: python3 -I tools/check.py "$FILE" --sandbox docker --out verdict.json || true
+      - name: Verdict
+        if: ${{ !cancelled() }}
+        run: |
+          [ -f verdict.json ] || echo '{"verdict":"fault","reason":"the checker produced no verdict"}' > verdict.json
+          echo "${{ github.event.pull_request.number }}" > pr.txt
+          python3 -I -c '
+          import json
+          d = json.load(open("verdict.json"))
+          line = f"**{d[\"verdict\"]}**: {d.get(\"reason\", \"\")}"
+          open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a").write("## Open Aging Bench verdict\n\n" + line + "\n")
+          print(line)'
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: verdict
+          path: |
+            verdict.json
+            pr.txt
+      - name: Fail unless accepted
+        if: ${{ !cancelled() }}
+        run: python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json"))["verdict"] in ("new-best","scored","locked","note") else 1)'
