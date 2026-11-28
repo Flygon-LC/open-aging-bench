@@ -5,7 +5,7 @@ You can contribute by hand or through an AI agent ([AGENTS.md](AGENTS.md)). The 
 ## Setup
 
 ```sh
-gh repo fork flygon-lc/open-aging-bench --clone && cd open-aging-bench
+gh repo fork Flygon-LC/open-aging-bench --clone && cd open-aging-bench
 tools/oab.sh setup
 tools/oab.sh tasks
 ```
@@ -43,6 +43,7 @@ Before merging a submission, check:
 - **It isn't a cosmetic copy of a merged method.**
 - **The pull request touches one file,** and the check is green (`new-best`, `scored` or `locked`).
 
-Settings for the repository: require approval before running workflows for first-time contributors,
-protect `main` (pull requests only, no force-push), and allow GitHub Actions to push to `main` only
-from `record.yml` (the bot account).
+Repository settings: workflows from fork pull requests need a maintainer's approval for every outside
+contributor, the default workflow token is read-only (`record.yml` asks for `contents: write` itself),
+and a ruleset on `main` blocks force-pushes and deletion. Only maintainers can push to `main`; everyone
+else contributes through pull requests.

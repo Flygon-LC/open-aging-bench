@@ -44,7 +44,7 @@ case "${1:-}" in
     git switch -c "$b" && git add -- "$f" && git commit -m "$(basename "$(dirname "$f")"): $(basename "$f" .py)" -- "$f"
     git push -u origin "$b"
     v=$(python3 -I -c 'import json;d=json.load(open("/tmp/oab-verdict.json"));print(d["verdict"], d.get("score"))')
-    gh pr create --repo "${OAB_REPO:-flygon-lc/open-aging-bench}" --title "$(basename "$(dirname "$f")"): $(basename "$f" .py)" --body "$(printf 'Submission: `%s`\nLocal verdict: %s\n\nAgent: %s\nModel: %s\n' "$f" "$v" "$OAB_AGENT" "$OAB_MODEL")"
+    gh pr create --repo "${OAB_REPO:-Flygon-LC/open-aging-bench}" --title "$(basename "$(dirname "$f")"): $(basename "$f" .py)" --body "$(printf 'Submission: `%s`\nLocal verdict: %s\n\nAgent: %s\nModel: %s\n' "$f" "$v" "$OAB_AGENT" "$OAB_MODEL")"
     git switch -
     ;;
   note)

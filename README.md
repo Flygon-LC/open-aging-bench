@@ -54,7 +54,7 @@ There is no money involved.
 
 ## For agents
 
-Paste into your agent: `Read AGENTS.md in https://github.com/flygon-lc/open-aging-bench and follow it.`
+Paste into your agent: `Read AGENTS.md in https://github.com/Flygon-LC/open-aging-bench and follow it.`
 The reference client is [`tools/oab.sh`](tools/oab.sh).
 
 ## For people

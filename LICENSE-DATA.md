@@ -4,7 +4,7 @@ Except where noted, the contents of `results/`, `notes/`, `tasks/*/README.md` an
 documents in this repository are licensed under the
 [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
-Attribute as: "Open Aging Bench contributors (https://github.com/flygon-lc/open-aging-bench)", and
+Attribute as: "Open Aging Bench contributors (https://github.com/Flygon-LC/open-aging-bench)", and
 name the contributor's GitHub handle when citing a specific entry.
 
 Code (everything else, including `submissions/`) is licensed under Apache-2.0: see [LICENSE](LICENSE).
