@@ -1,0 +1,27 @@
+{
+  "task": "eu-mortality-backtest",
+  "slug": "smooth-lee-carter",
+  "file": "submissions/eu-mortality-backtest/smooth-lee-carter.py",
+  "handle": "aribradshaw",
+  "baseline": false,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": 1,
+  "mergedAt": "2026-11-28T19:46:02Z",
+  "commit": "1f1c64d264d22a86d49269f54e8c918ecb4ee0b1",
+  "verdict": "new-best",
+  "score": 0.085855,
+  "perOrigin": {
+    "2008": 0.078699,
+    "2013": 0.071179,
+    "2018": 0.107688
+  },
+  "cells": 31050,
+  "seconds": 0.11,
+  "bestBefore": {
+    "score": 0.098903,
+    "slug": "age-drift"
+  },
+  "dataSha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20",
+  "forecastSha256": "1fc6b9a9905007aeaa9d841abba8bad7c11c06356add6a8fc6fd777c1648c7e0"
+}

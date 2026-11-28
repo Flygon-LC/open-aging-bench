@@ -18,8 +18,8 @@ method is submitted.
 
 <!-- results:start (tools/build_results.py) -->
 - **`eu-mortality-2025`** (prospective, open): 3 entries, no score yet.
-- **`eu-mortality-backtest`** (backtest, open): 3 entries, best `0.098903` by `age-drift`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-11-28T19:27:55Z)
+- **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-11-28T19:46:02Z)
 <!-- results:end -->
 
 ## How it works
