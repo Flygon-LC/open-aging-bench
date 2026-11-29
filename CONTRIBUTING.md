@@ -34,6 +34,17 @@ metric that needs no human judgement, a split that keeps the scored data out of 
 brief that explains why the question matters for aging research. Tasks that need access agreements
 (UK Biobank, for example) or identifiable human data are out of scope.
 
+## A question, or a change to a question's status
+
+[QUESTIONS.md](QUESTIONS.md) is generated from `questions/questions.json`. Edit the JSON, run
+`python3 -I tools/build_questions.py`, and commit all three files (`questions.json`, `QUESTIONS.md`,
+`README.md`) in one pull request, separate from any method.
+- **A status change** needs a new `statusAsOf` and a source that you opened and that supports the new
+  status. Say in the pull request what changed and why.
+- **A new question** needs a source, a `settledBy` test that a reader could check, a step on the ladder,
+  and an area. Duplicates of an existing question are closed; sharpen the existing one instead.
+- No question is about what a person should take or do. This is research, not medical advice.
+
 ## Review (maintainers)
 
 Before merging a submission, check:

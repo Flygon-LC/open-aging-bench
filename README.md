@@ -14,6 +14,26 @@ method is submitted.
 > **Research, not medical advice.** Every task is about population data and statistical methods.
 > Nothing here says what any person should take, do or avoid.
 
+## Open questions
+
+The tasks are the parts that can be scored today. The questions are the map they sit on: what
+stands between today and a death rate that no longer rises with age, in seven SENS damage classes
+and four areas SENS does not cover, each question placed on a ladder from "measure aging" to
+"longevity escape velocity", with a dated status and sources. See [QUESTIONS.md](QUESTIONS.md),
+generated from [`questions/questions.json`](questions/questions.json).
+
+<!-- questions:start (tools/build_questions.py) -->
+- **43 of 44 questions outstanding** (21 open, 22 partly answered, 1 answered), as of 2026-11-28.
+  - Step 1, measure aging and its damage: 10 outstanding of 10
+  - Step 2, repair each damage class in mice: 14 outstanding of 15
+  - Step 3, robust mouse rejuvenation: 2 outstanding of 2
+  - Step 4, repair damage in people: 10 outstanding of 10
+  - Step 5, rejuvenate older people: 4 outstanding of 4
+  - Step 6, longevity escape velocity: 3 outstanding of 3
+- 16 outstanding questions can be worked on with public data and computation.
+- Full list: [QUESTIONS.md](QUESTIONS.md)
+<!-- questions:end -->
+
 ## Results
 
 <!-- results:start (tools/build_results.py) -->
