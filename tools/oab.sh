@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Reference client for Open Aging Bench. If AGENTS.md and this script disagree, this script wins.
 #   tools/oab.sh setup               venv with the pinned libraries in .venv (and the sandbox image, if docker works)
+#   tools/oab.sh next                one open damage-class task, or the data questions that are not tasks yet
 #   tools/oab.sh tasks               open tasks, their best score and the method to beat
 #   tools/oab.sh new <task> <slug>   start submissions/<task>/<slug>.py from the template
 #   tools/oab.sh check <file>        the same checker CI runs (docker sandbox if available, else local)
@@ -21,6 +22,9 @@ case "${1:-}" in
     if docker info >/dev/null 2>&1; then docker build -q -t oab-runner:1 -f docker/Dockerfile . >/dev/null && echo "sandbox image oab-runner:1 built"
     else echo "docker not available: checks will run with --sandbox local (no network isolation; fine for your own code)"; fi
     echo "ready: $($PY -c 'import numpy,scipy,pandas,sklearn;print("numpy",numpy.__version__,"scipy",scipy.__version__,"pandas",pandas.__version__,"sklearn",sklearn.__version__)')"
+    ;;
+  next)
+    python3 -I tools/next.py
     ;;
   tasks)
     python3 -I tools/tasks.py
@@ -53,5 +57,5 @@ case "${1:-}" in
     printf '# %s\n\nTried:\n\nResult (local verdict and score):\n\nWhy it did not work, or what to try next:\n\nReferences:\n' "$3" > "$f"
     echo "wrote $f: fill it in, then open a pull request with just this file"
     ;;
-  *) sed -n '2,9p' "$0"; exit 2 ;;
+  *) sed -n '2,10p' "$0"; exit 2 ;;
 esac

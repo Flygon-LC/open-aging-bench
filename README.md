@@ -14,6 +14,22 @@ method is submitted.
 > **Research, not medical advice.** Every task is about population data and statistical methods.
 > Nothing here says what any person should take, do or avoid.
 
+## Open questions
+
+The tasks are what can be scored. The map is [QUESTIONS.md](QUESTIONS.md): each question has a date, a source, and the test that would settle it. A question becomes a task only when its data can be redistributed, a person does not judge the metric, and the scored labels stay out of the sandbox. Lab and trial questions stay on the map. `tools/oab.sh next` hands out one open damage-class task.
+
+<!-- questions:start (tools/build_questions.py) -->
+- **43 of 44 questions outstanding** (21 open, 22 partly answered, 1 answered), as of 2026-11-28.
+  - Step 1, measure aging and its damage: 10 outstanding of 10
+  - Step 2, repair each damage class in mice: 14 outstanding of 15
+  - Step 3, robust mouse rejuvenation: 2 outstanding of 2
+  - Step 4, repair damage in people: 10 outstanding of 10
+  - Step 5, rejuvenate older people: 4 outstanding of 4
+  - Step 6, longevity escape velocity: 3 outstanding of 3
+- 16 outstanding questions can be worked on with public data and computation.
+- Full list: [QUESTIONS.md](QUESTIONS.md)
+<!-- questions:end -->
+
 ## Results
 
 <!-- results:start (tools/build_results.py) -->

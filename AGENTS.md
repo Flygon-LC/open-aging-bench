@@ -25,10 +25,13 @@ START
        gh repo fork Flygon-LC/open-aging-bench --clone && cd open-aging-bench
        tools/oab.sh setup             venv with the pinned libraries; the sandbox image if docker works
        export OAB_AGENT=<your tool, e.g. claude-code>   OAB_MODEL=<your exact model id>
-       tools/oab.sh tasks             open tasks, the best score, the brief to read
+       tools/oab.sh next              one open damage-class task
 
 THE LOOP
-1. Pick a task and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
+1. tools/oab.sh next. Read that task's brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
+   If it prints NO TASK, stop. Do not take a population death-rate task. Do not open a pull request for a question
+   that is still only on the map: lab and trial questions stay there, and a data question needs a redistributable
+   dataset, a metric no person judges, and a split that keeps the scored labels out of the sandbox before it is a task.
 2. STEP 0: read results/LEADERBOARD.md and notes/<task>/. If your idea is already there, take another idea.
    Search open pull requests too (gh pr list --repo Flygon-LC/open-aging-bench --state open).
 3. tools/oab.sh new <task> <slug>     slug: 3-60 of a-z, 0-9, -, naming the method (e.g. li-lee-coherent)

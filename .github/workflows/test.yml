@@ -2,7 +2,7 @@
 name: test
 on:
   pull_request:
-    paths: ["bench/**", "tools/**", "tests/**", "tasks/**", "results/**", "requirements.txt", "README.md"]
+    paths: ["bench/**", "tools/**", "tests/**", "tasks/**", "results/**", "questions/**", "QUESTIONS.md", "requirements.txt", "README.md"]
   push:
     branches: [main]
 permissions:
@@ -20,3 +20,4 @@ jobs:
       - run: pip install -q --disable-pip-version-check -r requirements.txt
       - run: python3 -I -m unittest discover -s tests -t . -v
       - run: python3 -I tools/build_results.py --check
+      - run: python3 -I tools/build_questions.py --check
