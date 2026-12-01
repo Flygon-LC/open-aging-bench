@@ -36,5 +36,16 @@
     "maxAge": 84,
     "rows": 117300,
     "sha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20"
+  },
+  "smer-barreto-senolytics": {
+    "file": "data/senolytics/smer-barreto-2023-train.csv.gz",
+    "title": "Smer-Barreto et al. training table: 2523 compounds, senolytic label and 200 RDKit features",
+    "page": "https://doi.org/10.5281/zenodo.7870357",
+    "url": "https://zenodo.org/records/7870357/files/list_of_compounds_for_training.csv",
+    "license": "CC BY 4.0 (Zenodo record 7870357)",
+    "paper": "https://doi.org/10.1038/s41467-023-39120-1",
+    "retrieved": "2026-12-01T15:20:00Z",
+    "rows": 2523,
+    "sha256": "04528c3d492081ec3a1c0d2db7d974097fcf2c7c4796bc1d47a85839f1ebc206"
   }
 }

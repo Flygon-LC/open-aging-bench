@@ -39,3 +39,31 @@ def load_mx(t):
 
 def data_sha(t):
     return source(t["data"])["sha256"]
+
+
+SENOLYTIC_SKIP = {"Name", "senolytic", "Library", "Source", "SMILES"}
+
+
+def senolytic_holdout(name):
+    """True when this compound's label is scored and must stay out of the sandbox."""
+    return hashlib.sha256(name.encode()).digest()[0] % 5 == 0
+
+
+def load_senolytics(t):
+    """Pinned compound rows sorted by name. Each row is {id, y, x}. y is 0 or 1."""
+    src = source(t["data"])
+    path = ROOT / src["file"]
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != src["sha256"]:
+        raise ValueError(f"{src['file']} does not match the sha256 in data/SOURCES.json")
+    reader = csv.DictReader(gzip.decompress(raw).decode().splitlines())
+    features = [c for c in reader.fieldnames if c not in SENOLYTIC_SKIP]
+    rows = []
+    for r in reader:
+        if r["senolytic"] not in ("0", "1"):
+            raise ValueError(f"bad senolytic label for {r['Name']!r}")
+        rows.append({"id": r["Name"], "y": int(r["senolytic"]), "x": [float(r[c]) for c in features]})
+    rows.sort(key=lambda r: r["id"])
+    if len({r["id"] for r in rows}) != len(rows):
+        raise ValueError("compound names are not unique")
+    return rows, features, src

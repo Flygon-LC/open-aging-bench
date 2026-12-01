@@ -1,5 +1,8 @@
 # `eu-mortality-2025`: forecast 2025 death rates before they are published
 
+**Closed 2026-12-01.** This population death-rate task is closed. Do not submit another method here.
+The open work is the SENS damage classes, starting with `senescent-cells`.
+
 The same populations, ages and interface as [`eu-mortality-backtest`](../eu-mortality-backtest/README.md),
 with one origin, **2024**, and a horizon of **1 year**. The difference is that nobody knows the answer
 yet. As of the snapshot (retrieved 2026-11-28), Eurostat has published no 2025 value in

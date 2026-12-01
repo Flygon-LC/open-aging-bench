@@ -1,0 +1,30 @@
+{
+  "id": "senescent-cells",
+  "block": "senescent-cells",
+  "title": "Predict held-out senolytic activity from published compound features",
+  "kind": "backtest",
+  "status": "open",
+  "opened": "2026-12-01",
+  "data": "smer-barreto-senolytics",
+  "class": "Death-resistant cells, including senescent cells. A research score on published screen labels. Not a suggestion of what a person should take.",
+  "metric": {
+    "name": "balanced_mae",
+    "lowerIsBetter": true,
+    "definition": "half the sum of the mean absolute error on held-out senolytic compounds and the mean absolute error on held-out non-senolytic compounds; each forecast is a probability in [0, 1]"
+  },
+  "limits": {
+    "seconds": 120,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "forecast(history, horizon) -> {compound id: probability in [0, 1]} for every scored id; training rows include labels, scored rows do not; see bench/sandbox.py",
+  "origins": [
+    0
+  ],
+  "horizon": 1,
+  "split": "sha256(compound name) first byte mod 5 == 0 is scored; that label is omitted from the sandbox",
+  "record": {
+    "relativeImprovement": 0.01,
+    "rule": "a new best must beat the current best score by at least 1% (relative)"
+  }
+}

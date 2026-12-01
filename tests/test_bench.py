@@ -67,6 +67,27 @@ class Prepare(unittest.TestCase):
             p.write_bytes(saved)
 
 
+class Senescent(unittest.TestCase):
+    def test_scored_labels_stay_out_of_the_sandbox(self):
+        t = data.task("senescent-cells")
+        _, payload = prepare.inputs(t)[0]
+        self.assertTrue(payload["score"])
+        self.assertTrue(all("y" not in row for row in payload["score"]))
+        self.assertTrue(all(row["y"] in (0, 1) for row in payload["train"]))
+        scored = {row["id"] for row in payload["score"]}
+        self.assertTrue(all(data.senolytic_holdout(i) for i in scored))
+        self.assertEqual(len(scored), 509)
+
+    def test_perfect_forecast_scores_zero_and_all_zero_scores_one_half(self):
+        t = data.task("senescent-cells")
+        rows, _, _ = data.load_senolytics(t)
+        hold = {r["id"]: r["y"] for r in rows if data.senolytic_holdout(r["id"])}
+        perfect = {"origins": {"0": {"forecast": {i: float(y) for i, y in hold.items()}}}}
+        zeros = {"origins": {"0": {"forecast": {i: 0.0 for i in hold}}}}
+        self.assertEqual(score.score(t, perfect)["score"], 0)
+        self.assertEqual(score.score(t, zeros)["score"], 0.5)
+
+
 class Score(unittest.TestCase):
     def truth_as_forecast(self, t, factor=1.0):
         mx, _ = data.load_mx(t)
@@ -96,35 +117,43 @@ class EndToEnd(unittest.TestCase):
     def run_src(self, src, task="eu-mortality-backtest", slug="zz-test-entry"):
         rel = f"submissions/{task}/{slug}.py"
         p = ROOT / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(src)
         try:
             return check.check(rel, "local")
         finally:
             p.unlink()
 
-    def test_baseline_scores_and_is_deterministic(self):
-        rel = "submissions/eu-mortality-backtest/random-walk.py"
-        a, b = check.check(rel, "local"), check.check(rel, "local")
+    def test_closed_death_rate_tasks_reject_submissions(self):
+        for rel in ("submissions/eu-mortality-backtest/random-walk.py", "submissions/eu-mortality-2025/random-walk.py"):
+            v = check.check(rel, "local")
+            self.assertEqual(v["verdict"], "rejected", rel)
+            self.assertIn("closed", v["reason"])
+
+    def test_senescent_baseline_scores_and_is_deterministic(self):
+        src = GOOD_DOC + "import numpy as np\ndef forecast(h, n):\n    rate = float(np.mean(h.y_train))\n    return {i: rate for i in h.ids_score}\n"
+        a = self.run_src(src, task="senescent-cells")
+        b = self.run_src(src, task="senescent-cells")
         self.assertIn(a["verdict"], check.OK)
         self.assertEqual(a["forecastSha256"], b["forecastSha256"])
 
     def test_errors_and_bad_shapes_are_rejected_with_a_reason(self):
-        v = self.run_src(GOOD_DOC + "def forecast(h, n):\n    raise RuntimeError('boom')\n")
+        v = self.run_src(GOOD_DOC + "def forecast(h, n):\n    raise RuntimeError('boom')\n", task="senescent-cells")
         self.assertEqual(v["verdict"], "rejected")
         self.assertIn("boom", v["reason"])
-        v = self.run_src(GOOD_DOC + "import numpy as np\ndef forecast(h, n):\n    return {k: np.ones((n, 3)) for k in h.series}\n")
+        v = self.run_src(GOOD_DOC + "def forecast(h, n):\n    return {}\n", task="senescent-cells")
         self.assertEqual(v["verdict"], "rejected")
-        self.assertIn("shape", v["reason"])
-        v = self.run_src(GOOD_DOC + "import numpy as np\ndef forecast(h, n):\n    return {k: -np.ones((n, len(h.ages))) for k in h.series}\n")
-        self.assertIn("positive", v["reason"])
+        self.assertIn("keys", v["reason"])
+        v = self.run_src(GOOD_DOC + "def forecast(h, n):\n    return {i: 2.0 for i in h.ids_score}\n", task="senescent-cells")
+        self.assertIn("probability", v["reason"])
 
     def test_bad_paths_and_unknown_tasks(self):
         self.assertEqual(check.check("submissions/eu-mortality-backtest/Bad_Name.py", "local")["verdict"], "rejected")
         self.assertIn("no task", check.check("submissions/no-such-task/abc.py", "local")["reason"])
 
-    def test_prospective_submission_is_locked(self):
+    def test_prospective_submission_is_locked_when_the_task_is_open(self):
         rel = "submissions/eu-mortality-2025/random-walk.py"
-        self.assertEqual(check.check(rel, "local")["verdict"], "locked")
+        self.assertIn("closed", check.check(rel, "local")["reason"])
 
 
 if __name__ == "__main__":

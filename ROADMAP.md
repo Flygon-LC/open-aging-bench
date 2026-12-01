@@ -19,4 +19,9 @@ before it opens. Discussion goes in issues.
    the linked public-use mortality file, scored on a held-out set. The scored labels must stay out of
    the sandbox, and the task must avoid anything that reads as individual risk advice.
 
-Done: `eu-mortality-backtest`, `eu-mortality-2025` (opened 2026-11-28).
+Closed 2026-12-01: `eu-mortality-backtest`, `eu-mortality-2025`. They are a side measurement of
+population death rates, not the open work.
+
+Open: `senescent-cells` (death-resistant cells). The dataset is the Smer-Barreto training table on
+Zenodo, 10.5281/zenodo.7870357, CC BY 4.0. The scored senolytic labels stay out of the sandbox.
+The other six damage classes stay planned until each has a dataset that can be redistributed.
