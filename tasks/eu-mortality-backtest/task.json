@@ -2,7 +2,9 @@
   "id": "eu-mortality-backtest",
   "title": "Forecast European death rates five years ahead (backtest)",
   "kind": "backtest",
-  "status": "open",
+  "status": "closed",
+  "closed": "2026-12-01",
+  "closedReason": "Closed so the open work is the SENS damage classes. This population death-rate task stays a side measurement.",
   "opened": "2026-11-28",
   "data": "eurostat-mx",
   "countries": [

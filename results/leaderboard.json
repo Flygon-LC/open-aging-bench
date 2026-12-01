@@ -5,7 +5,7 @@
       "id": "eu-mortality-2025",
       "title": "Forecast 2025 European death rates before Eurostat publishes them",
       "kind": "prospective",
-      "status": "open",
+      "status": "closed",
       "opened": "2026-11-28",
       "closes": "2027-02-28",
       "metric": "mae_log_mx",
@@ -64,7 +64,7 @@
       "id": "eu-mortality-backtest",
       "title": "Forecast European death rates five years ahead (backtest)",
       "kind": "backtest",
-      "status": "open",
+      "status": "closed",
       "opened": "2026-11-28",
       "closes": null,
       "metric": "mae_log_mx",
@@ -140,6 +140,19 @@
         }
       ],
       "best": "smooth-lee-carter",
+      "notes": []
+    },
+    {
+      "id": "senescent-cells",
+      "title": "Predict held-out senolytic activity from published compound features",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-01",
+      "closes": null,
+      "metric": "balanced_mae",
+      "lowerIsBetter": true,
+      "entries": [],
+      "best": null,
       "notes": []
     }
   ]

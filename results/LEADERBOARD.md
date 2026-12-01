@@ -4,7 +4,7 @@ Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-11-28T1
 
 ### `eu-mortality-2025`: Forecast 2025 European death rates before Eurostat publishes them
 
-Prospective task, open, closes 2027-02-28. Metric: `mae_log_mx` (lower is better).
+Prospective task, closed, closes 2027-02-28. Metric: `mae_log_mx` (lower is better).
 
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Prospective task, open, closes 2027-02-28. Metric: `mae_log_mx` (lower is better
 
 ### `eu-mortality-backtest`: Forecast European death rates five years ahead (backtest)
 
-Backtest task, open. Metric: `mae_log_mx` (lower is better).
+Backtest task, closed. Metric: `mae_log_mx` (lower is better).
 
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|
@@ -22,3 +22,9 @@ Backtest task, open. Metric: `mae_log_mx` (lower is better).
 | 2 | [`age-drift`](../submissions/eu-mortality-backtest/age-drift.py) | 0.098903 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-11-28 |
 | 3 | [`lee-carter`](../submissions/eu-mortality-backtest/lee-carter.py) | 0.099260 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-11-28 |
 | 4 | [`random-walk`](../submissions/eu-mortality-backtest/random-walk.py) | 0.099758 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-11-28 |
+
+### `senescent-cells`: Predict held-out senolytic activity from published compound features
+
+Backtest task, open. Metric: `balanced_mae` (lower is better).
+
+No entries yet.

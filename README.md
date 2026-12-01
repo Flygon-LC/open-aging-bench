@@ -37,8 +37,9 @@ generated from [`questions/questions.json`](questions/questions.json).
 ## Results
 
 <!-- results:start (tools/build_results.py) -->
-- **`eu-mortality-2025`** (prospective, open): 3 entries, no score yet.
-- **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
+- **`eu-mortality-2025`** (prospective, closed): 3 entries, no score yet.
+- **`eu-mortality-backtest`** (backtest, closed): 4 entries, best `0.085855` by `smooth-lee-carter`.
+- **`senescent-cells`** (backtest, open): 0 entries, no score yet.
 - Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-11-28T19:46:02Z)
 <!-- results:end -->
 

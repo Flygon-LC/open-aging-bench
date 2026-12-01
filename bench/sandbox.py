@@ -17,6 +17,17 @@ This file is the whole interface a submission sees:
 
 The same history object is passed for every population at once, so multi-population (coherent) models
 are possible. Randomness must be seeded inside forecast(): the same inputs must give the same outputs.
+
+The senescent-cells task uses the same function with a different history. Training rows include
+labels. Scored rows do not:
+
+    history.features   list of feature names, matching the columns of the x arrays
+    history.ids_train  compound ids with labels
+    history.x_train    float array (n_train, n_features)
+    history.y_train    float array (n_train,) of 0 or 1
+    history.ids_score  compound ids to predict; their labels are not here
+    history.x_score    float array (n_score, n_features)
+    return             {id: probability in [0, 1]} for every id in history.ids_score
 """
 import importlib.util, json, math, pathlib, sys, time
 from types import SimpleNamespace
@@ -60,15 +71,47 @@ def check(out, h, horizon):
     return clean
 
 
+def senescent_history(payload):
+    train, score = payload["train"], payload["score"]
+    return SimpleNamespace(
+        features=list(payload["features"]),
+        ids_train=np.array([r["id"] for r in train]),
+        x_train=np.array([r["x"] for r in train], dtype=float),
+        y_train=np.array([r["y"] for r in train], dtype=float),
+        ids_score=np.array([r["id"] for r in score]),
+        x_score=np.array([r["x"] for r in score], dtype=float),
+        origin=payload["origin"])
+
+
+def check_senescent(out, payload):
+    if not isinstance(out, dict):
+        raise TypeError(f"forecast() returned {type(out).__name__}, expected a dict")
+    want = [r["id"] for r in payload["score"]]
+    if set(out) != set(want):
+        raise ValueError("forecast() keys differ from the scored compounds")
+    clean = {}
+    for i in want:
+        p = float(out[i])
+        if not math.isfinite(p) or p < 0 or p > 1:
+            raise ValueError("a scored forecast is not a probability in [0, 1]")
+        clean[i] = p
+    return clean
+
+
 def main(sub, in_dir, out_file):
     mod = load(sub)
     result = {"origins": {}}
     for f in sorted(pathlib.Path(in_dir).glob("origin-*.json")):
         payload = json.loads(f.read_text())
-        h, horizon = history(payload), payload["horizon"]
         t0 = time.monotonic()
-        out = mod.forecast(h, horizon)
-        result["origins"][str(payload["origin"])] = {"seconds": round(time.monotonic() - t0, 3), "forecast": check(out, h, horizon)}
+        if "train" in payload and "score" in payload:
+            out = mod.forecast(senescent_history(payload), payload["horizon"])
+            forecast = check_senescent(out, payload)
+        else:
+            h, horizon = history(payload), payload["horizon"]
+            out = mod.forecast(h, horizon)
+            forecast = check(out, h, horizon)
+        result["origins"][str(payload["origin"])] = {"seconds": round(time.monotonic() - t0, 3), "forecast": forecast}
     pathlib.Path(out_file).write_text(json.dumps(result, separators=(",", ":")))
 
 

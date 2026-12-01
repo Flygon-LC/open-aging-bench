@@ -1,5 +1,8 @@
 # `eu-mortality-backtest`: forecast European death rates five years ahead
 
+**Closed 2026-12-01.** This population death-rate task is closed. Do not submit another method here.
+The open work is the SENS damage classes, starting with `senescent-cells`.
+
 **The question.** How fast does mortality fall, age by age? Death rates at older ages are where aging
 shows up in population data, and how quickly they improve is the most direct population-level measure
 of progress against it. Forecasting them well is also what pensions, health systems and life insurance
