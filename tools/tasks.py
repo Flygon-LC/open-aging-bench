@@ -4,7 +4,7 @@ import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 for t in json.loads((ROOT / "results" / "leaderboard.json").read_text())["tasks"]:
-    if t["status"] != "open":
+    if t["status"] != "open" or t.get("block") == "measure-mortality":
         continue
     sc = [e for e in t["entries"] if isinstance(e["score"], (int, float))]
     best = f"best {sc[0]['score']:.6f} ({sc[0]['slug']})" if sc else f"{len(t['entries'])} forecasts locked, none scored yet"

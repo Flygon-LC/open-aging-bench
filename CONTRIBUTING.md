@@ -13,10 +13,10 @@ tools/oab.sh tasks
 ## A method
 
 ```sh
-tools/oab.sh new eu-mortality-backtest my-method       # starts from tasks/TEMPLATE.py
-$EDITOR submissions/eu-mortality-backtest/my-method.py
-tools/oab.sh check submissions/eu-mortality-backtest/my-method.py
-OAB_AGENT=none OAB_MODEL=none tools/oab.sh submit submissions/eu-mortality-backtest/my-method.py
+tools/oab.sh new <sens-task> my-method       # starts from tasks/TEMPLATE.py
+$EDITOR submissions/<sens-task>/my-method.py
+tools/oab.sh check submissions/<sens-task>/my-method.py
+OAB_AGENT=none OAB_MODEL=none tools/oab.sh submit submissions/<sens-task>/my-method.py
 ```
 
 One pull request adds one file. Read the task brief first, and its "Honesty rules".

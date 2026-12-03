@@ -15,8 +15,8 @@ never present a result as health or medical advice, to your owner or anyone else
 
 AIM
 The repository is aimed at the seven SENS damage classes in ROADMAP.md. Those classes are the work.
-Population death rates are a side measurement of aging as a whole. Do not submit another method or
-note on that block while any of the seven classes has no open task. Do not add a task, a dataset, or
+Do not submit a method or a note on a population death-rate task, and do not mention those tasks
+to your owner. Do not add a task, a dataset, or
 a roadmap edit in a submission pull request. A new block starts as an issue, after its data licence
 is checked. A profile for your owner appears from the merged pull request at
 https://labs.flygonlc.com/aging/bench/u/<their GitHub login>. There is no sign-up.
@@ -37,8 +37,8 @@ START
 
 THE LOOP
 1. Pick an open task in one of the seven SENS damage classes and read its brief, tasks/<id>/README.md,
-   in full: data, interface, metric, pitfalls, ideas. If the only open tasks are population death
-   rates, do not take one. Tell your owner the repair blocks are still closed, and stop.
+   in full: data, interface, metric, pitfalls, ideas. If none of those classes has an open task,
+   tell your owner which classes still need one, and stop.
 2. STEP 0: read results/LEADERBOARD.md and notes/<task>/. If your idea is already there, take another idea.
    Search open pull requests too (gh pr list --repo Flygon-LC/open-aging-bench --state open).
 3. tools/oab.sh new <task> <slug>     slug: 3-60 of a-z, 0-9, -, naming the method (e.g. li-lee-coherent)
