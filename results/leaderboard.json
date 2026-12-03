@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T23:14:12Z",
+  "asOf": "2026-12-03T23:16:16Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -207,6 +207,159 @@
         }
       ],
       "best": "median-age",
+      "notes": []
+    },
+    {
+      "id": "mito-stress-response",
+      "title": "Predict how a new donor's fibroblasts respond to chronic mitochondrial stress",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_lfc",
+      "lowerIsBetter": false,
+      "block": "mito-mutations",
+      "entries": [
+        {
+          "slug": "shared-traits",
+          "file": "submissions/mito-stress-response/shared-traits.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:16:16Z",
+          "verdict": "new-best",
+          "score": 0.482822,
+          "perOrigin": {
+            "hc1-oligomycin": 0.683303,
+            "hc1-mitonuits": 0.442537,
+            "hc2-oligomycin": 0.846793,
+            "hc2-mitonuits": 0.200282,
+            "hc3-oligomycin": 0.560791,
+            "hc3-mitonuits": 0.163228
+          },
+          "residual": 0.513524
+        },
+        {
+          "slug": "control-similarity",
+          "file": "submissions/mito-stress-response/control-similarity.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:16:16Z",
+          "verdict": "scored",
+          "score": 0.392035,
+          "perOrigin": {
+            "hc1-oligomycin": 0.526368,
+            "hc1-mitonuits": 0.396958,
+            "hc2-oligomycin": 0.807334,
+            "hc2-mitonuits": 0.058023,
+            "hc3-oligomycin": 0.49295,
+            "hc3-mitonuits": 0.07058
+          },
+          "residual": 0.029894
+        },
+        {
+          "slug": "mean-shift",
+          "file": "submissions/mito-stress-response/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:16:16Z",
+          "verdict": "new-best",
+          "score": 0.390294,
+          "perOrigin": {
+            "hc1-oligomycin": 0.554517,
+            "hc1-mitonuits": 0.33736,
+            "hc2-oligomycin": 0.807602,
+            "hc2-mitonuits": 0.076354,
+            "hc3-oligomycin": 0.498227,
+            "hc3-mitonuits": 0.067704
+          },
+          "residual": 0.0
+        }
+      ],
+      "best": "shared-traits",
+      "notes": []
+    },
+    {
+      "id": "senescence-cross-study",
+      "title": "Predict replicative senescence in another lab's fibroblasts, from a model trained on one study",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_lfc",
+      "lowerIsBetter": false,
+      "block": "senescent-cells",
+      "entries": [
+        {
+          "slug": "mean-shift",
+          "file": "submissions/senescence-cross-study/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:16:16Z",
+          "verdict": "new-best",
+          "score": 0.47023,
+          "perOrigin": {
+            "jena-bj-rs": 0.411654,
+            "jena-hff-rs": 0.322755,
+            "jena-imr90-rs": 0.497261,
+            "jena-mrc5-rs": 0.593261,
+            "jena-wi38-rs": 0.526219
+          },
+          "residual": 0.0
+        },
+        {
+          "slug": "control-similarity",
+          "file": "submissions/senescence-cross-study/control-similarity.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:16:16Z",
+          "verdict": "scored",
+          "score": 0.46498,
+          "perOrigin": {
+            "jena-bj-rs": 0.446027,
+            "jena-hff-rs": 0.267183,
+            "jena-imr90-rs": 0.578511,
+            "jena-mrc5-rs": 0.404006,
+            "jena-wi38-rs": 0.629171
+          },
+          "residual": 0.218727
+        },
+        {
+          "slug": "shared-traits",
+          "file": "submissions/senescence-cross-study/shared-traits.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:16:16Z",
+          "verdict": "scored",
+          "score": 0.389806,
+          "perOrigin": {
+            "jena-bj-rs": 0.33568,
+            "jena-hff-rs": 0.224531,
+            "jena-imr90-rs": 0.287372,
+            "jena-mrc5-rs": 0.583315,
+            "jena-wi38-rs": 0.51813
+          },
+          "residual": -0.232188
+        }
+      ],
+      "best": "mean-shift",
       "notes": []
     },
     {

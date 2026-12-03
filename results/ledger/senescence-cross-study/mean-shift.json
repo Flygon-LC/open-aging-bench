@@ -1,0 +1,34 @@
+{
+  "task": "senescence-cross-study",
+  "slug": "mean-shift",
+  "file": "submissions/senescence-cross-study/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:16:16Z",
+  "commit": "8b78ca92c869638a15c89ce56abfa0ad5d963107",
+  "verdict": "new-best",
+  "score": 0.47023,
+  "perOrigin": {
+    "jena-bj-rs": 0.411654,
+    "jena-hff-rs": 0.322755,
+    "jena-imr90-rs": 0.497261,
+    "jena-mrc5-rs": 0.593261,
+    "jena-wi38-rs": 0.526219
+  },
+  "cells": 58430,
+  "residual": 0.0,
+  "residualPerFold": {
+    "jena-bj-rs": 0.0,
+    "jena-hff-rs": 0.0,
+    "jena-imr90-rs": 0.0,
+    "jena-mrc5-rs": 0.0,
+    "jena-wi38-rs": 0.0
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "055e1008d055b3178a0736f02904979ff380f8171f572f209e4da6db409ad255",
+  "forecastSha256": "83c31c7c6f1b0aa88316a06696a16cd5a912227222aae2edc720f303c0f92fe2"
+}

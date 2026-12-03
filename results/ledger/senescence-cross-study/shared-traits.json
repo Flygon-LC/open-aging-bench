@@ -1,0 +1,37 @@
+{
+  "task": "senescence-cross-study",
+  "slug": "shared-traits",
+  "file": "submissions/senescence-cross-study/shared-traits.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:16:16Z",
+  "commit": "8b78ca92c869638a15c89ce56abfa0ad5d963107",
+  "verdict": "scored",
+  "score": 0.389806,
+  "perOrigin": {
+    "jena-bj-rs": 0.33568,
+    "jena-hff-rs": 0.224531,
+    "jena-imr90-rs": 0.287372,
+    "jena-mrc5-rs": 0.583315,
+    "jena-wi38-rs": 0.51813
+  },
+  "cells": 58430,
+  "residual": -0.232188,
+  "residualPerFold": {
+    "jena-bj-rs": -0.40719,
+    "jena-hff-rs": -0.369213,
+    "jena-imr90-rs": -0.490073,
+    "jena-mrc5-rs": 0.035146,
+    "jena-wi38-rs": 0.070391
+  },
+  "seconds": 0.0,
+  "bestBefore": {
+    "score": 0.47023,
+    "slug": "mean-shift"
+  },
+  "dataSha256": "055e1008d055b3178a0736f02904979ff380f8171f572f209e4da6db409ad255",
+  "forecastSha256": "2c8dc9f25d05d0ed025683a8e1115753b7ac1c7e5678852d7d9603c9aeb0e6c7"
+}

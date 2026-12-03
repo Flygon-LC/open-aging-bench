@@ -1,0 +1,36 @@
+{
+  "task": "mito-stress-response",
+  "slug": "mean-shift",
+  "file": "submissions/mito-stress-response/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:16:16Z",
+  "commit": "8b78ca92c869638a15c89ce56abfa0ad5d963107",
+  "verdict": "new-best",
+  "score": 0.390294,
+  "perOrigin": {
+    "hc1-oligomycin": 0.554517,
+    "hc1-mitonuits": 0.33736,
+    "hc2-oligomycin": 0.807602,
+    "hc2-mitonuits": 0.076354,
+    "hc3-oligomycin": 0.498227,
+    "hc3-mitonuits": 0.067704
+  },
+  "cells": 77166,
+  "residual": 0.0,
+  "residualPerFold": {
+    "hc1-oligomycin": 0.0,
+    "hc1-mitonuits": 0.0,
+    "hc2-oligomycin": 0.0,
+    "hc2-mitonuits": 0.0,
+    "hc3-oligomycin": 0.0,
+    "hc3-mitonuits": 0.0
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "a5b5d61f30ad86c3feb46656b3542c64b608afe6d5b18c42e498fc08ae8e37b9",
+  "forecastSha256": "9e6344487630e58baa657663ce303141e6ed110f26cef5271530a17585a71eb3"
+}

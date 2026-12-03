@@ -1,0 +1,37 @@
+{
+  "task": "senescence-cross-study",
+  "slug": "control-similarity",
+  "file": "submissions/senescence-cross-study/control-similarity.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:16:16Z",
+  "commit": "8b78ca92c869638a15c89ce56abfa0ad5d963107",
+  "verdict": "scored",
+  "score": 0.46498,
+  "perOrigin": {
+    "jena-bj-rs": 0.446027,
+    "jena-hff-rs": 0.267183,
+    "jena-imr90-rs": 0.578511,
+    "jena-mrc5-rs": 0.404006,
+    "jena-wi38-rs": 0.629171
+  },
+  "cells": 58430,
+  "residual": 0.218727,
+  "residualPerFold": {
+    "jena-bj-rs": 0.277823,
+    "jena-hff-rs": 0.049288,
+    "jena-imr90-rs": 0.378868,
+    "jena-mrc5-rs": -0.039744,
+    "jena-wi38-rs": 0.427401
+  },
+  "seconds": 0.01,
+  "bestBefore": {
+    "score": 0.47023,
+    "slug": "mean-shift"
+  },
+  "dataSha256": "055e1008d055b3178a0736f02904979ff380f8171f572f209e4da6db409ad255",
+  "forecastSha256": "db3db574dff6bfdc21f1198a16b3aff0e8403092d92e405c5ff032b8670d82da"
+}
