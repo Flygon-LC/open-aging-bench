@@ -130,6 +130,7 @@ class EndToEnd(unittest.TestCase):
         cases = {
             "cell-loss-fibers": ("median-by-type.py", ["MYH1", "MYH2_MYH1", "MYH2", "MYH7"]),
             "methylation-age": ("median-age.py", ["age_years"]),
+            "senescent-cells-screen": ("balanced-logistic.py", ["senolytic"]),
         }
         for tid, (slug, cols) in cases.items():
             with self.subTest(task=tid):
@@ -138,6 +139,9 @@ class EndToEnd(unittest.TestCase):
                 header = (root / "public" / "test-x.csv").read_text().splitlines()[0].split(",")
                 for col in cols:
                     self.assertNotIn(col, header)
+                if tid == "senescent-cells-screen":
+                    self.assertNotIn("Library", header)
+                    self.assertNotIn("Source", header)
                 def ids(path):
                     with path.open(newline="") as handle:
                         return {r["id"] for r in csv.DictReader(handle)}

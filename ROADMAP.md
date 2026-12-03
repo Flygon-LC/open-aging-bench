@@ -62,7 +62,7 @@ should take.
 | `cell-loss` | Cell loss and tissue atrophy. Open task: `cell-loss-fibers` |
 | `nuclear-mutations` | Cancer-causing nuclear mutations |
 | `mito-mutations` | Mitochondrial mutations |
-| `senescent-cells` | Death-resistant cells |
+| `senescent-cells` | Death-resistant cells. Open task: `senescent-cells-screen` |
 | `intracellular-aggregates` | Junk inside cells |
 | `extracellular-aggregates` | Junk outside cells |
 | `crosslinks` | Stiffening cross-links |

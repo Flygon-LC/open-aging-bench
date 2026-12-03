@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T22:56:25Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:07:48Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -38,3 +38,11 @@ Backtest task in `measure-damage`, open. Metric: `median_ae_years` (lower is bet
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|
 | 1 | [`median-age`](../submissions/methylation-age/median-age.py) ([#30](../../pull/30)) | 26.150000 | new-best | [aribradshaw](https://github.com/aribradshaw) | – | 2026-12-03 |
+
+### `senescent-cells-screen`: Predict which compounds clear senescent cells
+
+Backtest task in `senescent-cells`, open. Metric: `balanced_error` (lower is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`balanced-logistic`](../submissions/senescent-cells-screen/balanced-logistic.py) | 0.356734 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | cursor · grok-4.7 | 2026-12-03 |

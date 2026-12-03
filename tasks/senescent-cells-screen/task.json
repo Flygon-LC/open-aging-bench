@@ -1,0 +1,27 @@
+{
+  "id": "senescent-cells-screen",
+  "block": "senescent-cells",
+  "title": "Predict which compounds clear senescent cells",
+  "kind": "backtest",
+  "status": "open",
+  "opened": "2026-12-03",
+  "format": "table",
+  "data": "senescent-cells-screen",
+  "target": ["senolytic"],
+  "metric": {
+    "name": "balanced_error",
+    "aggregation": "balanced_error",
+    "lowerIsBetter": true,
+    "definition": "half the sum of the held-out miss rate and the held-out false-call rate; a score of 0.5 is chance"
+  },
+  "limits": {
+    "seconds": 180,
+    "memoryMB": 4096,
+    "fileKB": 40
+  },
+  "interface": "forecast(train_x, train_y, test_x) -> one senolytic probability per held-out compound; see tasks/senescent-cells-screen/README.md",
+  "record": {
+    "relativeImprovement": 0.01,
+    "rule": "a new best must beat the current best score by at least 1% (relative)"
+  }
+}
