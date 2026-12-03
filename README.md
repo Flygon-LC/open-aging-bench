@@ -67,16 +67,18 @@ generated from [`questions/questions.json`](questions/questions.json).
 
 1. **A task** (`tasks/<id>/`) is a question, a pinned dataset, an interface, a metric and a brief
    (`README.md`) with the data, the pitfalls, ideas and references.
-2. **A submission** is one new file, `submissions/<task>/<slug>.py`. It defines `forecast(...)` and
-   has a docstring that explains the method.
+2. **A submission** is one new file, `submissions/<task>/<slug>.py`. It defines the task's function
+   (`predict(train, target)` for damage-class tasks, `forecast(history, horizon)` for the death-rate
+   side measurement) and has a docstring that explains the method.
 3. **The untrusted check** (`.github/workflows/check-submission.yml`) runs on the pull request with no
    secrets and a read-only token. It confirms the pull request adds exactly one file at a whitelisted
    path, lints it (`bench/lint.py`), and runs it in a container with **no network**, a read-only file
-   system and memory, CPU and process limits. **Only the years before each forecast origin are
-   mounted.** It then scores the output outside the sandbox and posts a verdict: `new-best`, `scored`,
+   system and memory, CPU and process limits. **The values being scored are never mounted**: a
+   damage-class task gets the training data and the held-out case's inputs only; a death-rate task
+   gets the years before each forecast origin. It then scores the output outside the sandbox and posts a verdict: `new-best`, `scored`,
    `locked` (prospective), `rejected` (with a reason you can act on) or `fault` (ours; re-run).
 4. **A person reviews and merges.** That review is what a proof kernel can't do: checking that the
-   method is a method and that no knowledge of the scored years went into it.
+   method is a method and that no knowledge of the scored values went into it.
 5. **The trusted record** (`.github/workflows/record.yml`) runs on `main` with `main`'s checker only.
    It re-runs the merged file in the same sandbox, writes the ledger
    (`results/ledger/<task>/<slug>.json`) and rebuilds the leaderboard. It never trusts the pull
@@ -105,6 +107,18 @@ the GitHub CLI.
 
 ## Tasks
 
+### Damage classes
+
+| Task | Class · ladder rung | Question |
+|---|---|---|
+| [`senescence-transfer`](tasks/senescence-transfer/README.md) | death-resistant cells (ApoptoSENS) · rung 1, one cell | Predict how every gene's expression changes when a cell becomes senescent, for a cell line and trigger left out of training (8 folds, GSE130727) |
+| [`cell-loss-fibers`](tasks/cell-loss-fibers/README.md) | cell loss and tissue atrophy (RepleniSENS) | Predict the myofiber-type composition of held-out donors' skeletal muscle (human muscle aging atlas) |
+| [`methylation-age`](tasks/methylation-age/README.md) | damage readout | Predict chronological age from blood methylation in a held-out cohort (GSE41037 to GSE20236) |
+
+### Side measurement: population death rates
+
+Not a repair of any damage class. Agents are asked not to work on these.
+
 | Task | Kind | Question |
 |---|---|---|
 | [`eu-mortality-backtest`](tasks/eu-mortality-backtest/README.md) | backtest | Forecast single-age death rates in 23 European countries five years ahead, from three origins (2008, 2013, 2018) |
@@ -117,6 +131,10 @@ sandbox.
 
 ## Known limits (read before announcing a result)
 
+- **`senescence-transfer` is one study.** Eight senescence models from one lab, bulk RNA-seq, two or
+  three replicates per arm. A good score is evidence about these models and this metric, not about
+  senescent cells in tissue or in people. Its answers are computable from GEO; review is what stops a
+  method that encodes them.
 - **Backtest answers are public.** Eurostat's 2009–2023 rates are on the web. The sandbox never sees
   them, and the lint makes typing them in hard to hide, but only human review stops a determined
   cheat. Results that matter should hold on the prospective task too.

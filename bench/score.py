@@ -1,10 +1,54 @@
 """Score a sandbox output against the pinned data. Trusted code, outside the sandbox."""
 import csv, hashlib, json, math, statistics
 
-from bench.data import load_mx, table_root
+from bench.data import fold_change, kind_of, load_mx, load_response, table_root, training_models
+
+
+def pearson(a, b):
+    """Pearson correlation; 0 when either side is constant (a constant prediction carries no information)."""
+    n = len(a)
+    ma, mb = sum(a) / n, sum(b) / n
+    da, db = [x - ma for x in a], [y - mb for y in b]
+    va, vb = sum(x * x for x in da), sum(y * y for y in db)
+    if va <= 1e-24 or vb <= 1e-24:
+        return 0.0
+    return sum(x * y for x, y in zip(da, db)) / math.sqrt(va * vb)
+
+
+def score_response(t, output):
+    """Mean over folds of the Pearson correlation, across genes, between the predicted and the measured fold
+    change of the held-out model. Also reports "residual": the same correlation after subtracting the mean
+    fold change of that fold's training models from both sides, i.e. what a method gets right beyond the
+    average senescence response (the mean-shift baseline scores 0 on it)."""
+    snap = load_response(t)
+    origins = output.get("origins") if isinstance(output, dict) else None
+    if not isinstance(origins, dict) or sorted(origins) != sorted(t["folds"]):
+        raise ValueError("output does not cover exactly the task's folds")
+    n = len(snap["genes"])
+    truth = {m: fold_change(snap, m) for m in sorted({s["model"] for s in snap["samples"]})}
+    per, resid = {}, {}
+    for fold in t["folds"]:
+        pred = origins[fold]["forecast"]
+        if not isinstance(pred, list) or len(pred) != n or not all(isinstance(x, (int, float)) and math.isfinite(x) for x in pred):
+            raise ValueError(f"prediction for {fold} is not {n} finite numbers")
+        tr = training_models(snap, fold)
+        mu = [sum(v) / len(tr) for v in zip(*(truth[m] for m in tr))]
+        per[fold] = round(pearson(pred, truth[fold]), 6)
+        rp = [p - m for p, m in zip(pred, mu)]
+        # below 1e-4 everywhere is the mean shift itself plus rounding: no information beyond the average response
+        resid[fold] = 0.0 if max(abs(x) for x in rp) < 1e-4 else round(pearson(rp, [y - m for y, m in zip(truth[fold], mu)]), 6)
+    k = len(t["folds"])
+    return {"score": round(sum(per.values()) / k, 6), "perOrigin": per, "cells": n * k,
+            "residual": round(sum(resid.values()) / k, 6), "residualPerFold": resid}
 
 
 def score(t, output):
+    if kind_of(t) == "response":
+        return score_response(t, output)
+    return score_mx(t, output)
+
+
+def score_mx(t, output):
     """Returns {"score", "perOrigin", "cells"} or, for a prospective task whose target year is not in the
     snapshot yet, {"score": None, "pending": True}. Raises ValueError on malformed output."""
     if t.get("format") == "table":

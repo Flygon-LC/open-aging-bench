@@ -21,7 +21,7 @@ BANNED_ATTR_PREFIXES = ("read_", "load", "save", "to_csv", "to_pickle", "to_parq
 MAX_KB, MAX_STR, MAX_LITERAL_SEQ, MAX_NUMBERS, MIN_DOC = 40, 300, 64, 600, 200
 
 
-def lint(path):
+def lint(path, entry="forecast"):
     errors = []
     p = pathlib.Path(path)
     raw = p.read_bytes()
@@ -37,8 +37,8 @@ def lint(path):
         errors.append(f"the module docstring must describe the method in at least {MIN_DOC} characters (what it fits, "
                       "how it extrapolates, any references)")
     top = {n.name for n in tree.body if isinstance(n, (ast.FunctionDef,))}
-    if "forecast" not in top:
-        errors.append("no top-level def forecast(history, horizon)")
+    if entry not in top:
+        errors.append("no top-level def " + ("predict(train, target)" if entry == "predict" else "forecast(history, horizon)"))
     doc_nodes = {id(n.body[0].value) for n in ast.walk(tree)
                  if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef, ast.AsyncFunctionDef)) and n.body
                  and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
@@ -80,6 +80,6 @@ def lint(path):
 
 
 if __name__ == "__main__":
-    r = lint(sys.argv[1])
+    r = lint(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else "forecast")
     print(json.dumps(r, indent=2))
     sys.exit(0 if r["ok"] else 1)

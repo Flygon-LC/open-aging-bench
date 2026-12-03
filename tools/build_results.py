@@ -16,7 +16,8 @@ def build():
     for tj in sorted((ROOT / "tasks").glob("*/task.json")):
         t = json.loads(tj.read_text())
         entries = [json.loads(f.read_text()) for f in sorted((ROOT / "results" / "ledger" / t["id"]).glob("*.json"))]
-        scored = sorted([e for e in entries if isinstance(e.get("score"), (int, float))], key=lambda e: (e["score"], e["mergedAt"]))
+        sign = 1 if t["metric"]["lowerIsBetter"] else -1
+        scored = sorted([e for e in entries if isinstance(e.get("score"), (int, float))], key=lambda e: (sign * e["score"], e["mergedAt"]))
         pending = sorted([e for e in entries if e.get("score") is None], key=lambda e: e["mergedAt"])
         notes = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "notes" / t["id"]).glob("*.md"))
         row = {"id": t["id"], "title": t["title"], "kind": t["kind"], "status": t["status"], "opened": t["opened"],
@@ -25,7 +26,7 @@ def build():
             row["block"] = t["block"]
         tasks.append({**row,
                       "entries": [{k: e.get(k) for k in ("slug", "file", "handle", "baseline", "agent", "model", "pr", "mergedAt",
-                                                         "verdict", "score", "perOrigin")} for e in scored + pending],
+                                                         "verdict", "score", "perOrigin", "residual")} for e in scored + pending],
                       "best": scored[0]["slug"] if scored else None, "notes": notes})
     asof = max([e["mergedAt"] for t in tasks for e in t["entries"]] or [""])
     return {"asOf": asof or None, "tasks": tasks}

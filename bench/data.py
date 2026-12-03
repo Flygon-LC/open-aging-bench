@@ -59,3 +59,64 @@ def data_sha(t):
             digest.update((root / name).read_bytes())
         return digest.hexdigest()
     return source(t["data"])["sha256"]
+
+
+def kind_of(t):
+    """'forecast' (death-rate tasks: forecast(history, horizon)) or 'response' (expression-response tasks:
+    predict(train, target)). Tasks without a "type" are forecast tasks."""
+    return t.get("type", "forecast")
+
+
+def entry_of(t):
+    return "predict" if kind_of(t) == "response" else "forecast"
+
+
+def load_response(t):
+    """The pinned expression snapshot of a response task:
+    {"genes": [ensembl], "symbols": [symbol], "log2cpm": {gsm: [log2(CPM + 1) per gene]},
+     "samples": [{gsm, model, role, batch, cell_line, cell_type, tissue, inducer}]}.
+    CPM uses each sample's library size over all genes in the original files."""
+    src = source(t["data"])
+    raw = (ROOT / src["file"]).read_bytes()
+    meta = (ROOT / src["samples"]).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != src["sha256"]:
+        raise ValueError(f"{src['file']} does not match the sha256 in data/SOURCES.json")
+    if hashlib.sha256(meta).hexdigest() != src["samplesSha256"]:
+        raise ValueError(f"{src['samples']} does not match the sha256 in data/SOURCES.json")
+    samples = list(csv.DictReader(meta.decode().splitlines()))
+    lib = {s["gsm"]: int(s["library_size"]) for s in samples}
+    rows = list(csv.reader(gzip.decompress(raw).decode().splitlines()))
+    gsms = rows[0][2:]
+    genes, symbols, cols = [], [], {g: [] for g in gsms}
+    for r in rows[1:]:
+        genes.append(r[0])
+        symbols.append(r[1])
+        for g, c in zip(gsms, r[2:]):
+            cols[g].append(round(math.log2(int(c) / lib[g] * 1e6 + 1), 4))
+    keys = ("gsm", "model", "role", "batch", "cell_line", "cell_type", "tissue", "inducer")
+    return {"genes": genes, "symbols": symbols, "log2cpm": cols, "samples": [{k: s[k] for k in keys} for s in samples]}
+
+
+def controls_of(snap, model):
+    return {s["gsm"] for s in snap["samples"] if s["model"] == model and s["role"] == "control"}
+
+
+def training_models(snap, held_out):
+    """Every model except the held-out one and any model that shares a control sample with it (shared
+    controls would put the held-out model's control noise into a training fold change)."""
+    models = sorted({s["model"] for s in snap["samples"]})
+    c = controls_of(snap, held_out)
+    return [m for m in models if m != held_out and not (controls_of(snap, m) & c)]
+
+
+def fold_change(snap, model):
+    """Mean log2(CPM + 1) of the model's senescent samples minus that of its matched controls, per batch,
+    averaged over batches. This is the truth a response task scores against."""
+    out = None
+    batches = sorted({s["batch"] for s in snap["samples"] if s["model"] == model})
+    for b in batches:
+        rows = [s for s in snap["samples"] if s["model"] == model and s["batch"] == b]
+        mean = lambda role: [sum(v) / len(v) for v in zip(*(snap["log2cpm"][s["gsm"]] for s in rows if s["role"] == role))]
+        d = [x - y for x, y in zip(mean("senescent"), mean("control"))]
+        out = d if out is None else [a + x for a, x in zip(out, d)]
+    return [x / len(batches) for x in out]

@@ -23,15 +23,26 @@ IMAGE = "oab-runner:1"
 OK = {"new-best", "scored", "locked"}
 
 
-def best(task_id, exclude=None):
-    """The best recorded score for a task (lowest), from the ledger, or None."""
+def best(task_id, exclude=None, lower_is_better=True):
+    """The best recorded score for a task (lowest, or highest when higher is better), from the ledger, or None."""
     d = ROOT / "results" / "ledger" / task_id
     scores = []
     for f in sorted(d.glob("*.json")) if d.is_dir() else []:
         e = json.loads(f.read_text())
         if e.get("slug") != exclude and isinstance(e.get("score"), (int, float)):
             scores.append((e["score"], e["slug"]))
-    return min(scores) if scores else None
+    if not scores:
+        return None
+    return min(scores) if lower_is_better else max(scores, key=lambda x: x[0])
+
+
+def needed(t, b):
+    """The score a new best must reach, given the current best b (a number)."""
+    rec, low = t["record"], t["metric"]["lowerIsBetter"]
+    if "absoluteImprovement" in rec:
+        return round(b - rec["absoluteImprovement"] if low else b + rec["absoluteImprovement"], 6)
+    m = rec.get("relativeImprovement", 0)
+    return round(b * (1 - m) if low else b * (1 + m), 6)
 
 
 def run_local(sub, in_dir, out_file, t):
@@ -75,7 +86,7 @@ def check(rel, sandbox="docker", forecast_out=None):
     sub = ROOT / rel
     if not sub.is_file() or sub.is_symlink():
         return {**base, "verdict": "rejected", "reason": "the submission must be a regular file"}
-    lr = lint.lint(sub)
+    lr = lint.lint(sub, data.entry_of(t))
     if not lr["ok"]:
         return {**base, "verdict": "rejected", "reason": "lint: " + "; ".join(lr["errors"]), "lint": lr["errors"]}
     work = pathlib.Path(tempfile.mkdtemp(prefix="oab-"))
@@ -106,13 +117,13 @@ def check(rel, sandbox="docker", forecast_out=None):
         res = {**base, "forecastSha256": score.forecast_sha(out), "seconds": round(seconds, 2), **s}
         if s.get("pending"):
             return {**res, "verdict": "locked", "reason": f"forecast for {t.get('targetYear')} recorded; scored when Eurostat publishes it"}
-        b = best(task_id, exclude=slug)
-        margin = t["record"].get("relativeImprovement", 0)
-        if b is None or s["score"] < b[0] * (1 - margin):
+        low = t["metric"]["lowerIsBetter"]
+        b = best(task_id, exclude=slug, lower_is_better=low)
+        if b is None or (s["score"] < needed(t, b[0]) if low else s["score"] > needed(t, b[0])):
             return {**res, "verdict": "new-best", "bestBefore": b and {"score": b[0], "slug": b[1]},
                     "reason": f"score {s['score']} beats the best recorded" + (f" ({b[0]}, {b[1]})" if b else " (none yet)")}
         return {**res, "verdict": "scored", "bestBefore": {"score": b[0], "slug": b[1]},
-                "reason": f"score {s['score']}; the best is {b[0]} ({b[1]}) and a record needs {round(b[0] * (1 - margin), 6)} or lower"}
+                "reason": f"score {s['score']}; the best is {b[0]} ({b[1]}) and a record needs {'below' if low else 'above'} {needed(t, b[0])}"}
     finally:
         shutil.rmtree(work, ignore_errors=True)
 

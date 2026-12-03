@@ -1,8 +1,11 @@
-"""Write the sandbox's inputs: for each forecast origin, the history up to and including that year, and
-nothing later. Trusted code, outside the sandbox. The years being scored never enter the sandbox."""
+"""Write the sandbox's inputs. Trusted code, outside the sandbox; the scored values never enter it.
+
+Forecast tasks: for each forecast origin, the history up to and including that year, and nothing later.
+Response tasks: for each held-out model (fold), every training model's samples and only the held-out
+model's control samples and description. Its senescent samples are never written."""
 import json, math, pathlib
 
-from bench.data import load_mx, table_root
+from bench.data import controls_of, kind_of, load_mx, load_response, table_root, training_models
 
 
 def inputs(t):
@@ -32,12 +35,38 @@ def write_table(t, directory):
     return names
 
 
+def response_inputs(t):
+    """[(fold, payload)] for a response task, one per held-out model in t["folds"]."""
+    snap = load_response(t)
+    keys = ("model", "cell_line", "cell_type", "tissue", "inducer")
+    out = []
+    for fold in t["folds"]:
+        train_models = set(training_models(snap, fold))
+        rows = [s for s in snap["samples"] if s["model"] in train_models]
+        desc = next(s for s in snap["samples"] if s["model"] == fold)
+        ctrl = sorted(controls_of(snap, fold))
+        batch = {s["gsm"]: s["batch"] for s in snap["samples"] if s["model"] == fold}
+        out.append((fold, {
+            "task": t["id"], "fold": fold, "genes": snap["genes"], "symbols": snap["symbols"],
+            "train": {"samples": rows, "log2cpm": [snap["log2cpm"][s["gsm"]] for s in rows]},
+            "target": {**{k: desc[k] for k in keys}, "controls": [{"gsm": g, "batch": batch[g]} for g in ctrl],
+                       "control_log2cpm": [snap["log2cpm"][g] for g in ctrl]},
+        }))
+    return out
+
+
 def write(t, directory):
     if t.get("format") == "table":
         return write_table(t, directory)
     d = pathlib.Path(directory)
     d.mkdir(parents=True, exist_ok=True)
     names = []
+    if kind_of(t) == "response":
+        for fold, payload in response_inputs(t):
+            name = f"fold-{fold}.json"
+            (d / name).write_text(json.dumps(payload, separators=(",", ":"), allow_nan=False))
+            names.append(name)
+        return names
     for origin, payload in inputs(t):
         name = f"origin-{origin}.json"
         (d / name).write_text(json.dumps(payload, separators=(",", ":"), allow_nan=False))
