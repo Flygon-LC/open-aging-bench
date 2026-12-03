@@ -62,7 +62,7 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`methylation-age`** (backtest, open): 1 entries, best `26.150000` by `median-age`.
 - **`senescence-transfer`** (backtest, open): 3 entries, best `0.393652` by `control-similarity`.
 - **`senescent-cells-screen`** (backtest, open): 1 entries, best `0.356734` by `balanced-logistic`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T23:07:48Z)
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T23:14:12Z)
 <!-- results:end -->
 
 ## How it works

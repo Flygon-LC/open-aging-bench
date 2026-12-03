@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:07:48Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:14:12Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -55,4 +55,4 @@ Backtest task in `senescent-cells`, open. Metric: `balanced_error` (lower is bet
 
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|
-| 1 | [`balanced-logistic`](../submissions/senescent-cells-screen/balanced-logistic.py) | 0.356734 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | cursor · grok-4.7 | 2026-12-03 |
+| 1 | [`balanced-logistic`](../submissions/senescent-cells-screen/balanced-logistic.py) ([#31](../../pull/31)) | 0.356734 | new-best | [aribradshaw](https://github.com/aribradshaw) | – | 2026-12-03 |

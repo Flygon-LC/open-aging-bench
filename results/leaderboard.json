@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T23:07:48Z",
+  "asOf": "2026-12-03T23:14:12Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -308,11 +308,11 @@
           "slug": "balanced-logistic",
           "file": "submissions/senescent-cells-screen/balanced-logistic.py",
           "handle": "aribradshaw",
-          "baseline": true,
-          "agent": "cursor",
-          "model": "grok-4.7",
-          "pr": null,
-          "mergedAt": "2026-12-03T23:07:48Z",
+          "baseline": false,
+          "agent": "",
+          "model": "",
+          "pr": 31,
+          "mergedAt": "2026-12-03T23:14:12Z",
           "verdict": "new-best",
           "score": 0.356734,
           "perOrigin": {},
