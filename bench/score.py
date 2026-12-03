@@ -111,13 +111,26 @@ def score_table(t, output):
     if not err:
         raise ValueError("no scored cells")
     agg = t["metric"].get("aggregation", "mean")
-    if agg == "mean":
-        value = sum(err) / len(err)
+    if agg == "balanced_error":
+        if len(cols) != 1:
+            raise ValueError("balanced error needs one target column")
+        labels, called = [], []
+        for donor, row in zip(ids, values):
+            labels.append(1 if truth[str(donor)][0] >= 0.5 else 0)
+            called.append(1 if float(row[0]) >= 0.5 else 0)
+        positives, negatives = sum(labels), len(labels) - sum(labels)
+        if not positives or not negatives:
+            raise ValueError("balanced error needs both classes in the held-out rows")
+        missed = sum(1 for label, call in zip(labels, called) if label == 1 and call == 0) / positives
+        false = sum(1 for label, call in zip(labels, called) if label == 0 and call == 1) / negatives
+        value, cells = 0.5 * (missed + false), len(labels)
+    elif agg == "mean":
+        value, cells = sum(err) / len(err), len(err)
     elif agg == "median":
-        value = statistics.median(err)
+        value, cells = statistics.median(err), len(err)
     else:
         raise ValueError(f"unknown aggregation {agg}")
-    return {"score": round(float(value), 6), "perOrigin": {}, "cells": len(err)}
+    return {"score": round(float(value), 6), "perOrigin": {}, "cells": cells}
 
 
 def forecast_sha(output):

@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:00:25Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:07:48Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -48,3 +48,11 @@ Backtest task in `senescent-cells`, open. Metric: `mean_pearson_lfc` (higher is 
 | 1 | [`control-similarity`](../submissions/senescence-transfer/control-similarity.py) | 0.393652 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 2 | [`shared-traits`](../submissions/senescence-transfer/shared-traits.py) | 0.319596 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 3 | [`mean-shift`](../submissions/senescence-transfer/mean-shift.py) | 0.264209 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+
+### `senescent-cells-screen`: Predict which compounds clear senescent cells
+
+Backtest task in `senescent-cells`, open. Metric: `balanced_error` (lower is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`balanced-logistic`](../submissions/senescent-cells-screen/balanced-logistic.py) | 0.356734 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | cursor · grok-4.7 | 2026-12-03 |

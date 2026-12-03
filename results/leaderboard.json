@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T23:00:25Z",
+  "asOf": "2026-12-03T23:07:48Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -291,6 +291,35 @@
         }
       ],
       "best": "control-similarity",
+      "notes": []
+    },
+    {
+      "id": "senescent-cells-screen",
+      "title": "Predict which compounds clear senescent cells",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "balanced_error",
+      "lowerIsBetter": true,
+      "block": "senescent-cells",
+      "entries": [
+        {
+          "slug": "balanced-logistic",
+          "file": "submissions/senescent-cells-screen/balanced-logistic.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "cursor",
+          "model": "grok-4.7",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:07:48Z",
+          "verdict": "new-best",
+          "score": 0.356734,
+          "perOrigin": {},
+          "residual": null
+        }
+      ],
+      "best": "balanced-logistic",
       "notes": []
     }
   ]

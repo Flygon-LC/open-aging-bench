@@ -64,6 +64,15 @@
       }
     ]
   },
+  "senescent-cells-screen": {
+    "file": "data/senescent-cells-screen/source.csv",
+    "title": "Senolytic and non-senolytic compounds with RDKit descriptors",
+    "page": "https://doi.org/10.1038/s41467-023-39120-1",
+    "url": "https://zenodo.org/records/7870357",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-03",
+    "sha256": "2ec2ae71daac96ef120c08993fb0ddc07ea17cd08710551ba6869760e0ac0c50"
+  },
   "casella2019-senescence": {
     "file": "data/casella2019/counts.csv.gz",
     "samples": "data/casella2019/samples.csv",
