@@ -8,7 +8,7 @@
   "model": "grok-4.7",
   "pr": null,
   "mergedAt": "2026-12-03T22:54:32Z",
-  "commit": null,
+  "commit": "01fa92955cd2e8b35b4b36b2ff6d1bd8e8ea994e",
   "verdict": "new-best",
   "score": 10.020868,
   "perOrigin": {},
