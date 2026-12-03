@@ -44,7 +44,7 @@ def response_inputs(t):
         train_models = set(training_models(snap, fold, t))
         rows = [s for s in snap["samples"] if s["model"] in train_models]
         desc = next(s for s in snap["samples"] if s["model"] == fold)
-        ctrl = sorted(controls_of(snap, fold))
+        ctrl = [s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "control"]  # sample-table order (time order)
         batch = {s["gsm"]: s["batch"] for s in snap["samples"] if s["model"] == fold}
         out.append((fold, {
             "task": t["id"], "fold": fold, "genes": snap["genes"], "symbols": snap["symbols"],

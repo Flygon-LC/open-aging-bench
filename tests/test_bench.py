@@ -148,11 +148,22 @@ class MoreResponseTasks(unittest.TestCase):
             self.assertFalse(treated & given, fold)
 
     def test_truth_scores_one_on_both(self):
-        for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response"):
+        for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response", "culture-aging-trajectory"):
             t = data.task(tid)
             snap = data.load_response(t)
             out = {"origins": {m: {"seconds": 0, "forecast": data.fold_change(snap, m)} for m in t["folds"]}}
             self.assertAlmostEqual(score.score(t, out)["score"], 1.0, places=5, msg=tid)
+
+    def test_trajectory_gets_early_samples_in_time_order_and_never_late_ones(self):
+        t = data.task("culture-aging-trajectory")
+        snap = data.load_response(t)
+        order = [s["gsm"] for s in snap["samples"]]
+        for fold, payload in prepare.response_inputs(t):
+            given = [c["gsm"] for c in payload["target"]["controls"]]
+            self.assertEqual(len(given), 3)
+            self.assertEqual(given, sorted(given, key=order.index), fold)
+            late = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "late"}
+            self.assertFalse(late & ({s["gsm"] for s in payload["train"]["samples"]} | set(given)))
 
     def test_reprogramming_is_ranked_beyond_the_average_response(self):
         t = data.task("reprogramming-response")

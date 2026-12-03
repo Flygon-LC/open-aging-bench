@@ -144,5 +144,22 @@
     "values": "RPM = 2^(authors' log2 RPM); library_size 1e6",
     "sha256": "0ada13d1ca6c714d80893af2144591d23bb629a6935442ae400ca0730c392687",
     "samplesSha256": "99fc809396a307e512bf5ebb0f56647642d5c9e0a1e783cbb79a77a123c481b6"
+  },
+  "sturm2022-aging": {
+    "file": "data/sturm2022-aging/counts.csv.gz",
+    "samples": "data/sturm2022-aging/samples.csv",
+    "title": "GSE179848, Cellular Lifespan Study (Sturm et al.): untreated time courses of three healthy and three SURF1-mutant primary fibroblast lines, first three and last two time points",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179848",
+    "paper": "https://doi.org/10.1038/s41597-022-01852-y",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179848/suppl/GSE179848_txi_gene_count_lengthScaledTPM.csv.gz",
+    "rawSha256": "2d997f50b9b6344e4df9e988e6fd5ed2f483ad64605a8a178b32deadc1a9c3ef",
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the data descriptor is CC BY 4.0. Cite Sturm et al., Sci. Data 9:751 (2022). HGNC symbols are CC0.",
+    "retrieved": "2026-12-03T23:57:10Z",
+    "genes": 12916,
+    "geneFilter": "HGNC protein-coding (approved symbol), mean CPM >= 1 over the 18 early samples",
+    "sha256": "1d00030c90b0136c11919381b028c1cd09a735a74deeb2fe18a6554571cb28b6",
+    "samplesSha256": "7c77bbc56f33cf92da70be5c2c503cad09b30751fd4012131bec86d8e095e2ee"
   }
 }
