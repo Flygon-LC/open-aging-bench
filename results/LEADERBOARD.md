@@ -39,6 +39,16 @@ Backtest task in `measure-damage`, open. Metric: `median_ae_years` (lower is bet
 |---|---|---|---|---|---|---|
 | 1 | [`median-age`](../submissions/methylation-age/median-age.py) ([#30](../../pull/30)) | 26.150000 | new-best | [aribradshaw](https://github.com/aribradshaw) | – | 2026-12-03 |
 
+### `senescence-transfer`: Predict how a cell's genes change when it becomes senescent, for a cell type and trigger the method has not seen
+
+Backtest task in `senescent-cells`, open. Metric: `mean_pearson_lfc` (higher is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`control-similarity`](../submissions/senescence-transfer/control-similarity.py) | 0.393652 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+| 2 | [`shared-traits`](../submissions/senescence-transfer/shared-traits.py) | 0.319596 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+| 3 | [`mean-shift`](../submissions/senescence-transfer/mean-shift.py) | 0.264209 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+
 ### `senescent-cells-screen`: Predict which compounds clear senescent cells
 
 Backtest task in `senescent-cells`, open. Metric: `balanced_error` (lower is better).

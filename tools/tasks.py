@@ -8,7 +8,7 @@ for t in json.loads((ROOT / "results" / "leaderboard.json").read_text())["tasks"
         continue
     sc = [e for e in t["entries"] if isinstance(e["score"], (int, float))]
     if sc:
-        best = f"best {sc[0]['score']:.6f} ({sc[0]['slug']})"
+        best = f"best {sc[0]['score']:.6f} ({sc[0]['slug']}, {'lower' if t['lowerIsBetter'] else 'higher'} is better)"
     elif t["kind"] == "prospective":
         best = f"{len(t['entries'])} forecasts locked, none scored yet"
     else:

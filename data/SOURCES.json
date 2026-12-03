@@ -72,5 +72,22 @@
     "license": "CC BY 4.0",
     "retrieved": "2026-12-03",
     "sha256": "2ec2ae71daac96ef120c08993fb0ddc07ea17cd08710551ba6869760e0ac0c50"
+  },
+  "casella2019-senescence": {
+    "file": "data/casella2019/counts.csv.gz",
+    "samples": "data/casella2019/samples.csv",
+    "title": "GSE130727, Casella et al. 2019: RNA-seq of eight models of cellular senescence and their controls (WI-38, IMR-90, HUVEC, HAEC; ionizing radiation, replicative exhaustion, doxorubicin, oncogenic RAS)",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130727",
+    "paper": "https://doi.org/10.1093/nar/gkz555",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130727/suppl/GSE130727_RAW.tar",
+    "rawSha256": "8ac887c26ac9b9ef4e07304a7060e9d744c351e10b54b5271efdba66ea4019bd",
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Casella et al., Nucleic Acids Res. 47(14):7294-7305 (2019). HGNC symbols are CC0.",
+    "retrieved": "2026-12-03T22:52:51Z",
+    "genes": 12409,
+    "geneFilter": "HGNC protein-coding with an Ensembl id, mean CPM >= 1 over the 17 control samples",
+    "sha256": "57c359b9bcc4c73b003f5a819cf065a832668b7b0132c97627dee2ecb270e0d2",
+    "samplesSha256": "67fa14afe8e362bf6123ce251665603252c66682733800653d292b788982535a"
   }
 }

@@ -1,0 +1,43 @@
+{
+  "task": "senescence-transfer",
+  "slug": "control-similarity",
+  "file": "submissions/senescence-transfer/control-similarity.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:00:25Z",
+  "commit": "b3a5778d74f89b866d9cc4107e79be11fe08eb4c",
+  "verdict": "new-best",
+  "score": 0.393652,
+  "perOrigin": {
+    "haec-ir": 0.69592,
+    "huvec-ir": 0.69592,
+    "imr90-ir": -0.232904,
+    "imr90-rs": -0.163182,
+    "wi38-dox": 0.687174,
+    "wi38-ir": 0.739079,
+    "wi38-ras": 0.269079,
+    "wi38-rs": 0.458133
+  },
+  "cells": 99272,
+  "residual": 0.293834,
+  "residualPerFold": {
+    "haec-ir": 0.801482,
+    "huvec-ir": 0.792324,
+    "imr90-ir": -0.41037,
+    "imr90-rs": -0.364265,
+    "wi38-dox": 0.559992,
+    "wi38-ir": 0.664833,
+    "wi38-ras": 0.126683,
+    "wi38-rs": 0.179995
+  },
+  "seconds": 0.01,
+  "bestBefore": {
+    "score": 0.319596,
+    "slug": "shared-traits"
+  },
+  "dataSha256": "57c359b9bcc4c73b003f5a819cf065a832668b7b0132c97627dee2ecb270e0d2",
+  "forecastSha256": "d530f262e165013172f64695535f3fb92b61700bf9d9f2aabf365a7e2808e57d"
+}

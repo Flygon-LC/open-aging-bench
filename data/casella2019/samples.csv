@@ -1,0 +1,40 @@
+gsm,title,model,role,batch,cell_line,cell_type,tissue,inducer,library_size
+GSM3752521,HAEC IR- 1,haec-ir,control,a,HAEC,endothelial,aorta,ionizing-radiation,154765749
+GSM3752522,HAEC IR- 2,haec-ir,control,a,HAEC,endothelial,aorta,ionizing-radiation,102293388
+GSM3752523,HAEC IR+ 1,haec-ir,senescent,a,HAEC,endothelial,aorta,ionizing-radiation,163513226
+GSM3752524,HAEC IR+ 2,haec-ir,senescent,a,HAEC,endothelial,aorta,ionizing-radiation,173167061
+GSM3752525,HAEC IR+ 3,haec-ir,senescent,a,HAEC,endothelial,aorta,ionizing-radiation,195250835
+GSM3752526,HUVEC IR- 1,huvec-ir,control,a,HUVEC,endothelial,umbilical-vein,ionizing-radiation,181954494
+GSM3752527,HUVEC IR- 2,huvec-ir,control,a,HUVEC,endothelial,umbilical-vein,ionizing-radiation,162483370
+GSM3752528,HUVEC IR- 3,huvec-ir,control,a,HUVEC,endothelial,umbilical-vein,ionizing-radiation,175399837
+GSM3752529,HUVEC IR+ 1,huvec-ir,senescent,a,HUVEC,endothelial,umbilical-vein,ionizing-radiation,173510786
+GSM3752530,HUVEC IR+ 2,huvec-ir,senescent,a,HUVEC,endothelial,umbilical-vein,ionizing-radiation,145285986
+GSM3752531,HUVEC IR+ 3,huvec-ir,senescent,a,HUVEC,endothelial,umbilical-vein,ionizing-radiation,140357532
+GSM3752532,IMR-90 PDL15 1,imr90-ir,control,a,IMR-90,fibroblast,lung,ionizing-radiation,140808124
+GSM3752532,IMR-90 PDL15 1,imr90-rs,control,a,IMR-90,fibroblast,lung,replicative-exhaustion,140808124
+GSM3752533,IMR-90 PDL15 2,imr90-ir,control,a,IMR-90,fibroblast,lung,ionizing-radiation,139001848
+GSM3752533,IMR-90 PDL15 2,imr90-rs,control,a,IMR-90,fibroblast,lung,replicative-exhaustion,139001848
+GSM3752534,IMR-90 IR+ 1,imr90-ir,senescent,a,IMR-90,fibroblast,lung,ionizing-radiation,202974994
+GSM3752535,IMR-90 IR+ 2,imr90-ir,senescent,a,IMR-90,fibroblast,lung,ionizing-radiation,175077682
+GSM3752536,IMR-90 PDL52 1,imr90-rs,senescent,a,IMR-90,fibroblast,lung,replicative-exhaustion,173939343
+GSM3752537,IMR-90 PDL52 2,imr90-rs,senescent,a,IMR-90,fibroblast,lung,replicative-exhaustion,153904822
+GSM3752538,WI-38 Dox- 1,wi38-dox,control,a,WI-38,fibroblast,lung,doxorubicin,141476461
+GSM3752539,WI-38 Dox- 2,wi38-dox,control,a,WI-38,fibroblast,lung,doxorubicin,162915801
+GSM3752540,WI-38 Dox+ 1,wi38-dox,senescent,a,WI-38,fibroblast,lung,doxorubicin,142369997
+GSM3752541,WI-38 Dox+ 2,wi38-dox,senescent,a,WI-38,fibroblast,lung,doxorubicin,175530950
+GSM3752542,WI-38 EV 1,wi38-ras,control,a,WI-38,fibroblast,lung,oncogenic-ras,153049881
+GSM3752543,WI-38 EV 2,wi38-ras,control,a,WI-38,fibroblast,lung,oncogenic-ras,139060207
+GSM3752544,WI-38 HRAS(G12v) 1,wi38-ras,senescent,a,WI-38,fibroblast,lung,oncogenic-ras,162605437
+GSM3752545,WI-38 HRAS(G12v) 2,wi38-ras,senescent,a,WI-38,fibroblast,lung,oncogenic-ras,135085231
+GSM3752546,WI-38 Dox- 1 Repeat,wi38-dox,control,b,WI-38,fibroblast,lung,doxorubicin,310241652
+GSM3752547,WI-38 Dox- 2 Repeat,wi38-dox,control,b,WI-38,fibroblast,lung,doxorubicin,339671357
+GSM3752548,WI-38 Dox+ 1 Repeat,wi38-dox,senescent,b,WI-38,fibroblast,lung,doxorubicin,321984151
+GSM3752549,WI-38 Dox+ 2 Repeat,wi38-dox,senescent,b,WI-38,fibroblast,lung,doxorubicin,346257781
+GSM3752550,WI-38 IR- 1,wi38-ir,control,b,WI-38,fibroblast,lung,ionizing-radiation,331185826
+GSM3752551,WI-38 IR- 2,wi38-ir,control,b,WI-38,fibroblast,lung,ionizing-radiation,278729999
+GSM3752552,WI-38 IR+ 1,wi38-ir,senescent,b,WI-38,fibroblast,lung,ionizing-radiation,278881928
+GSM3752553,WI-38 IR+ 2,wi38-ir,senescent,b,WI-38,fibroblast,lung,ionizing-radiation,370996204
+GSM3752554,WI-38 Replicative Exhaustion 1,wi38-rs,senescent,b,WI-38,fibroblast,lung,replicative-exhaustion,286955697
+GSM3752555,WI-38 Replicative Exhaustion 2,wi38-rs,senescent,b,WI-38,fibroblast,lung,replicative-exhaustion,322483830
+GSM3752556,WI-38 Proliferating Control 1,wi38-rs,control,b,WI-38,fibroblast,lung,replicative-exhaustion,305742930
+GSM3752557,WI-38 Proliferating Control 2,wi38-rs,control,b,WI-38,fibroblast,lung,replicative-exhaustion,205854972

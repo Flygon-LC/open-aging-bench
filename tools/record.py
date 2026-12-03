@@ -53,6 +53,7 @@ def main():
             "agent": a.agent if SAFE.match(a.agent or "") else "", "model": a.model if SAFE.match(a.model or "") else "",
             "pr": a.pr, "mergedAt": merged.strftime("%Y-%m-%dT%H:%M:%SZ"), "commit": a.commit,
             "verdict": v["verdict"], "score": v.get("score"), "perOrigin": v.get("perOrigin"), "cells": v.get("cells"),
+            **({"residual": v["residual"], "residualPerFold": v.get("residualPerFold")} if "residual" in v else {}),
             "seconds": v.get("seconds"), "bestBefore": v.get("bestBefore"), "dataSha256": v["dataSha256"],
             "forecastSha256": v["forecastSha256"],
         }

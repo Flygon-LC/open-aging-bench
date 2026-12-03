@@ -1,0 +1,36 @@
+{
+  "id": "senescence-transfer",
+  "block": "senescent-cells",
+  "rung": 1,
+  "title": "Predict how a cell's genes change when it becomes senescent, for a cell type and trigger the method has not seen",
+  "kind": "backtest",
+  "type": "response",
+  "status": "open",
+  "opened": "2026-12-03",
+  "data": "casella2019-senescence",
+  "folds": [
+    "haec-ir",
+    "huvec-ir",
+    "imr90-ir",
+    "imr90-rs",
+    "wi38-dox",
+    "wi38-ir",
+    "wi38-ras",
+    "wi38-rs"
+  ],
+  "metric": {
+    "name": "mean_pearson_lfc",
+    "lowerIsBetter": false,
+    "definition": "mean over the 8 held-out models of the Pearson correlation, across the 12,409 scored genes, between the predicted and the measured fold change (mean log2(CPM+1) of senescent samples minus matched controls, per batch, averaged over batches); a constant prediction scores 0"
+  },
+  "limits": {
+    "seconds": 600,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "predict(train, target) -> array (n_genes,) of predicted log2 fold changes; see bench/sandbox.py",
+  "record": {
+    "absoluteImprovement": 0.005,
+    "rule": "a new best must beat the current best mean correlation by at least 0.005"
+  }
+}

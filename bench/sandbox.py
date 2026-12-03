@@ -1,4 +1,5 @@
-"""Runs INSIDE the sandbox: imports one submission and asks it for forecasts.
+"""Runs INSIDE the sandbox: imports one submission and asks it for forecasts (death-rate tasks) or
+predictions (expression-response tasks).
 
     python -I bench/sandbox.py SUBMISSION.py INPUT_DIR OUTPUT.json
 
@@ -26,6 +27,22 @@ A table task mounts train-x.csv, train-y.csv and test-x.csv instead, and calls:
         return a DataFrame with test_x's index and train_y's columns, or an array of that shape
 
 The scored labels are not in the sandbox.
+
+Response tasks (task.json "type": "response", e.g. senescence-transfer) are called once per held-out
+model ("fold"):
+
+    def predict(train, target):
+        train.genes     list of Ensembl gene ids; train.symbols the matching HGNC symbols
+        train.X         numpy float array (n_samples, n_genes): log2(CPM + 1) of every training sample
+        train.samples   list of dicts, one per row of X: gsm, model, role ("control" or "senescent"),
+                        batch, cell_line, cell_type, tissue, inducer
+        train.models    list of dicts, one per training model: model, cell_line, cell_type, tissue, inducer
+        train.lfc       numpy array (n_models, n_genes): each training model's fold change, senescent minus
+                        matched control, the same quantity that is scored (batch means, averaged over batches)
+        target.model, target.cell_line, target.cell_type, target.tissue, target.inducer   the held-out model
+        target.controls numpy array (n_controls, n_genes): log2(CPM + 1) of its control samples only
+        target.control_batches  the batch of each control row
+        return          array-like (n_genes,): the predicted fold change for the held-out model, finite
 """
 import importlib.util, json, math, pathlib, sys, time
 from types import SimpleNamespace
@@ -34,13 +51,45 @@ import numpy as np
 import pandas as pd
 
 
-def load(path):
+def load(path, entry="forecast"):
     spec = importlib.util.spec_from_file_location("submission", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    if not callable(getattr(mod, "forecast", None)):
-        raise TypeError("the submission defines no forecast(history, horizon)")
+    if not callable(getattr(mod, entry, None)):
+        raise TypeError("the submission defines no " + ("predict(train, target)" if entry == "predict" else "forecast(history, horizon)"))
     return mod
+
+
+def fold_inputs(payload):
+    samples = payload["train"]["samples"]
+    X = np.array(payload["train"]["log2cpm"], dtype=float)
+    models, lfc = [], []
+    for m in sorted({s["model"] for s in samples}):
+        rows = [i for i, s in enumerate(samples) if s["model"] == m]
+        d = []
+        for b in sorted({samples[i]["batch"] for i in rows}):
+            c = [i for i in rows if samples[i]["batch"] == b and samples[i]["role"] == "control"]
+            v = [i for i in rows if samples[i]["batch"] == b and samples[i]["role"] == "senescent"]
+            d.append(X[v].mean(axis=0) - X[c].mean(axis=0))
+        lfc.append(np.mean(d, axis=0))
+        s0 = samples[rows[0]]
+        models.append({k: s0[k] for k in ("model", "cell_line", "cell_type", "tissue", "inducer")})
+    tg = payload["target"]
+    train = SimpleNamespace(genes=list(payload["genes"]), symbols=list(payload["symbols"]), X=X, samples=samples,
+                            models=models, lfc=np.array(lfc))
+    target = SimpleNamespace(model=tg["model"], cell_line=tg["cell_line"], cell_type=tg["cell_type"], tissue=tg["tissue"],
+                             inducer=tg["inducer"], controls=np.array(tg["control_log2cpm"], dtype=float),
+                             control_batches=[c["batch"] for c in tg["controls"]])
+    return train, target
+
+
+def check_prediction(out, n_genes):
+    a = np.asarray(out, dtype=float)
+    if a.shape != (n_genes,):
+        raise ValueError(f"predict() returned shape {a.shape}, expected ({n_genes},)")
+    if not np.all(np.isfinite(a)):
+        raise ValueError("predict() returned values that are not finite")
+    return [round(float(x), 6) for x in a]
 
 
 def history(payload):
@@ -104,6 +153,19 @@ def run_table(mod, in_dir, out_file):
 def main(sub, in_dir, out_file):
     if (pathlib.Path(in_dir) / "train-x.csv").is_file():
         run_table(load(sub), in_dir, out_file)
+        return
+    folds = sorted(pathlib.Path(in_dir).glob("fold-*.json"))
+    if folds:  # a response task: one prediction per held-out model, stored under "origins" like forecasts
+        mod = load(sub, "predict")
+        result = {"origins": {}}
+        for f in folds:
+            payload = json.loads(f.read_text())
+            train, target = fold_inputs(payload)
+            t0 = time.monotonic()
+            out = mod.predict(train, target)
+            result["origins"][payload["fold"]] = {"seconds": round(time.monotonic() - t0, 3),
+                                                  "forecast": check_prediction(out, len(payload["genes"]))}
+        pathlib.Path(out_file).write_text(json.dumps(result, separators=(",", ":")))
         return
     mod = load(sub)
     result = {"origins": {}}

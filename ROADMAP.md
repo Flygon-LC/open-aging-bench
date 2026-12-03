@@ -18,6 +18,34 @@ the seven classes above. A block stays planned until its data can be redistribut
 needs no human judgement, and the scored labels stay out of the sandbox. Discussion goes in
 issues. Do not open a pull request that adds a task before that issue.
 
+## Open: damage-class tasks
+
+- `senescence-transfer` (opened 2026-12-03): death-resistant cells (ApoptoSENS), ladder rung 1.
+  Predict the senescent transcriptome of a cell line and trigger left out of training, from
+  GSE130727 (Casella et al. 2019). Baselines: mean shift 0.264, shared traits 0.320, control
+  similarity 0.394 (mean Pearson over 8 folds).
+- `cell-loss-fibers` (opened 2026-12-03): cell loss and tissue atrophy (RepleniSENS).
+- `methylation-age` (opened 2026-12-03): damage readout.
+
+## The virtual human ladder
+
+CellGemma (Google DeepMind, 2026) predicts how one cell's genes respond to a drug or an edit. The
+ladder extends that toward a model of the whole body, one level at a time. Each rung is a scored task
+on data the method never saw, and a method on one rung may call a method from the rung below.
+
+| Rung | Level | Question | SENS classes | Status |
+|---|---|---|---|---|
+| 1 | One cell | How a cell's expression changes under damage and repair: senescence, mitochondrial stress, lysosomal overload, partial reprogramming, in cell types not seen in training | ApoptoSENS, MitoSENS, LysoSENS | Open: `senescence-transfer` |
+| 2 | A cell over time | The path into senescence, or back out under partial reprogramming, scored on held-out time points | ApoptoSENS, epigenetic | Planned |
+| 3 | Cells together | What damaged cells do to their neighbours: senescence secretions, aged tissue neighbourhoods (conditioned-medium and spatial data) | ApoptoSENS | Planned |
+| 4 | Tissue | Cell loss, composition and matrix stiffening in aged tissue, predicted from cell-level models | RepleniSENS, GlycoSENS, AmyloSENS | Planned |
+| 5 | Organism | A published intervention's effect on mouse health and lifespan, scored against results reproduced from the raw data | all | Planned |
+| 6 | Human | Damage readouts and function in held-out human cohorts | all | Planned |
+
+Next for rung 1: more triggers and cell types (mitochondrial stress for MitoSENS, lysosomal
+overload for LysoSENS, partial reprogramming), a single-cell dataset, and a held-out-study split so
+a method is scored on a lab it never saw.
+
 ## Side measurement: population death rates
 
 How fast death rates change with age. This is one population-level trace of aging as a whole.
@@ -62,7 +90,7 @@ should take.
 | `cell-loss` | Cell loss and tissue atrophy. Open task: `cell-loss-fibers` |
 | `nuclear-mutations` | Cancer-causing nuclear mutations |
 | `mito-mutations` | Mitochondrial mutations |
-| `senescent-cells` | Death-resistant cells. Open task: `senescent-cells-screen` |
+| `senescent-cells` | Death-resistant cells. Open tasks: `senescence-transfer`, `senescent-cells-screen` |
 | `intracellular-aggregates` | Junk inside cells |
 | `extracellular-aggregates` | Junk outside cells |
 | `crosslinks` | Stiffening cross-links |

@@ -20,7 +20,12 @@ class Lint(unittest.TestCase):
 
     def test_baselines_pass(self):
         for f in (ROOT / "submissions").glob("*/*.py"):
-            self.assertEqual(lint.lint(f)["errors"], [], f)
+            self.assertEqual(lint.lint(f, data.entry_of(data.task(f.parent.name)))["errors"], [], f)
+
+    def test_response_tasks_need_predict(self):
+        e = lint.lint(write(GOOD_DOC + "def forecast(h, n):\n    return {}\n"), "predict")["errors"]
+        self.assertTrue(any("predict(train, target)" in x for x in e))
+        self.assertFalse(lint.lint(ROOT / "tasks" / "senescence-transfer" / "TEMPLATE.py", "predict")["ok"])
 
     def test_needs_docstring_and_forecast(self):
         e = lint.lint(write("def forecast(h, n):\n    return {}\n"))["errors"]
@@ -63,6 +68,55 @@ class Prepare(unittest.TestCase):
             p.write_bytes(saved + b"x")
             with self.assertRaises(ValueError):
                 data.load_mx(data.task("eu-mortality-backtest"))
+        finally:
+            p.write_bytes(saved)
+
+
+class Response(unittest.TestCase):
+    """The senescence-transfer task: what reaches the sandbox, and how it is scored."""
+    t = data.task("senescence-transfer")
+
+    def test_held_out_senescent_samples_never_reach_the_sandbox(self):
+        snap = data.load_response(self.t)
+        for fold, payload in prepare.response_inputs(self.t):
+            held = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "senescent"}
+            given = {s["gsm"] for s in payload["train"]["samples"]} | {c["gsm"] for c in payload["target"]["controls"]}
+            self.assertFalse(held & given, fold)
+            self.assertNotIn(fold, {s["model"] for s in payload["train"]["samples"]})
+            self.assertEqual(len(payload["train"]["log2cpm"]), len(payload["train"]["samples"]))
+            self.assertEqual({len(r) for r in payload["train"]["log2cpm"]}, {len(payload["genes"])})
+
+    def test_models_sharing_controls_are_left_out_together(self):
+        snap = data.load_response(self.t)
+        self.assertNotIn("imr90-rs", data.training_models(snap, "imr90-ir"))
+        self.assertNotIn("imr90-ir", data.training_models(snap, "imr90-rs"))
+        self.assertEqual(len(data.training_models(snap, "wi38-ir")), 7)
+
+    def truth(self, f=lambda x: x):
+        snap = data.load_response(self.t)
+        return {"origins": {m: {"seconds": 0, "forecast": [f(x) for x in data.fold_change(snap, m)]} for m in self.t["folds"]}}
+
+    def test_truth_scores_one_negated_minus_one_constant_zero(self):
+        self.assertAlmostEqual(score.score(self.t, self.truth())["score"], 1.0, places=5)
+        self.assertAlmostEqual(score.score(self.t, self.truth(lambda x: -x))["score"], -1.0, places=5)
+        self.assertEqual(score.score(self.t, self.truth(lambda x: 0.5))["score"], 0)
+
+    def test_malformed_predictions_are_rejected(self):
+        bad = self.truth()
+        bad["origins"]["wi38-ir"]["forecast"] = bad["origins"]["wi38-ir"]["forecast"][:-1]
+        with self.assertRaises(ValueError):
+            score.score(self.t, bad)
+        with self.assertRaises(ValueError):
+            score.score(self.t, {"origins": {"wi38-ir": {"forecast": []}}})
+
+    def test_snapshot_hash_is_checked(self):
+        src = data.source("casella2019-senescence")
+        p = ROOT / src["samples"]
+        saved = p.read_bytes()
+        try:
+            p.write_bytes(saved + b"x")
+            with self.assertRaises(ValueError):
+                data.load_response(self.t)
         finally:
             p.write_bytes(saved)
 
@@ -121,6 +175,30 @@ class EndToEnd(unittest.TestCase):
     def test_bad_paths_and_unknown_tasks(self):
         self.assertEqual(check.check("submissions/eu-mortality-backtest/Bad_Name.py", "local")["verdict"], "rejected")
         self.assertIn("no task", check.check("submissions/no-such-task/abc.py", "local")["reason"])
+
+    def test_response_baseline_runs_and_is_deterministic(self):
+        rel = "submissions/senescence-transfer/mean-shift.py"
+        a, b = check.check(rel, "local"), check.check(rel, "local")
+        self.assertIn(a["verdict"], check.OK)
+        self.assertEqual(a["forecastSha256"], b["forecastSha256"])
+        self.assertEqual(a["residual"], 0.0)
+        self.assertEqual(sorted(a["perOrigin"]), sorted(data.task("senescence-transfer")["folds"]))
+
+    def test_response_errors_are_rejected_with_a_reason(self):
+        t = "senescence-transfer"
+        v = self.run_src(GOOD_DOC + "def predict(train, target):\n    raise RuntimeError('boom')\n", task=t)
+        self.assertEqual((v["verdict"], "boom" in v["reason"]), ("rejected", True))
+        v = self.run_src(GOOD_DOC + "import numpy as np\ndef predict(train, target):\n    return np.zeros(3)\n", task=t)
+        self.assertIn("shape", v["reason"])
+        v = self.run_src(GOOD_DOC + "import numpy as np\ndef predict(train, target):\n    return train.lfc[0] * np.nan\n", task=t)
+        self.assertIn("finite", v["reason"])
+        v = self.run_src(GOOD_DOC + "def forecast(h, n):\n    return {}\n", task=t)
+        self.assertIn("predict", v["reason"])
+
+    def test_higher_is_better_records(self):
+        t = data.task("senescence-transfer")
+        self.assertEqual(check.needed(t, 0.4), 0.405)
+        self.assertEqual(check.needed(data.task("eu-mortality-backtest"), 0.1), 0.099)
 
     def test_prospective_submission_is_locked(self):
         rel = "submissions/eu-mortality-2025/random-walk.py"

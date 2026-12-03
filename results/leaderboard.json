@@ -23,7 +23,8 @@
           "mergedAt": "2026-12-03T22:56:25Z",
           "verdict": "new-best",
           "score": 10.020868,
-          "perOrigin": {}
+          "perOrigin": {},
+          "residual": null
         }
       ],
       "best": "median-by-type",
@@ -53,7 +54,8 @@
           "score": null,
           "perOrigin": {
             "2024": null
-          }
+          },
+          "residual": null
         },
         {
           "slug": "lee-carter",
@@ -68,7 +70,8 @@
           "score": null,
           "perOrigin": {
             "2024": null
-          }
+          },
+          "residual": null
         },
         {
           "slug": "random-walk",
@@ -83,7 +86,8 @@
           "score": null,
           "perOrigin": {
             "2024": null
-          }
+          },
+          "residual": null
         }
       ],
       "best": null,
@@ -115,7 +119,8 @@
             "2008": 0.078699,
             "2013": 0.071179,
             "2018": 0.107688
-          }
+          },
+          "residual": null
         },
         {
           "slug": "age-drift",
@@ -132,7 +137,8 @@
             "2008": 0.083977,
             "2013": 0.086984,
             "2018": 0.125747
-          }
+          },
+          "residual": null
         },
         {
           "slug": "lee-carter",
@@ -149,7 +155,8 @@
             "2008": 0.099298,
             "2013": 0.084678,
             "2018": 0.113804
-          }
+          },
+          "residual": null
         },
         {
           "slug": "random-walk",
@@ -166,7 +173,8 @@
             "2008": 0.105232,
             "2013": 0.093999,
             "2018": 0.100042
-          }
+          },
+          "residual": null
         }
       ],
       "best": "smooth-lee-carter",
@@ -194,10 +202,95 @@
           "mergedAt": "2026-12-03T22:56:25Z",
           "verdict": "new-best",
           "score": 26.15,
-          "perOrigin": {}
+          "perOrigin": {},
+          "residual": null
         }
       ],
       "best": "median-age",
+      "notes": []
+    },
+    {
+      "id": "senescence-transfer",
+      "title": "Predict how a cell's genes change when it becomes senescent, for a cell type and trigger the method has not seen",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_lfc",
+      "lowerIsBetter": false,
+      "block": "senescent-cells",
+      "entries": [
+        {
+          "slug": "control-similarity",
+          "file": "submissions/senescence-transfer/control-similarity.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:00:25Z",
+          "verdict": "new-best",
+          "score": 0.393652,
+          "perOrigin": {
+            "haec-ir": 0.69592,
+            "huvec-ir": 0.69592,
+            "imr90-ir": -0.232904,
+            "imr90-rs": -0.163182,
+            "wi38-dox": 0.687174,
+            "wi38-ir": 0.739079,
+            "wi38-ras": 0.269079,
+            "wi38-rs": 0.458133
+          },
+          "residual": 0.293834
+        },
+        {
+          "slug": "shared-traits",
+          "file": "submissions/senescence-transfer/shared-traits.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:00:25Z",
+          "verdict": "new-best",
+          "score": 0.319596,
+          "perOrigin": {
+            "haec-ir": 0.306897,
+            "huvec-ir": 0.251249,
+            "imr90-ir": -0.047057,
+            "imr90-rs": 0.14336,
+            "wi38-dox": 0.478214,
+            "wi38-ir": 0.496688,
+            "wi38-ras": 0.362084,
+            "wi38-rs": 0.56533
+          },
+          "residual": 0.269483
+        },
+        {
+          "slug": "mean-shift",
+          "file": "submissions/senescence-transfer/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:00:25Z",
+          "verdict": "new-best",
+          "score": 0.264209,
+          "perOrigin": {
+            "haec-ir": 0.212908,
+            "huvec-ir": 0.129361,
+            "imr90-ir": 0.004306,
+            "imr90-rs": 0.051015,
+            "wi38-dox": 0.395968,
+            "wi38-ir": 0.44416,
+            "wi38-ras": 0.320336,
+            "wi38-rs": 0.55562
+          },
+          "residual": 0.0
+        }
+      ],
+      "best": "control-similarity",
       "notes": []
     },
     {
@@ -222,7 +315,8 @@
           "mergedAt": "2026-12-03T23:07:48Z",
           "verdict": "new-best",
           "score": 0.356734,
-          "perOrigin": {}
+          "perOrigin": {},
+          "residual": null
         }
       ],
       "best": "balanced-logistic",
