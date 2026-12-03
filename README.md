@@ -60,7 +60,7 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`eu-mortality-2025`** (prospective, open): 3 entries, no score yet.
 - **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
 - **`methylation-age`** (backtest, open): 1 entries, best `26.150000` by `median-age`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T22:54:32Z)
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T22:56:25Z)
 <!-- results:end -->
 
 ## How it works
