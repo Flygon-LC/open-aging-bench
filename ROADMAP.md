@@ -1,6 +1,6 @@
 # Roadmap
 
-As of 2026-11-28 the aim is a public, machine-scored set of building blocks covering all seven
+As of 2026-12-03 the aim is a public, machine-scored set of building blocks covering all seven
 SENS damage classes, and the measurements needed to see whether those repairs change aging as a
 whole. The seven classes are from de Grey et al., Ann. N.Y. Acad. Sci. 2002
 ([doi:10.1111/j.1749-6632.2002.tb02115.x](https://doi.org/10.1111/j.1749-6632.2002.tb02115.x)):
@@ -22,24 +22,25 @@ issues. Do not open a pull request that adds a task before that issue.
 
 How fast death rates change with age. This is one population-level trace of aging as a whole.
 It is not a repair of any of the seven classes, and another forecast here is not progress on
-them. Leave these tasks as they are until a damage-class task is open.
+them. Leave these tasks as they are.
 
 - `eu-mortality-backtest` (opened 2026-11-28)
 - `eu-mortality-2025` (opened 2026-11-28, prospective)
 
+`cell-loss-fibers` is open. These two stay as they are.
+
 ### Molecular pilots
 
-[Run the four protocols](molecular/README.md). Two public GEO studies supply the methylation train/test cohorts and one supplies a fibroblast stage-transfer pilot and a held-out combination pilot. Public scoring rounds still need redistribution clearance and hidden outcomes.
+[Run the four protocols](molecular/README.md). Two public GEO studies supply the methylation train/test cohorts and one supplies a fibroblast stage-transfer pilot and a held-out combination pilot. The fibroblast pilots still need redistribution clearance and hidden outcomes.
 
 ## Planned: other measurements
 
 Each needs its data snapshot, licence check, split and brief before it opens.
 
-- **Damage readouts.** The [same-platform pilot](molecular/README.md#chronological-age-across-cohorts) has a baseline result. Train an age predictor on one public DNA-methylation cohort (GEO) and score
-  it on another from a different platform or population. Score: median absolute error in years,
-  plus the correlation of age acceleration with mortality where the cohort has it. A readout of
-  damage, not a repair. Open questions: which GEO series allow redistribution of processed beta
-  values, and whether series matrices of several hundred MB are workable in CI.
+- **Damage readouts.** `methylation-age` is open (2026-12-03): predict chronological age on the
+  held-out cohort, scored by median absolute error in years. The [same-platform pilot](molecular/README.md#chronological-age-across-cohorts)
+  is that split. A readout of damage, not a repair. A later readout can add the correlation of age
+  acceleration with mortality where a cohort publishes it.
 - **Reproduce published lifespan results.** Reproduce the reported median and maximum lifespan
   effects of published Interventions Testing Program compounds from the raw survival data (Mouse
   Phenome Database). Score: agreement with the published estimates within a stated tolerance.
@@ -58,7 +59,7 @@ should take.
 
 | Block | Damage |
 |---|---|
-| `cell-loss` | Cell loss and tissue atrophy |
+| `cell-loss` | Cell loss and tissue atrophy. Open task: `cell-loss-fibers` |
 | `nuclear-mutations` | Cancer-causing nuclear mutations |
 | `mito-mutations` | Mitochondrial mutations |
 | `senescent-cells` | Death-resistant cells |

@@ -56,9 +56,11 @@ generated from [`questions/questions.json`](questions/questions.json).
 ## Results
 
 <!-- results:start (tools/build_results.py) -->
+- **`cell-loss-fibers`** (backtest, open): 1 entries, best `10.020868` by `median-by-type`.
 - **`eu-mortality-2025`** (prospective, open): 3 entries, no score yet.
 - **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-11-28T19:46:02Z)
+- **`methylation-age`** (backtest, open): 1 entries, best `26.150000` by `median-age`.
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T22:54:32Z)
 <!-- results:end -->
 
 ## How it works

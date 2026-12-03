@@ -1,12 +1,14 @@
 """Score a sandbox output against the pinned data. Trusted code, outside the sandbox."""
-import json, math
+import csv, hashlib, json, math, statistics
 
-from bench.data import load_mx
+from bench.data import load_mx, table_root
 
 
 def score(t, output):
     """Returns {"score", "perOrigin", "cells"} or, for a prospective task whose target year is not in the
     snapshot yet, {"score": None, "pending": True}. Raises ValueError on malformed output."""
+    if t.get("format") == "table":
+        return score_table(t, output)
     mx, _ = load_mx(t)
     a0, a1 = t["inputAges"]
     s0, s1 = t["scoredAges"]
@@ -41,7 +43,42 @@ def score(t, output):
     return {"score": round(total / n_total, 6), "perOrigin": per, "cells": n_total}
 
 
+def score_table(t, output):
+    """Mean or median absolute error between the prediction and referee/truth.csv. Lower is better."""
+    cols = t["target"]
+    ids, got, values = output.get("ids"), output.get("columns"), output.get("values")
+    if got != cols or not isinstance(ids, list) or not isinstance(values, list):
+        raise ValueError("output does not carry the task's target columns")
+    truth = {}
+    with (table_root(t) / "referee" / "truth.csv").open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            truth[row["id"]] = [float(row[c]) for c in cols]
+    if sorted(map(str, ids)) != sorted(truth):
+        raise ValueError("output ids do not match the held-out rows")
+    err = []
+    for donor, row in zip(ids, values):
+        if not isinstance(row, list) or len(row) != len(cols):
+            raise ValueError("a prediction row has the wrong number of columns")
+        for pred, actual in zip(row, truth[str(donor)]):
+            pred = float(pred)
+            if not math.isfinite(pred):
+                raise ValueError("a prediction is not finite")
+            err.append(abs(pred - actual))
+    if not err:
+        raise ValueError("no scored cells")
+    agg = t["metric"].get("aggregation", "mean")
+    if agg == "mean":
+        value = sum(err) / len(err)
+    elif agg == "median":
+        value = statistics.median(err)
+    else:
+        raise ValueError(f"unknown aggregation {agg}")
+    return {"score": round(float(value), 6), "perOrigin": {}, "cells": len(err)}
+
+
 def forecast_sha(output):
-    import hashlib
-    return hashlib.sha256(json.dumps({k: v["forecast"] for k, v in output["origins"].items()}, sort_keys=True,
-                                     separators=(",", ":")).encode()).hexdigest()
+    if "origins" in output:
+        payload = {k: v["forecast"] for k, v in output["origins"].items()}
+    else:
+        payload = {"ids": output["ids"], "columns": output["columns"], "values": output["values"]}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()

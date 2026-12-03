@@ -2,7 +2,7 @@
 nothing later. Trusted code, outside the sandbox. The years being scored never enter the sandbox."""
 import json, math, pathlib
 
-from bench.data import load_mx
+from bench.data import load_mx, table_root
 
 
 def inputs(t):
@@ -21,7 +21,20 @@ def inputs(t):
     return out
 
 
+def write_table(t, directory):
+    """Copy the public tables only. The referee file stays outside the sandbox."""
+    d = pathlib.Path(directory)
+    d.mkdir(parents=True, exist_ok=True)
+    names = []
+    for name in ("train-x.csv", "train-y.csv", "test-x.csv"):
+        (d / name).write_bytes((table_root(t) / "public" / name).read_bytes())
+        names.append(name)
+    return names
+
+
 def write(t, directory):
+    if t.get("format") == "table":
+        return write_table(t, directory)
     d = pathlib.Path(directory)
     d.mkdir(parents=True, exist_ok=True)
     names = []

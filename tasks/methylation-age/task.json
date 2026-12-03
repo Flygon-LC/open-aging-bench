@@ -1,0 +1,27 @@
+{
+  "id": "methylation-age",
+  "block": "measure-damage",
+  "title": "Predict chronological age from blood methylation",
+  "kind": "backtest",
+  "status": "open",
+  "opened": "2026-12-03",
+  "format": "table",
+  "data": "methylation-age",
+  "target": ["age_years"],
+  "metric": {
+    "name": "median_ae_years",
+    "aggregation": "median",
+    "lowerIsBetter": true,
+    "definition": "median absolute error in years over the 93 held-out samples"
+  },
+  "limits": {
+    "seconds": 120,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "forecast(train_x, train_y, test_x) -> one age_years per held-out sample; see tasks/methylation-age/README.md",
+  "record": {
+    "relativeImprovement": 0.01,
+    "rule": "a new best must beat the current best score by at least 1% (relative)"
+  }
+}

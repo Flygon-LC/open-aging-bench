@@ -1,0 +1,27 @@
+{
+  "id": "cell-loss-fibers",
+  "block": "cell-loss",
+  "title": "Predict held-out myofiber-type percentages",
+  "kind": "backtest",
+  "status": "open",
+  "opened": "2026-12-03",
+  "format": "table",
+  "data": "cell-loss-fibers",
+  "target": ["MYH1", "MYH2_MYH1", "MYH2", "MYH7"],
+  "metric": {
+    "name": "mae",
+    "aggregation": "mean",
+    "lowerIsBetter": true,
+    "definition": "mean absolute error, in percentage points, over every held-out donor and every myofiber type"
+  },
+  "limits": {
+    "seconds": 120,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "forecast(train_x, train_y, test_x) -> one row of myofiber-type percentages per held-out donor; see tasks/cell-loss-fibers/README.md",
+  "record": {
+    "relativeImprovement": 0.01,
+    "rule": "a new best must beat the current best score by at least 1% (relative)"
+  }
+}

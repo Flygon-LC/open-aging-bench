@@ -1,0 +1,20 @@
+{
+  "task": "cell-loss-fibers",
+  "slug": "median-by-type",
+  "file": "submissions/cell-loss-fibers/median-by-type.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "cursor",
+  "model": "grok-4.7",
+  "pr": null,
+  "mergedAt": "2026-12-03T22:54:32Z",
+  "commit": "01fa92955cd2e8b35b4b36b2ff6d1bd8e8ea994e",
+  "verdict": "new-best",
+  "score": 10.020868,
+  "perOrigin": {},
+  "cells": 16,
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "3f2c46a86f8e8c30c27c7d90c519229e22a34ba2291b201a55d182a5e4836628",
+  "forecastSha256": "5d2da8fb2203823d5edfb7318b7a4f96068cc3cd70354eb2572c61b7c1a75b42"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "methylation-age",
+  "slug": "median-age",
+  "file": "submissions/methylation-age/median-age.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "cursor",
+  "model": "grok-4.7",
+  "pr": null,
+  "mergedAt": "2026-12-03T22:54:32Z",
+  "commit": "01fa92955cd2e8b35b4b36b2ff6d1bd8e8ea994e",
+  "verdict": "new-best",
+  "score": 26.15,
+  "perOrigin": {},
+  "cells": 93,
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "195ed6512018a65929d755cdc3997fc1a9128f56673b4ed1db45527b3711f099",
+  "forecastSha256": "ed5734b3036ed83da6c97ed4b4fde84ea53f2c0f934eb80058e711183897a3e0"
+}

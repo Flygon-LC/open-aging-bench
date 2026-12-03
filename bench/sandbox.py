@@ -17,11 +17,21 @@ This file is the whole interface a submission sees:
 
 The same history object is passed for every population at once, so multi-population (coherent) models
 are possible. Randomness must be seeded inside forecast(): the same inputs must give the same outputs.
+
+A table task mounts train-x.csv, train-y.csv and test-x.csv instead, and calls:
+
+    def forecast(train_x, train_y, test_x):
+        each argument is a pandas DataFrame indexed by id
+        train_y holds the training labels
+        return a DataFrame with test_x's index and train_y's columns, or an array of that shape
+
+The scored labels are not in the sandbox.
 """
 import importlib.util, json, math, pathlib, sys, time
 from types import SimpleNamespace
 
 import numpy as np
+import pandas as pd
 
 
 def load(path):
@@ -60,7 +70,41 @@ def check(out, h, horizon):
     return clean
 
 
+def run_table(mod, in_dir, out_file):
+    def frame(name):
+        df = pd.read_csv(pathlib.Path(in_dir) / name)
+        if "id" not in df.columns:
+            raise ValueError(f"{name} has no id column")
+        if df["id"].duplicated().any():
+            raise ValueError(f"{name} repeats an id")
+        return df.set_index("id")
+
+    train_x, train_y, test_x = frame("train-x.csv"), frame("train-y.csv"), frame("test-x.csv")
+    if not train_x.index.equals(train_y.index):
+        raise ValueError("train-x and train-y ids differ")
+    t0 = time.monotonic()
+    pred = mod.forecast(train_x, train_y, test_x)
+    seconds = round(time.monotonic() - t0, 3)
+    if isinstance(pred, pd.DataFrame):
+        if list(pred.columns) != list(train_y.columns):
+            raise ValueError(f"forecast columns {list(pred.columns)} differ from {list(train_y.columns)}")
+        pred = pred.reindex(test_x.index)
+        values = pred.to_numpy(dtype=float)
+    else:
+        values = np.asarray(pred, dtype=float)
+    if values.shape != (len(test_x), train_y.shape[1]):
+        raise ValueError(f"forecast has shape {values.shape}, expected {(len(test_x), train_y.shape[1])}")
+    if not np.all(np.isfinite(values)):
+        raise ValueError("forecast has values that are not finite")
+    result = {"seconds": seconds, "ids": [str(i) for i in test_x.index], "columns": [str(c) for c in train_y.columns],
+              "values": values.tolist()}
+    pathlib.Path(out_file).write_text(json.dumps(result, separators=(",", ":")))
+
+
 def main(sub, in_dir, out_file):
+    if (pathlib.Path(in_dir) / "train-x.csv").is_file():
+        run_table(load(sub), in_dir, out_file)
+        return
     mod = load(sub)
     result = {"origins": {}}
     for f in sorted(pathlib.Path(in_dir).glob("origin-*.json")):
