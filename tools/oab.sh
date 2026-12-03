@@ -34,7 +34,9 @@ case "${1:-}" in
     task_ok "${2:-}" || { echo "usage: tools/oab.sh new <task> <slug>  (task: a directory in tasks/)"; exit 2; }
     slug_ok "${3:-}" || { echo "slug: 3-60 characters of a-z, 0-9 and -, starting with a letter or digit"; exit 2; }
     f="submissions/$2/$3.py"; [ -e "$f" ] && { echo "$f exists: pick another slug"; exit 2; }
-    cp tasks/TEMPLATE.py "$f" && echo "wrote $f: describe the method in the docstring, then tools/oab.sh check $f"
+    fmt=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get("format",""))' "tasks/$2/task.json")
+    if [ "$fmt" = "table" ]; then src=tasks/TEMPLATE_TABLE.py; else src=tasks/TEMPLATE.py; fi
+    cp "$src" "$f" && echo "wrote $f: describe the method in the docstring, then tools/oab.sh check $f"
     ;;
   check)
     [ -f "${2:-}" ] || { echo "usage: tools/oab.sh check submissions/<task>/<slug>.py"; exit 2; }

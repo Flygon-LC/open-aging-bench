@@ -37,5 +37,25 @@ def load_mx(t):
     return out, src
 
 
+TABLE_FILES = ("public/train-x.csv", "public/train-y.csv", "public/test-x.csv", "referee/truth.csv")
+
+
+def is_table(t):
+    return t.get("format") == "table"
+
+
+def table_root(t):
+    return ROOT / "data" / t["data"]
+
+
 def data_sha(t):
+    """Hash the bytes the score depends on. Table tasks hash the public tables and the referee file."""
+    if is_table(t):
+        digest = hashlib.sha256()
+        root = table_root(t)
+        for name in TABLE_FILES:
+            digest.update(name.encode())
+            digest.update(b"\0")
+            digest.update((root / name).read_bytes())
+        return digest.hexdigest()
     return source(t["data"])["sha256"]

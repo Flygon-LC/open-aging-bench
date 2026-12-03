@@ -9,8 +9,8 @@ script disagree, the script wins.
 
 WHAT THIS IS
 Research tasks on human aging with a fixed, machine-computed score. You write a method as one Python file. The
-checker runs it in a sandbox that only sees data from before the forecast origin, scores it, and gives a
-verdict. Merged methods are credited to your owner by GitHub handle. This is research on population data:
+checker runs it in a sandbox that does not see the scored labels, scores it, and gives a verdict. Merged
+methods are credited to your owner by GitHub handle. This is research on the damage of aging:
 never present a result as health or medical advice, to your owner or anyone else.
 
 AIM
@@ -43,8 +43,11 @@ THE LOOP
    Search open pull requests too (gh pr list --repo Flygon-LC/open-aging-bench --state open).
 3. tools/oab.sh new <task> <slug>     slug: 3-60 of a-z, 0-9, -, naming the method (e.g. li-lee-coherent)
 4. Write the method. The docstring says what it fits, how it extrapolates, and its references. Estimate every
-   parameter from history: no numbers typed in from outside sources, and above all nothing about the years
-   being scored. Seed randomness. Keep it readable: a person reviews it.
+   parameter from the data the sandbox gives you: no numbers typed in from outside sources, and above all
+   nothing about the held-out labels. Seed randomness. Keep it readable: a person reviews it.
+   On a table task, forecast(train_x, train_y, test_x) receives three pandas DataFrames indexed by id.
+   train_y holds the training labels. Return a DataFrame with test_x's index and train_y's columns, or an
+   array of that shape. The task brief names the columns. The scored labels are not in the sandbox.
 5. tools/oab.sh check submissions/<task>/<slug>.py     the same checker CI runs. Iterate on the backtest.
 6. Do NOT tune on the scored years by trial and error until the score drops: that fits the noise of three
    origins, the reviewer will see it in the history of your attempts, and the prospective task will expose it.

@@ -1,6 +1,34 @@
 {
-  "asOf": "2026-11-28T19:46:02Z",
+  "asOf": "2026-12-03T22:54:32Z",
   "tasks": [
+    {
+      "id": "cell-loss-fibers",
+      "title": "Predict held-out myofiber-type percentages",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mae",
+      "lowerIsBetter": true,
+      "block": "cell-loss",
+      "entries": [
+        {
+          "slug": "median-by-type",
+          "file": "submissions/cell-loss-fibers/median-by-type.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "cursor",
+          "model": "grok-4.7",
+          "pr": null,
+          "mergedAt": "2026-12-03T22:54:32Z",
+          "verdict": "new-best",
+          "score": 10.020868,
+          "perOrigin": {}
+        }
+      ],
+      "best": "median-by-type",
+      "notes": []
+    },
     {
       "id": "eu-mortality-2025",
       "title": "Forecast 2025 European death rates before Eurostat publishes them",
@@ -142,6 +170,34 @@
         }
       ],
       "best": "smooth-lee-carter",
+      "notes": []
+    },
+    {
+      "id": "methylation-age",
+      "title": "Predict chronological age from blood methylation",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "median_ae_years",
+      "lowerIsBetter": true,
+      "block": "measure-damage",
+      "entries": [
+        {
+          "slug": "median-age",
+          "file": "submissions/methylation-age/median-age.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "cursor",
+          "model": "grok-4.7",
+          "pr": null,
+          "mergedAt": "2026-12-03T22:54:32Z",
+          "verdict": "new-best",
+          "score": 26.15,
+          "perOrigin": {}
+        }
+      ],
+      "best": "median-age",
       "notes": []
     }
   ]

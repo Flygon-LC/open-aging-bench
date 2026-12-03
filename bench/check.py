@@ -102,7 +102,8 @@ def check(rel, sandbox="docker", forecast_out=None):
             s = score.score(t, out)
         except ValueError as e:
             return {**base, "verdict": "rejected", "reason": str(e)}
-        res = {**base, "forecastSha256": score.forecast_sha(out), "seconds": round(sum(o["seconds"] for o in out["origins"].values()), 2), **s}
+        seconds = float(out["seconds"]) if t.get("format") == "table" else sum(o["seconds"] for o in out["origins"].values())
+        res = {**base, "forecastSha256": score.forecast_sha(out), "seconds": round(seconds, 2), **s}
         if s.get("pending"):
             return {**res, "verdict": "locked", "reason": f"forecast for {t.get('targetYear')} recorded; scored when Eurostat publishes it"}
         b = best(task_id, exclude=slug)

@@ -1,5 +1,5 @@
 """Tests for the checker. Run: python3 -I -m unittest discover -s tests -t . -v"""
-import json, math, pathlib, shutil, tempfile, unittest
+import csv, json, math, pathlib, shutil, tempfile, unittest
 
 from bench import check, data, lint, prepare, score
 
@@ -125,6 +125,32 @@ class EndToEnd(unittest.TestCase):
     def test_prospective_submission_is_locked(self):
         rel = "submissions/eu-mortality-2025/random-walk.py"
         self.assertEqual(check.check(rel, "local")["verdict"], "locked")
+
+    def test_table_tasks_hide_labels_and_score_a_baseline(self):
+        cases = {
+            "cell-loss-fibers": ("median-by-type.py", ["MYH1", "MYH2_MYH1", "MYH2", "MYH7"]),
+            "methylation-age": ("median-age.py", ["age_years"]),
+        }
+        for tid, (slug, cols) in cases.items():
+            with self.subTest(task=tid):
+                t = data.task(tid)
+                root = data.table_root(t)
+                header = (root / "public" / "test-x.csv").read_text().splitlines()[0].split(",")
+                for col in cols:
+                    self.assertNotIn(col, header)
+                def ids(path):
+                    with path.open(newline="") as handle:
+                        return {r["id"] for r in csv.DictReader(handle)}
+
+                train, test, truth = ids(root / "public" / "train-x.csv"), ids(root / "public" / "test-x.csv"), ids(root / "referee" / "truth.csv")
+                self.assertTrue(train.isdisjoint(test))
+                self.assertEqual(test, truth)
+                mounted = prepare.write(t, pathlib.Path(tempfile.mkdtemp()))
+                self.assertEqual(mounted, ["train-x.csv", "train-y.csv", "test-x.csv"])
+                v = check.check(f"submissions/{tid}/{slug}", "local")
+                self.assertIn(v["verdict"], check.OK)
+                self.assertGreater(v["score"], 0)
+                self.assertEqual(v["cells"], len(test) * len(cols))
 
 
 if __name__ == "__main__":

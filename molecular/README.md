@@ -23,7 +23,7 @@ for track in aging-transfer split-comparison methylation-age; do
 done
 ```
 
-The source manifest pins the exact download bytes. The two blood matrices total about 90 MB compressed. The fibroblast coverage files total about 1.2 GB. These commands rebuild the splits and scores locally. Study-specific redistribution rights require review before opening a public submission round.
+The source manifest pins the exact download bytes. The two blood matrices total about 90 MB compressed. The fibroblast coverage files total about 1.2 GB. These commands rebuild the splits and scores locally. The public task `methylation-age` is the committed 32-probe snapshot of the age split. The fibroblast coverage files are not a public submission round.
 
 | Pilot | Evaluation set | Constant baseline | Ridge regression |
 |---|---|---:|---:|

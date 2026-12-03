@@ -36,5 +36,32 @@
     "maxAge": 84,
     "rows": 117300,
     "sha256": "6cffc69f481631a8822ebb4628a42486c0a3cfc5d2dec87943ddd8dffc8cea20"
+  },
+  "cell-loss-fibers": {
+    "file": "data/cell-loss-fibers/source.xlsx",
+    "title": "Human skeletal muscle aging atlas, supplementary myofiber-type percentages",
+    "page": "https://doi.org/10.1038/s43587-024-00613-3",
+    "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-024-00613-3/MediaObjects/43587_2024_613_MOESM7_ESM.xlsx",
+    "license": "CC BY 4.0, the article including this supplementary table",
+    "retrieved": "2026-12-03",
+    "sha256": "20eb575736aa66b5578289526b0cbedec4d38b9708f5d4001fedc65c7d6e4016"
+  },
+  "methylation-age": {
+    "title": "32-probe whole-blood methylation tables derived from two GEO series matrices",
+    "page": "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data and does not accept submitter restrictions on reuse. The repo stores the derived 32-probe tables, not the series matrices.",
+    "retrieved": "2026-12-03",
+    "files": [
+      {
+        "accession": "GSE41037",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41037/matrix/GSE41037_series_matrix.txt.gz",
+        "sha256": "672d31ef4220eac692c358ff1bbdc77c0f895ec3ffd788845261489ec0e5f9ce"
+      },
+      {
+        "accession": "GSE20236",
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20236/matrix/GSE20236_series_matrix.txt.gz",
+        "sha256": "ab083bda21d9a57ee413fd62d2ec91075c065585aca7135bac39090b605f12c2"
+      }
+    ]
   }
 }
