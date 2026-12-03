@@ -1,0 +1,27 @@
+gsm,title,model,role,batch,cell_line,cell_type,tissue,inducer,library_size
+O1_negative_control_17days_exp1,"O1, age 53",o1-mptr,control,exp1-d17,O1,fibroblast,skin,transient-oskm,1000000
+O1_transiently_reprogrammed_17days_exp1,"O1, age 53",o1-mptr,treated,exp1-d17,O1,fibroblast,skin,transient-oskm,1000000
+O2_negative_control_13days_exp1,"O2, age 53",o2-mptr,control,exp1-d13,O2,fibroblast,skin,transient-oskm,1000000
+O2_transiently_reprogrammed_13days_exp1,"O2, age 53",o2-mptr,treated,exp1-d13,O2,fibroblast,skin,transient-oskm,1000000
+O2_negative_control_17days_exp1,"O2, age 53",o2-mptr,control,exp1-d17,O2,fibroblast,skin,transient-oskm,1000000
+O2_transiently_reprogrammed_17days_exp1,"O2, age 53",o2-mptr,treated,exp1-d17,O2,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_13days_exp1,"O3, age 38",o3-mptr,control,exp1-d13,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_13days_exp1,"O3, age 38",o3-mptr,treated,exp1-d13,O3,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_15days_exp1,"O3, age 38",o3-mptr,control,exp1-d15,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_15days_exp1,"O3, age 38",o3-mptr,treated,exp1-d15,O3,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_17days_exp1,"O3, age 38",o3-mptr,control,exp1-d17,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_17days_exp1,"O3, age 38",o3-mptr,treated,exp1-d17,O3,fibroblast,skin,transient-oskm,1000000
+O1_negative_control_10days_exp2,"O1, age 53",o1-mptr,control,exp2-d10,O1,fibroblast,skin,transient-oskm,1000000
+O1_transiently_reprogrammed_10days_exp2,"O1, age 53",o1-mptr,treated,exp2-d10,O1,fibroblast,skin,transient-oskm,1000000
+O2_negative_control_10days_exp2,"O2, age 53",o2-mptr,control,exp2-d10,O2,fibroblast,skin,transient-oskm,1000000
+O2_transiently_reprogrammed_10days_exp2,"O2, age 53",o2-mptr,treated,exp2-d10,O2,fibroblast,skin,transient-oskm,1000000
+O2_negative_control_13days_exp2,"O2, age 53",o2-mptr,control,exp2-d13,O2,fibroblast,skin,transient-oskm,1000000
+O2_transiently_reprogrammed_13days_exp2,"O2, age 53",o2-mptr,treated,exp2-d13,O2,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_10days_exp2,"O3, age 38",o3-mptr,control,exp2-d10,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_10days_exp2,"O3, age 38",o3-mptr,treated,exp2-d10,O3,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_13days_exp2,"O3, age 38",o3-mptr,control,exp2-d13,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_13days_exp2,"O3, age 38",o3-mptr,treated,exp2-d13,O3,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_15days_exp2,"O3, age 38",o3-mptr,control,exp2-d15,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_15days_exp2,"O3, age 38",o3-mptr,treated,exp2-d15,O3,fibroblast,skin,transient-oskm,1000000
+O3_negative_control_17days_exp2,"O3, age 38",o3-mptr,control,exp2-d17,O3,fibroblast,skin,transient-oskm,1000000
+O3_transiently_reprogrammed_17days_exp2,"O3, age 38",o3-mptr,treated,exp2-d17,O3,fibroblast,skin,transient-oskm,1000000

@@ -1,0 +1,31 @@
+{
+  "id": "reprogramming-response",
+  "block": "epigenetic",
+  "rung": 1,
+  "title": "Predict how transient reprogramming changes a new donor's fibroblasts",
+  "kind": "backtest",
+  "type": "response",
+  "status": "open",
+  "opened": "2026-12-03",
+  "data": "gill2022-mptr",
+  "folds": [
+    "o1-mptr",
+    "o2-mptr",
+    "o3-mptr"
+  ],
+  "metric": {
+    "name": "mean_pearson_residual",
+    "lowerIsBetter": false,
+    "definition": "mean over the 3 held-out donors of the Pearson correlation, across the scored genes, between the predicted and the measured fold change (transiently reprogrammed minus negative control, log2(RPM+1), per experiment and reprogramming length, averaged), after subtracting the other two donors' average fold change from both; the mean-shift baseline scores 0. The plain correlation is reported as \"pearson\""
+  },
+  "limits": {
+    "seconds": 600,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "predict(train, target) -> array (n_genes,) of predicted log2 fold changes; see bench/sandbox.py",
+  "record": {
+    "absoluteImprovement": 0.005,
+    "rule": "a new best must beat the current best mean correlation by at least 0.005"
+  }
+}

@@ -148,11 +148,20 @@ class MoreResponseTasks(unittest.TestCase):
             self.assertFalse(treated & given, fold)
 
     def test_truth_scores_one_on_both(self):
-        for tid in ("senescence-cross-study", "mito-stress-response"):
+        for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response"):
             t = data.task(tid)
             snap = data.load_response(t)
             out = {"origins": {m: {"seconds": 0, "forecast": data.fold_change(snap, m)} for m in t["folds"]}}
             self.assertAlmostEqual(score.score(t, out)["score"], 1.0, places=5, msg=tid)
+
+    def test_reprogramming_is_ranked_beyond_the_average_response(self):
+        t = data.task("reprogramming-response")
+        v = check.check("submissions/reprogramming-response/mean-shift.py", "local")
+        self.assertEqual(v["score"], 0.0)
+        self.assertGreater(v["pearson"], 0.5)
+        for fold, payload in prepare.response_inputs(t):
+            donor = fold.split("-")[0].upper()
+            self.assertNotIn(donor, {s["cell_line"] for s in payload["train"]["samples"]}, fold)
 
 
 class Score(unittest.TestCase):

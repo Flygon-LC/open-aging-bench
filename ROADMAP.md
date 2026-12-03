@@ -30,6 +30,9 @@ issues. Do not open a pull request that adds a task before that issue.
 - `mito-stress-response` (opened 2026-12-03): mitochondrial mutations (MitoSENS), rung 1. A held-out
   donor's response to chronic oligomycin or mitochondrial nutrient-uptake inhibitors (GSE179848, Sturm
   et al. 2022). Baselines: mean shift 0.390, control similarity 0.392, shared traits 0.483.
+- `reprogramming-response` (opened 2026-12-03): epigenetic rejuvenation, beyond the SENS classes,
+  rung 1. A held-out donor's response to maturation phase transient reprogramming (GSE165177, Gill et
+  al. 2022), ranked on the residual beyond the average response (mean shift 0, control similarity 0.134).
 - `cell-loss-fibers` (opened 2026-12-03): cell loss and tissue atrophy (RepleniSENS).
 - `methylation-age` (opened 2026-12-03): damage readout.
 
@@ -41,15 +44,14 @@ on data the method never saw, and a method on one rung may call a method from th
 
 | Rung | Level | Question | SENS classes | Status |
 |---|---|---|---|---|
-| 1 | One cell | How a cell's expression changes under damage and repair: senescence, mitochondrial stress, lysosomal overload, partial reprogramming, in cell types not seen in training | ApoptoSENS, MitoSENS, LysoSENS | Open: `senescence-transfer`, `senescence-cross-study`, `mito-stress-response` |
+| 1 | One cell | How a cell's expression changes under damage and repair: senescence, mitochondrial stress, lysosomal overload, partial reprogramming, in cell types not seen in training | ApoptoSENS, MitoSENS, LysoSENS | Open: `senescence-transfer`, `senescence-cross-study`, `mito-stress-response`, `reprogramming-response` |
 | 2 | A cell over time | The path into senescence, or back out under partial reprogramming, scored on held-out time points | ApoptoSENS, epigenetic | Planned |
 | 3 | Cells together | What damaged cells do to their neighbours: senescence secretions, aged tissue neighbourhoods (conditioned-medium and spatial data) | ApoptoSENS | Planned |
 | 4 | Tissue | Cell loss, composition and matrix stiffening in aged tissue, predicted from cell-level models | RepleniSENS, GlycoSENS, AmyloSENS | Planned |
 | 5 | Organism | A published intervention's effect on mouse health and lifespan, scored against results reproduced from the raw data | all | Planned |
 | 6 | Human | Damage readouts and function in held-out human cohorts | all | Planned |
 
-Next for rung 1: lysosomal overload (LysoSENS), partial reprogramming (Gill et al. 2022, GSE165177),
-a single-cell senescence dataset, and mtDNA-mutation lines in place of chemical OXPHOS stress. Rung 2
+Next for rung 1: lysosomal overload (LysoSENS), a single-cell senescence dataset, and mtDNA-mutation lines in place of chemical OXPHOS stress. Rung 2
 can start from the same Cellular Lifespan Study: its time courses are already pinned in
 `data/sturm2022/` for days 21-115.
 

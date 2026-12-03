@@ -38,8 +38,12 @@ def score_response(t, output):
         # below 1e-4 everywhere is the mean shift itself plus rounding: no information beyond the average response
         resid[fold] = 0.0 if max(abs(x) for x in rp) < 1e-4 else round(pearson(rp, [y - m for y, m in zip(truth[fold], mu)]), 6)
     k = len(t["folds"])
-    return {"score": round(sum(per.values()) / k, 6), "perOrigin": per, "cells": n * k,
-            "residual": round(sum(resid.values()) / k, 6), "residualPerFold": resid}
+    full = round(sum(per.values()) / k, 6)
+    res = round(sum(resid.values()) / k, 6)
+    if t["metric"]["name"] == "mean_pearson_residual":  # ranked on the part beyond the average response
+        return {"score": res, "perOrigin": resid, "cells": n * k, "residual": res, "residualPerFold": resid,
+                "pearson": full, "pearsonPerFold": per}
+    return {"score": full, "perOrigin": per, "cells": n * k, "residual": res, "residualPerFold": resid}
 
 
 def score(t, output):

@@ -123,5 +123,26 @@
     "geneFilter": "HGNC protein-coding (approved symbol), mean CPM >= 1 over the 19 control samples",
     "sha256": "a5b5d61f30ad86c3feb46656b3542c64b608afe6d5b18c42e498fc08ae8e37b9",
     "samplesSha256": "35582199d8848e9b8dfc3ac8c02ee14094a682fcd8610dcca68e06f22ae7cdeb"
+  },
+  "gill2022-mptr": {
+    "file": "data/gill2022/counts.csv.gz",
+    "samples": "data/gill2022/samples.csv",
+    "title": "GSE165177, Gill et al. 2022: RNA-seq of maturation phase transient reprogramming (MPTR) in dermal fibroblasts from three middle-aged donors",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165177",
+    "paper": "https://doi.org/10.7554/eLife.71624",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165177/suppl/",
+    "rawSha256": {
+      "GSE165177_Log2_RPM_Transient_reprogramming.txt.gz": "e6f055a491900a8f8563a339d1f18d99a92690af53d8ff44d7cc9a164b66209c",
+      "GSE165177_Log2_RPM_Transient_reprogramming_part2_170621.txt.gz": "fca65676b19599491e139c583971a88f6bf2d177592d49558e57689e18e067e8"
+    },
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the paper is CC BY. Cite Gill et al., eLife 11:e71624 (2022). HGNC symbols are CC0.",
+    "retrieved": "2026-12-03T23:20:30Z",
+    "genes": 12014,
+    "geneFilter": "HGNC protein-coding Ensembl ids, mean RPM >= 1 over the 13 paired negative controls",
+    "values": "RPM = 2^(authors' log2 RPM); library_size 1e6",
+    "sha256": "0ada13d1ca6c714d80893af2144591d23bb629a6935442ae400ca0730c392687",
+    "samplesSha256": "99fc809396a307e512bf5ebb0f56647642d5c9e0a1e783cbb79a77a123c481b6"
   }
 }
