@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:22:02Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:59:22Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -9,6 +9,16 @@ Backtest task in `cell-loss`, open. Metric: `mae` (lower is better).
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|
 | 1 | [`median-by-type`](../submissions/cell-loss-fibers/median-by-type.py) ([#30](../../pull/30)) | 10.020868 | new-best | [aribradshaw](https://github.com/aribradshaw) | – | 2026-12-03 |
+
+### `culture-aging-trajectory`: Predict where a fibroblast line's gene expression is heading as it ages in culture, from its early time points
+
+Backtest task in `senescent-cells`, open. Metric: `mean_pearson_lfc` (higher is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`mean-shift`](../submissions/culture-aging-trajectory/mean-shift.py) | 0.564323 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+| 2 | [`same-condition`](../submissions/culture-aging-trajectory/same-condition.py) | 0.559232 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+| 3 | [`early-extrapolation`](../submissions/culture-aging-trajectory/early-extrapolation.py) | 0.545768 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 
 ### `eu-mortality-2025`: Forecast 2025 European death rates before Eurostat publishes them
 

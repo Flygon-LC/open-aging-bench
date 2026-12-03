@@ -1,0 +1,39 @@
+{
+  "task": "culture-aging-trajectory",
+  "slug": "same-condition",
+  "file": "submissions/culture-aging-trajectory/same-condition.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:59:22Z",
+  "commit": "2d43808dbe6e45ba32359a103e0020aad6a22687",
+  "verdict": "scored",
+  "score": 0.559232,
+  "perOrigin": {
+    "hc1-aging": 0.718713,
+    "hc2-aging": 0.78303,
+    "hc3-aging": 0.719214,
+    "surf11-aging": 0.386704,
+    "surf12-aging": 0.52274,
+    "surf13-aging": 0.224992
+  },
+  "cells": 77496,
+  "residual": 0.248394,
+  "residualPerFold": {
+    "hc1-aging": 0.346693,
+    "hc2-aging": 0.46596,
+    "hc3-aging": 0.062828,
+    "surf11-aging": 0.235605,
+    "surf12-aging": 0.324168,
+    "surf13-aging": 0.055109
+  },
+  "seconds": 0.0,
+  "bestBefore": {
+    "score": 0.564323,
+    "slug": "mean-shift"
+  },
+  "dataSha256": "1d00030c90b0136c11919381b028c1cd09a735a74deeb2fe18a6554571cb28b6",
+  "forecastSha256": "fbeb4dcd66472211b40498b7835b4fe933f654fc01586d904b67afaaa9ac883b"
+}

@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T23:22:02Z",
+  "asOf": "2026-12-03T23:59:22Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -28,6 +28,84 @@
         }
       ],
       "best": "median-by-type",
+      "notes": []
+    },
+    {
+      "id": "culture-aging-trajectory",
+      "title": "Predict where a fibroblast line's gene expression is heading as it ages in culture, from its early time points",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_lfc",
+      "lowerIsBetter": false,
+      "block": "senescent-cells",
+      "entries": [
+        {
+          "slug": "mean-shift",
+          "file": "submissions/culture-aging-trajectory/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:59:22Z",
+          "verdict": "new-best",
+          "score": 0.564323,
+          "perOrigin": {
+            "hc1-aging": 0.685493,
+            "hc2-aging": 0.74311,
+            "hc3-aging": 0.72512,
+            "surf11-aging": 0.419076,
+            "surf12-aging": 0.498858,
+            "surf13-aging": 0.314279
+          },
+          "residual": 0.0
+        },
+        {
+          "slug": "same-condition",
+          "file": "submissions/culture-aging-trajectory/same-condition.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:59:22Z",
+          "verdict": "scored",
+          "score": 0.559232,
+          "perOrigin": {
+            "hc1-aging": 0.718713,
+            "hc2-aging": 0.78303,
+            "hc3-aging": 0.719214,
+            "surf11-aging": 0.386704,
+            "surf12-aging": 0.52274,
+            "surf13-aging": 0.224992
+          },
+          "residual": 0.248394
+        },
+        {
+          "slug": "early-extrapolation",
+          "file": "submissions/culture-aging-trajectory/early-extrapolation.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:59:22Z",
+          "verdict": "scored",
+          "score": 0.545768,
+          "perOrigin": {
+            "hc1-aging": 0.673274,
+            "hc2-aging": 0.735194,
+            "hc3-aging": 0.683953,
+            "surf11-aging": 0.404502,
+            "surf12-aging": 0.498751,
+            "surf13-aging": 0.278937
+          },
+          "residual": -0.309751
+        }
+      ],
+      "best": "mean-shift",
       "notes": []
     },
     {

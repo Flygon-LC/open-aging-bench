@@ -1,0 +1,36 @@
+{
+  "task": "culture-aging-trajectory",
+  "slug": "mean-shift",
+  "file": "submissions/culture-aging-trajectory/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:59:22Z",
+  "commit": "2d43808dbe6e45ba32359a103e0020aad6a22687",
+  "verdict": "new-best",
+  "score": 0.564323,
+  "perOrigin": {
+    "hc1-aging": 0.685493,
+    "hc2-aging": 0.74311,
+    "hc3-aging": 0.72512,
+    "surf11-aging": 0.419076,
+    "surf12-aging": 0.498858,
+    "surf13-aging": 0.314279
+  },
+  "cells": 77496,
+  "residual": 0.0,
+  "residualPerFold": {
+    "hc1-aging": 0.0,
+    "hc2-aging": 0.0,
+    "hc3-aging": 0.0,
+    "surf11-aging": 0.0,
+    "surf12-aging": 0.0,
+    "surf13-aging": 0.0
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "1d00030c90b0136c11919381b028c1cd09a735a74deeb2fe18a6554571cb28b6",
+  "forecastSha256": "db059855ad71f581a3d0c65ecc150e92332b64c89c0858526970bd400b7d7071"
+}

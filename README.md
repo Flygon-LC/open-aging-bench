@@ -57,6 +57,7 @@ generated from [`questions/questions.json`](questions/questions.json).
 
 <!-- results:start (tools/build_results.py) -->
 - **`cell-loss-fibers`** (backtest, open): 1 entries, best `10.020868` by `median-by-type`.
+- **`culture-aging-trajectory`** (backtest, open): 3 entries, best `0.564323` by `mean-shift`.
 - **`eu-mortality-2025`** (prospective, open): 3 entries, no score yet.
 - **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
 - **`methylation-age`** (backtest, open): 1 entries, best `26.150000` by `median-age`.
@@ -65,7 +66,7 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`senescence-cross-study`** (backtest, open): 3 entries, best `0.470230` by `mean-shift`.
 - **`senescence-transfer`** (backtest, open): 3 entries, best `0.393652` by `control-similarity`.
 - **`senescent-cells-screen`** (backtest, open): 1 entries, best `0.356734` by `balanced-logistic`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T23:22:02Z)
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T23:59:22Z)
 <!-- results:end -->
 
 ## How it works
