@@ -1,5 +1,6 @@
 {
   "id": "eu-mortality-backtest",
+  "block": "measure-mortality",
   "title": "Forecast European death rates five years ahead (backtest)",
   "kind": "backtest",
   "status": "open",

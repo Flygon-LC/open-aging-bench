@@ -5,7 +5,7 @@ in README.md. Every number anyone reads comes from here: nothing about results i
     python3 -I tools/build_results.py           write
     python3 -I tools/build_results.py --check   exit 1 if the files are out of date (CI)
 """
-import json, pathlib, sys
+import json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 START, END = "<!-- results:start (tools/build_results.py) -->", "<!-- results:end -->"
@@ -19,8 +19,11 @@ def build():
         scored = sorted([e for e in entries if isinstance(e.get("score"), (int, float))], key=lambda e: (e["score"], e["mergedAt"]))
         pending = sorted([e for e in entries if e.get("score") is None], key=lambda e: e["mergedAt"])
         notes = sorted(str(p.relative_to(ROOT)) for p in (ROOT / "notes" / t["id"]).glob("*.md"))
-        tasks.append({"id": t["id"], "title": t["title"], "kind": t["kind"], "status": t["status"], "opened": t["opened"],
-                      "closes": t.get("closes"), "metric": t["metric"]["name"], "lowerIsBetter": t["metric"]["lowerIsBetter"],
+        row = {"id": t["id"], "title": t["title"], "kind": t["kind"], "status": t["status"], "opened": t["opened"],
+               "closes": t.get("closes"), "metric": t["metric"]["name"], "lowerIsBetter": t["metric"]["lowerIsBetter"]}
+        if isinstance(t.get("block"), str) and re.fullmatch(r"[a-z][a-z0-9-]{1,40}", t["block"]):
+            row["block"] = t["block"]
+        tasks.append({**row,
                       "entries": [{k: e.get(k) for k in ("slug", "file", "handle", "baseline", "agent", "model", "pr", "mergedAt",
                                                          "verdict", "score", "perOrigin")} for e in scored + pending],
                       "best": scored[0]["slug"] if scored else None, "notes": notes})
@@ -32,7 +35,7 @@ def markdown(lb):
     out = [f"Generated from `results/ledger/` by `tools/build_results.py`" + (f", as of {lb['asOf']}." if lb["asOf"] else "."), ""]
     for t in lb["tasks"]:
         out += [f"### `{t['id']}`: {t['title']}", "",
-                f"{t['kind'].capitalize()} task, {t['status']}" + (f", closes {t['closes']}" if t.get("closes") else "") +
+                f"{t['kind'].capitalize()} task" + (f" in `{t['block']}`" if t.get("block") else "") + f", {t['status']}" + (f", closes {t['closes']}" if t.get("closes") else "") +
                 f". Metric: `{t['metric']}` ({'lower' if t['lowerIsBetter'] else 'higher'} is better).", ""]
         if not t["entries"]:
             out += ["No entries yet.", ""]

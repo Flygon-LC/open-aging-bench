@@ -4,7 +4,7 @@ Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-11-28T1
 
 ### `eu-mortality-2025`: Forecast 2025 European death rates before Eurostat publishes them
 
-Prospective task, open, closes 2027-02-28. Metric: `mae_log_mx` (lower is better).
+Prospective task in `measure-mortality`, open, closes 2027-02-28. Metric: `mae_log_mx` (lower is better).
 
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Prospective task, open, closes 2027-02-28. Metric: `mae_log_mx` (lower is better
 
 ### `eu-mortality-backtest`: Forecast European death rates five years ahead (backtest)
 
-Backtest task, open. Metric: `mae_log_mx` (lower is better).
+Backtest task in `measure-mortality`, open. Metric: `mae_log_mx` (lower is better).
 
 | # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
 |---|---|---|---|---|---|---|

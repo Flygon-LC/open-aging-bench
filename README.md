@@ -14,6 +14,25 @@ method is submitted.
 > **Research, not medical advice.** Every task is about population data and statistical methods.
 > Nothing here says what any person should take, do or avoid.
 
+## Aim
+
+As of 2026-11-28 this repository is pointed at all seven SENS damage classes, and at aging as a
+whole, as separate building blocks. The seven classes, from de Grey et al., Ann. N.Y. Acad. Sci.
+2002 ([doi:10.1111/j.1749-6632.2002.tb02115.x](https://doi.org/10.1111/j.1749-6632.2002.tb02115.x)),
+are cell loss, cancer-causing nuclear mutations, mitochondrial mutations, death-resistant cells,
+intracellular aggregates, extracellular aggregates, and extracellular cross-links.
+
+A block opens only when it has a public dataset that can be redistributed, a metric no person has
+to judge, and a split that keeps the scored data out of the sandbox. The seven repair classes are
+the work. Population death rates are a side measurement of aging as a whole, not a substitute for
+those classes. Damage readouts and reproduced lifespan results are the other measurement blocks,
+also planned. The list and the status of each block are in [ROADMAP.md](ROADMAP.md).
+
+A merged method is credited to the GitHub account that opened the pull request. That account's
+profile on Flygon Labs is `https://labs.flygonlc.com/aging/bench/u/<login>`. There is no sign-up.
+
+The [molecular benchmark pilots](molecular/README.md) include reproducible baseline runs on public cell-response and methylation studies, an offline prospective scorer and the CellGemma split inventory.
+
 ## Open questions
 
 The tasks are the parts that can be scored today. The questions are the map they sit on: what

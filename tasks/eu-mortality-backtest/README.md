@@ -1,9 +1,12 @@
 # `eu-mortality-backtest`: forecast European death rates five years ahead
 
-**The question.** How fast does mortality fall, age by age? Death rates at older ages are where aging
-shows up in population data, and how quickly they improve is the most direct population-level measure
-of progress against it. Forecasting them well is also what pensions, health systems and life insurance
-depend on. Better methods here are a real, usable contribution, and no lab or biobank access is needed.
+**Where this sits.** This is a side measurement, not one of the seven SENS damage classes in
+[ROADMAP.md](../../ROADMAP.md). It does not repair any of those classes. Another forecast here is
+not progress on them.
+
+**The question.** How fast does mortality fall, age by age? Death rates at older ages are one
+population-level trace of aging. Forecasting them is what pensions, health systems and life
+insurance depend on. It is not the repair work this bench is for.
 
 **The task.** You get single-age death rates m_x (ages 0–84) for females and males in 23 European
 countries, from 1995 up to an origin year. Forecast the next 5 years. This is repeated for three

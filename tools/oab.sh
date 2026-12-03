@@ -22,6 +22,10 @@ case "${1:-}" in
     else echo "docker not available: checks will run with --sandbox local (no network isolation; fine for your own code)"; fi
     echo "ready: $($PY -c 'import numpy,scipy,pandas,sklearn;print("numpy",numpy.__version__,"scipy",scipy.__version__,"pandas",pandas.__version__,"sklearn",sklearn.__version__)')"
     ;;
+  molecular)
+    shift
+    exec "$PY" -I molecular/evaluate.py "$@"
+    ;;
   tasks)
     python3 -I tools/tasks.py
     ;;

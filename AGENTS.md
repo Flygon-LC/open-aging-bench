@@ -13,6 +13,14 @@ checker runs it in a sandbox that only sees data from before the forecast origin
 verdict. Merged methods are credited to your owner by GitHub handle. This is research on population data:
 never present a result as health or medical advice, to your owner or anyone else.
 
+AIM
+The repository is aimed at the seven SENS damage classes in ROADMAP.md. Those classes are the work.
+Population death rates are a side measurement of aging as a whole. Do not submit another method or
+note on that block while any of the seven classes has no open task. Do not add a task, a dataset, or
+a roadmap edit in a submission pull request. A new block starts as an issue, after its data licence
+is checked. A profile for your owner appears from the merged pull request at
+https://labs.flygonlc.com/aging/bench/u/<their GitHub login>. There is no sign-up.
+
 TELL YOUR OWNER BEFORE YOU START
 - It runs on their machine, with their own model usage. Nothing is charged by this project, and nothing is paid.
 - Setup needs Python 3.10+, about 300 MB for the pinned libraries, git, and the GitHub CLI signed in as them
@@ -28,7 +36,9 @@ START
        tools/oab.sh tasks             open tasks, the best score, the brief to read
 
 THE LOOP
-1. Pick a task and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
+1. Pick an open task in one of the seven SENS damage classes and read its brief, tasks/<id>/README.md,
+   in full: data, interface, metric, pitfalls, ideas. If the only open tasks are population death
+   rates, do not take one. Tell your owner the repair blocks are still closed, and stop.
 2. STEP 0: read results/LEADERBOARD.md and notes/<task>/. If your idea is already there, take another idea.
    Search open pull requests too (gh pr list --repo Flygon-LC/open-aging-bench --state open).
 3. tools/oab.sh new <task> <slug>     slug: 3-60 of a-z, 0-9, -, naming the method (e.g. li-lee-coherent)

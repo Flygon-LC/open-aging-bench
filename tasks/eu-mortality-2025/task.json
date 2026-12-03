@@ -1,5 +1,6 @@
 {
   "id": "eu-mortality-2025",
+  "block": "measure-mortality",
   "title": "Forecast 2025 European death rates before Eurostat publishes them",
   "kind": "prospective",
   "status": "open",

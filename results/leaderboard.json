@@ -10,6 +10,7 @@
       "closes": "2027-02-28",
       "metric": "mae_log_mx",
       "lowerIsBetter": true,
+      "block": "measure-mortality",
       "entries": [
         {
           "slug": "age-drift",
@@ -69,6 +70,7 @@
       "closes": null,
       "metric": "mae_log_mx",
       "lowerIsBetter": true,
+      "block": "measure-mortality",
       "entries": [
         {
           "slug": "smooth-lee-carter",

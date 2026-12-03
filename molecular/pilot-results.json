@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-12-03",
+  "kind": "retrospective baseline",
+  "runs": [
+    {
+      "track": "aging-transfer",
+      "method": "average",
+      "training_cases": 6,
+      "test_cases": 3,
+      "outputs": 256,
+      "prediction_commitment": "b3b17e99dd875c9914b869e1020b90c3375a970b0ff2d8d835854f016107a6f0",
+      "mean_pearson_delta": 0.3837839357358248,
+      "by_condition": {
+        "GSM4395613": 0.3946227626029281,
+        "GSM4395614": 0.21270014959717806,
+        "GSM4395615": 0.5440288950073683
+      }
+    },
+    {
+      "track": "aging-transfer",
+      "method": "linear",
+      "training_cases": 6,
+      "test_cases": 3,
+      "outputs": 256,
+      "prediction_commitment": "a712ddfb408a5249548f0b5f5e24e6e1a38b48abf2393fed1e40663842257685",
+      "mean_pearson_delta": 0.44675057624596554,
+      "by_condition": {
+        "GSM4395613": 0.5278311705983126,
+        "GSM4395614": 0.22519785572316928,
+        "GSM4395615": 0.5872227024164145
+      }
+    },
+    {
+      "track": "split-comparison",
+      "method": "average",
+      "training_cases": 6,
+      "test_cases": 3,
+      "outputs": 256,
+      "prediction_commitment": "6109ee8e7fe5681ec51e3cda13d1b0b3f448e21ff3372cf6ef3ec0b7c95525e8",
+      "mean_pearson_delta": 0.6566783522668559,
+      "by_condition": {
+        "GSM4395607": 0.4998717426899635,
+        "GSM4395611": 0.6481202681202886,
+        "GSM4395615": 0.8220430459903154
+      }
+    },
+    {
+      "track": "split-comparison",
+      "method": "linear",
+      "training_cases": 6,
+      "test_cases": 3,
+      "outputs": 256,
+      "prediction_commitment": "4b6059da85fa810b9f1008ffb5926e1bc0df2dbcdad4f7292f8ce5d399d8c5f5",
+      "mean_pearson_delta": 0.7698557535011107,
+      "by_condition": {
+        "GSM4395607": 0.6381764148171402,
+        "GSM4395611": 0.7871967256697431,
+        "GSM4395615": 0.8841941200164491
+      }
+    },
+    {
+      "track": "methylation-age",
+      "method": "average",
+      "training_cases": 365,
+      "test_cases": 93,
+      "outputs": 1,
+      "prediction_commitment": "9f4a4402ea852f67589d55a234fdce2c0d1ee0d2bc499f9e93c7d4734c2a8ccb",
+      "median_absolute_error_years": 26.15
+    },
+    {
+      "track": "methylation-age",
+      "method": "linear",
+      "training_cases": 365,
+      "test_cases": 93,
+      "outputs": 1,
+      "prediction_commitment": "bc3bff9ec9dbff1d19b17ed0d8f9c025f51dd93b664d1f4357981c8740ca157d",
+      "median_absolute_error_years": 5.4812170573236045
+    }
+  ]
+}

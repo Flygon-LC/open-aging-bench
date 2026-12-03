@@ -1,7 +1,9 @@
 # `eu-mortality-2025`: forecast 2025 death rates before they are published
 
 The same populations, ages and interface as [`eu-mortality-backtest`](../eu-mortality-backtest/README.md),
-with one origin, **2024**, and a horizon of **1 year**. The difference is that nobody knows the answer
+and the same side measurement (see [ROADMAP.md](../../ROADMAP.md)). It is not a repair of one of
+the seven damage classes, and another forecast here is not progress on them. It has one origin, **2024**, and a
+horizon of **1 year**. The difference is that nobody knows the answer
 yet. As of the snapshot (retrieved 2026-11-28), Eurostat has published no 2025 value in
 `demo_mlifetable`. The forecast cannot be tuned to the truth, so this is the test that cannot be gamed.
 

@@ -2,7 +2,7 @@
 name: test
 on:
   pull_request:
-    paths: ["bench/**", "tools/**", "tests/**", "tasks/**", "results/**", "questions/**", "QUESTIONS.md", "requirements.txt", "README.md"]
+    paths: ["bench/**", "molecular/**", "tools/**", "tests/**", "tasks/**", "results/**", "questions/**", "QUESTIONS.md", "requirements.txt", "README.md"]
   push:
     branches: [main]
 permissions:
