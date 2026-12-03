@@ -121,6 +121,40 @@ class Response(unittest.TestCase):
             p.write_bytes(saved)
 
 
+class MoreResponseTasks(unittest.TestCase):
+    """senescence-cross-study (train on one lab, score on another) and mito-stress-response (held-out donor)."""
+
+    def test_cross_study_trains_on_the_first_study_only(self):
+        t = data.task("senescence-cross-study")
+        snap = data.load_response(t)
+        for fold, payload in prepare.response_inputs(t):
+            studies = {s["study"] for s in payload["train"]["samples"]}
+            self.assertEqual(studies, {"casella2019-senescence"}, fold)
+            self.assertEqual(payload["target"]["study"], "marthandan2016-senescence")
+            held = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] != "control"}
+            self.assertFalse(held & {s["gsm"] for s in payload["train"]["samples"]})
+        self.assertEqual(len(snap["genes"]), len(set(snap["genes"])))
+        self.assertLess(len(snap["genes"]), 12409)  # the genes scored in both studies
+
+    def test_mito_folds_leave_the_whole_donor_out(self):
+        t = data.task("mito-stress-response")
+        snap = data.load_response(t)
+        for fold, payload in prepare.response_inputs(t):
+            donor = fold.split("-")[0].upper()
+            self.assertNotIn(donor, {s["cell_line"] for s in payload["train"]["samples"]}, fold)
+            self.assertTrue(payload["target"]["controls"])
+            treated = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "treated"}
+            given = {s["gsm"] for s in payload["train"]["samples"]} | {c["gsm"] for c in payload["target"]["controls"]}
+            self.assertFalse(treated & given, fold)
+
+    def test_truth_scores_one_on_both(self):
+        for tid in ("senescence-cross-study", "mito-stress-response"):
+            t = data.task(tid)
+            snap = data.load_response(t)
+            out = {"origins": {m: {"seconds": 0, "forecast": data.fold_change(snap, m)} for m in t["folds"]}}
+            self.assertAlmostEqual(score.score(t, out)["score"], 1.0, places=5, msg=tid)
+
+
 class Score(unittest.TestCase):
     def truth_as_forecast(self, t, factor=1.0):
         mx, _ = data.load_mx(t)

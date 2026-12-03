@@ -24,6 +24,12 @@ issues. Do not open a pull request that adds a task before that issue.
   Predict the senescent transcriptome of a cell line and trigger left out of training, from
   GSE130727 (Casella et al. 2019). Baselines: mean shift 0.264, shared traits 0.320, control
   similarity 0.394 (mean Pearson over 8 folds).
+- `senescence-cross-study` (opened 2026-12-03): death-resistant cells, rung 1. Train on GSE130727,
+  score on five strains from another lab (GSE63577, Marthandan et al. 2016). Baselines: mean shift
+  0.470, control similarity 0.465, shared traits 0.390: the within-study winner does not transfer.
+- `mito-stress-response` (opened 2026-12-03): mitochondrial mutations (MitoSENS), rung 1. A held-out
+  donor's response to chronic oligomycin or mitochondrial nutrient-uptake inhibitors (GSE179848, Sturm
+  et al. 2022). Baselines: mean shift 0.390, control similarity 0.392, shared traits 0.483.
 - `cell-loss-fibers` (opened 2026-12-03): cell loss and tissue atrophy (RepleniSENS).
 - `methylation-age` (opened 2026-12-03): damage readout.
 
@@ -35,16 +41,17 @@ on data the method never saw, and a method on one rung may call a method from th
 
 | Rung | Level | Question | SENS classes | Status |
 |---|---|---|---|---|
-| 1 | One cell | How a cell's expression changes under damage and repair: senescence, mitochondrial stress, lysosomal overload, partial reprogramming, in cell types not seen in training | ApoptoSENS, MitoSENS, LysoSENS | Open: `senescence-transfer` |
+| 1 | One cell | How a cell's expression changes under damage and repair: senescence, mitochondrial stress, lysosomal overload, partial reprogramming, in cell types not seen in training | ApoptoSENS, MitoSENS, LysoSENS | Open: `senescence-transfer`, `senescence-cross-study`, `mito-stress-response` |
 | 2 | A cell over time | The path into senescence, or back out under partial reprogramming, scored on held-out time points | ApoptoSENS, epigenetic | Planned |
 | 3 | Cells together | What damaged cells do to their neighbours: senescence secretions, aged tissue neighbourhoods (conditioned-medium and spatial data) | ApoptoSENS | Planned |
 | 4 | Tissue | Cell loss, composition and matrix stiffening in aged tissue, predicted from cell-level models | RepleniSENS, GlycoSENS, AmyloSENS | Planned |
 | 5 | Organism | A published intervention's effect on mouse health and lifespan, scored against results reproduced from the raw data | all | Planned |
 | 6 | Human | Damage readouts and function in held-out human cohorts | all | Planned |
 
-Next for rung 1: more triggers and cell types (mitochondrial stress for MitoSENS, lysosomal
-overload for LysoSENS, partial reprogramming), a single-cell dataset, and a held-out-study split so
-a method is scored on a lab it never saw.
+Next for rung 1: lysosomal overload (LysoSENS), partial reprogramming (Gill et al. 2022, GSE165177),
+a single-cell senescence dataset, and mtDNA-mutation lines in place of chemical OXPHOS stress. Rung 2
+can start from the same Cellular Lifespan Study: its time courses are already pinned in
+`data/sturm2022/` for days 21-115.
 
 ## Side measurement: population death rates
 

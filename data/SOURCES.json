@@ -89,5 +89,39 @@
     "geneFilter": "HGNC protein-coding with an Ensembl id, mean CPM >= 1 over the 17 control samples",
     "sha256": "57c359b9bcc4c73b003f5a819cf065a832668b7b0132c97627dee2ecb270e0d2",
     "samplesSha256": "67fa14afe8e362bf6123ce251665603252c66682733800653d292b788982535a"
+  },
+  "marthandan2016-senescence": {
+    "file": "data/marthandan2016/counts.csv.gz",
+    "samples": "data/marthandan2016/samples.csv",
+    "title": "GSE63577, Marthandan et al. 2016: RNA-seq of young and replicatively senescent BJ, HFF, MRC-5, WI-38 and IMR-90 fibroblasts (JenAge)",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63577",
+    "paper": "https://doi.org/10.1371/journal.pone.0154531",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63577/suppl/GSE63577_counts_rpkm_exvivo_jenage_data.xls.gz",
+    "rawSha256": "48b525e052a5cb17f157b875cb466cc9603b706ef6e94358e83079ef84ca5375",
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Marthandan et al., PLoS One 11(5):e0154531 (2016). HGNC symbols are CC0.",
+    "retrieved": "2026-12-03T23:09:52Z",
+    "genes": 12222,
+    "geneFilter": "HGNC protein-coding with an Ensembl id, mean CPM >= 1 over the 15 young samples",
+    "sha256": "d98ab435e53cb49076dbdce4b877725855d9eab1dbc552113a43808fd1295701",
+    "samplesSha256": "631cc5aff277981aebfe3fe5cbc28ec59d137cde11406a4812ec793eb2cdf84c"
+  },
+  "sturm2022-mito": {
+    "file": "data/sturm2022/counts.csv.gz",
+    "samples": "data/sturm2022/samples.csv",
+    "title": "GSE179848, Cellular Lifespan Study (Sturm et al.): primary human fibroblasts under chronic oligomycin or mitochondrial nutrient uptake inhibitors, with same-day untreated controls",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179848",
+    "paper": "https://doi.org/10.1038/s41597-022-01852-y",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179848/suppl/GSE179848_txi_gene_count_lengthScaledTPM.csv.gz",
+    "rawSha256": "2d997f50b9b6344e4df9e988e6fd5ed2f483ad64605a8a178b32deadc1a9c3ef",
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the data descriptor is CC BY 4.0. Cite Sturm et al., Sci. Data 9:751 (2022). HGNC symbols are CC0.",
+    "retrieved": "2026-12-03T23:09:56Z",
+    "genes": 12861,
+    "geneFilter": "HGNC protein-coding (approved symbol), mean CPM >= 1 over the 19 control samples",
+    "sha256": "a5b5d61f30ad86c3feb46656b3542c64b608afe6d5b18c42e498fc08ae8e37b9",
+    "samplesSha256": "35582199d8848e9b8dfc3ac8c02ee14094a682fcd8610dcca68e06f22ae7cdeb"
   }
 }

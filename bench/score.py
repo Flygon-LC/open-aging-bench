@@ -25,13 +25,13 @@ def score_response(t, output):
     if not isinstance(origins, dict) or sorted(origins) != sorted(t["folds"]):
         raise ValueError("output does not cover exactly the task's folds")
     n = len(snap["genes"])
-    truth = {m: fold_change(snap, m) for m in sorted({s["model"] for s in snap["samples"]})}
+    truth = {m: fold_change(snap, m) for m in sorted({s["model"] for s in snap["samples"]})}  # every model: folds and training
     per, resid = {}, {}
     for fold in t["folds"]:
         pred = origins[fold]["forecast"]
         if not isinstance(pred, list) or len(pred) != n or not all(isinstance(x, (int, float)) and math.isfinite(x) for x in pred):
             raise ValueError(f"prediction for {fold} is not {n} finite numbers")
-        tr = training_models(snap, fold)
+        tr = training_models(snap, fold, t)
         mu = [sum(v) / len(tr) for v in zip(*(truth[m] for m in tr))]
         per[fold] = round(pearson(pred, truth[fold]), 6)
         rp = [p - m for p, m in zip(pred, mu)]

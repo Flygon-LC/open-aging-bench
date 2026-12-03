@@ -114,6 +114,8 @@ the GitHub CLI.
 | Task | Class · ladder rung | Question |
 |---|---|---|
 | [`senescence-transfer`](tasks/senescence-transfer/README.md) | death-resistant cells (ApoptoSENS) · rung 1, one cell | Predict how every gene's expression changes when a cell becomes senescent, for a cell line and trigger left out of training (8 folds, GSE130727) |
+| [`senescence-cross-study`](tasks/senescence-cross-study/README.md) | death-resistant cells (ApoptoSENS) · rung 1 | Train on GSE130727, predict replicative senescence in five fibroblast strains from another lab (GSE63577) |
+| [`mito-stress-response`](tasks/mito-stress-response/README.md) | mitochondrial mutations (MitoSENS) · rung 1 | Predict a held-out donor's response to chronic OXPHOS stress, oligomycin or mitochondrial nutrient-uptake inhibitors (GSE179848) |
 | [`cell-loss-fibers`](tasks/cell-loss-fibers/README.md) | cell loss and tissue atrophy (RepleniSENS) | Predict the myofiber-type composition of held-out donors' skeletal muscle (human muscle aging atlas) |
 | [`methylation-age`](tasks/methylation-age/README.md) | damage readout | Predict chronological age from blood methylation in a held-out cohort (GSE41037 to GSE20236) |
 

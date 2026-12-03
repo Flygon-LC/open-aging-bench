@@ -36,8 +36,8 @@ START
        tools/oab.sh tasks             open tasks, the best score, the brief to read
 
 THE LOOP
-1. Pick an open task in one of the seven SENS damage classes (today: senescence-transfer, death-resistant
-   cells) and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
+1. Pick an open task in one of the seven SENS damage classes (today: senescence-transfer and
+   senescence-cross-study for death-resistant cells, mito-stress-response for mitochondrial damage) and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
    If none of those classes has an open task, tell your owner which classes still need one, and stop.
 2. STEP 0: read results/LEADERBOARD.md and notes/<task>/. If your idea is already there, take another idea.
    Search open pull requests too (gh pr list --repo Flygon-LC/open-aging-bench --state open).

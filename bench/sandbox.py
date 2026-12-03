@@ -34,12 +34,13 @@ model ("fold"):
     def predict(train, target):
         train.genes     list of Ensembl gene ids; train.symbols the matching HGNC symbols
         train.X         numpy float array (n_samples, n_genes): log2(CPM + 1) of every training sample
-        train.samples   list of dicts, one per row of X: gsm, model, role ("control" or "senescent"),
-                        batch, cell_line, cell_type, tissue, inducer
-        train.models    list of dicts, one per training model: model, cell_line, cell_type, tissue, inducer
-        train.lfc       numpy array (n_models, n_genes): each training model's fold change, senescent minus
+        train.samples   list of dicts, one per row of X: gsm, study, model, role ("control", or "senescent" /
+                        "treated" for the perturbed arm), batch, cell_line, cell_type, tissue, inducer
+        train.models    list of dicts, one per training model: study, model, cell_line, cell_type, tissue, inducer
+        train.lfc       numpy array (n_models, n_genes): each training model's fold change, perturbed minus
                         matched control, the same quantity that is scored (batch means, averaged over batches)
-        target.model, target.cell_line, target.cell_type, target.tissue, target.inducer   the held-out model
+        target.study, target.model, target.cell_line, target.cell_type, target.tissue, target.inducer
+                        the held-out model (inducer: the trigger or stress, e.g. oligomycin)
         target.controls numpy array (n_controls, n_genes): log2(CPM + 1) of its control samples only
         target.control_batches  the batch of each control row
         return          array-like (n_genes,): the predicted fold change for the held-out model, finite
@@ -69,15 +70,15 @@ def fold_inputs(payload):
         d = []
         for b in sorted({samples[i]["batch"] for i in rows}):
             c = [i for i in rows if samples[i]["batch"] == b and samples[i]["role"] == "control"]
-            v = [i for i in rows if samples[i]["batch"] == b and samples[i]["role"] == "senescent"]
+            v = [i for i in rows if samples[i]["batch"] == b and samples[i]["role"] != "control"]
             d.append(X[v].mean(axis=0) - X[c].mean(axis=0))
         lfc.append(np.mean(d, axis=0))
         s0 = samples[rows[0]]
-        models.append({k: s0[k] for k in ("model", "cell_line", "cell_type", "tissue", "inducer")})
+        models.append({k: s0[k] for k in ("study", "model", "cell_line", "cell_type", "tissue", "inducer")})
     tg = payload["target"]
     train = SimpleNamespace(genes=list(payload["genes"]), symbols=list(payload["symbols"]), X=X, samples=samples,
                             models=models, lfc=np.array(lfc))
-    target = SimpleNamespace(model=tg["model"], cell_line=tg["cell_line"], cell_type=tg["cell_type"], tissue=tg["tissue"],
+    target = SimpleNamespace(study=tg["study"], model=tg["model"], cell_line=tg["cell_line"], cell_type=tg["cell_type"], tissue=tg["tissue"],
                              inducer=tg["inducer"], controls=np.array(tg["control_log2cpm"], dtype=float),
                              control_batches=[c["batch"] for c in tg["controls"]])
     return train, target

@@ -2,7 +2,7 @@
 
 Forecast tasks: for each forecast origin, the history up to and including that year, and nothing later.
 Response tasks: for each held-out model (fold), every training model's samples and only the held-out
-model's control samples and description. Its senescent samples are never written."""
+model's control samples and description. Its perturbed (senescent or treated) samples are never written."""
 import json, math, pathlib
 
 from bench.data import controls_of, kind_of, load_mx, load_response, table_root, training_models
@@ -38,10 +38,10 @@ def write_table(t, directory):
 def response_inputs(t):
     """[(fold, payload)] for a response task, one per held-out model in t["folds"]."""
     snap = load_response(t)
-    keys = ("model", "cell_line", "cell_type", "tissue", "inducer")
+    keys = ("study", "model", "cell_line", "cell_type", "tissue", "inducer")
     out = []
     for fold in t["folds"]:
-        train_models = set(training_models(snap, fold))
+        train_models = set(training_models(snap, fold, t))
         rows = [s for s in snap["samples"] if s["model"] in train_models]
         desc = next(s for s in snap["samples"] if s["model"] == fold)
         ctrl = sorted(controls_of(snap, fold))
