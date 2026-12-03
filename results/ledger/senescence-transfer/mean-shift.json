@@ -1,0 +1,40 @@
+{
+  "task": "senescence-transfer",
+  "slug": "mean-shift",
+  "file": "submissions/senescence-transfer/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:00:25Z",
+  "commit": "b3a5778d74f89b866d9cc4107e79be11fe08eb4c",
+  "verdict": "new-best",
+  "score": 0.264209,
+  "perOrigin": {
+    "haec-ir": 0.212908,
+    "huvec-ir": 0.129361,
+    "imr90-ir": 0.004306,
+    "imr90-rs": 0.051015,
+    "wi38-dox": 0.395968,
+    "wi38-ir": 0.44416,
+    "wi38-ras": 0.320336,
+    "wi38-rs": 0.55562
+  },
+  "cells": 99272,
+  "residual": 0.0,
+  "residualPerFold": {
+    "haec-ir": 0.0,
+    "huvec-ir": 0.0,
+    "imr90-ir": 0.0,
+    "imr90-rs": 0.0,
+    "wi38-dox": 0.0,
+    "wi38-ir": 0.0,
+    "wi38-ras": 0.0,
+    "wi38-rs": 0.0
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "57c359b9bcc4c73b003f5a819cf065a832668b7b0132c97627dee2ecb270e0d2",
+  "forecastSha256": "2094cbeba1b2c58c3c926fd57d94a8bdd8b41eacaf3c1b47ab79b937ac9ea526"
+}
