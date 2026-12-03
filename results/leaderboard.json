@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T23:16:16Z",
+  "asOf": "2026-12-03T23:22:02Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -285,6 +285,57 @@
         }
       ],
       "best": "shared-traits",
+      "notes": []
+    },
+    {
+      "id": "reprogramming-response",
+      "title": "Predict how transient reprogramming changes a new donor's fibroblasts",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_residual",
+      "lowerIsBetter": false,
+      "block": "epigenetic",
+      "entries": [
+        {
+          "slug": "control-similarity",
+          "file": "submissions/reprogramming-response/control-similarity.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:22:02Z",
+          "verdict": "new-best",
+          "score": 0.134209,
+          "perOrigin": {
+            "o1-mptr": 0.211224,
+            "o2-mptr": -0.175285,
+            "o3-mptr": 0.366687
+          },
+          "residual": 0.134209
+        },
+        {
+          "slug": "mean-shift",
+          "file": "submissions/reprogramming-response/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-03T23:22:02Z",
+          "verdict": "new-best",
+          "score": 0.0,
+          "perOrigin": {
+            "o1-mptr": 0.0,
+            "o2-mptr": 0.0,
+            "o3-mptr": 0.0
+          },
+          "residual": 0.0
+        }
+      ],
+      "best": "control-similarity",
       "notes": []
     },
     {

@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:16:16Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:22:02Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -48,6 +48,15 @@ Backtest task in `mito-mutations`, open. Metric: `mean_pearson_lfc` (higher is b
 | 1 | [`shared-traits`](../submissions/mito-stress-response/shared-traits.py) | 0.482822 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 2 | [`control-similarity`](../submissions/mito-stress-response/control-similarity.py) | 0.392035 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 3 | [`mean-shift`](../submissions/mito-stress-response/mean-shift.py) | 0.390294 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+
+### `reprogramming-response`: Predict how transient reprogramming changes a new donor's fibroblasts
+
+Backtest task in `epigenetic`, open. Metric: `mean_pearson_residual` (higher is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`control-similarity`](../submissions/reprogramming-response/control-similarity.py) | 0.134209 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+| 2 | [`mean-shift`](../submissions/reprogramming-response/mean-shift.py) | 0.000000 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 
 ### `senescence-cross-study`: Predict replicative senescence in another lab's fibroblasts, from a model trained on one study
 

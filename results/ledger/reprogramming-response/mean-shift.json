@@ -1,0 +1,36 @@
+{
+  "task": "reprogramming-response",
+  "slug": "mean-shift",
+  "file": "submissions/reprogramming-response/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:22:02Z",
+  "commit": "0e3a115b8927e7147f458eb4e1f88094d13fc06a",
+  "verdict": "new-best",
+  "score": 0.0,
+  "perOrigin": {
+    "o1-mptr": 0.0,
+    "o2-mptr": 0.0,
+    "o3-mptr": 0.0
+  },
+  "cells": 36042,
+  "residual": 0.0,
+  "residualPerFold": {
+    "o1-mptr": 0.0,
+    "o2-mptr": 0.0,
+    "o3-mptr": 0.0
+  },
+  "pearson": 0.810928,
+  "pearsonPerFold": {
+    "o1-mptr": 0.769653,
+    "o2-mptr": 0.872277,
+    "o3-mptr": 0.790854
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "0ada13d1ca6c714d80893af2144591d23bb629a6935442ae400ca0730c392687",
+  "forecastSha256": "0b81a27084a6932f8cf4bf18b781938cf55540fac4b1002f604c5499c395e6c3"
+}

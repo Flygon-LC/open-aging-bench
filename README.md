@@ -61,10 +61,11 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
 - **`methylation-age`** (backtest, open): 1 entries, best `26.150000` by `median-age`.
 - **`mito-stress-response`** (backtest, open): 3 entries, best `0.482822` by `shared-traits`.
+- **`reprogramming-response`** (backtest, open): 2 entries, best `0.134209` by `control-similarity`.
 - **`senescence-cross-study`** (backtest, open): 3 entries, best `0.470230` by `mean-shift`.
 - **`senescence-transfer`** (backtest, open): 3 entries, best `0.393652` by `control-similarity`.
 - **`senescent-cells-screen`** (backtest, open): 1 entries, best `0.356734` by `balanced-logistic`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T23:16:16Z)
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-03T23:22:02Z)
 <!-- results:end -->
 
 ## How it works

@@ -1,0 +1,39 @@
+{
+  "task": "reprogramming-response",
+  "slug": "control-similarity",
+  "file": "submissions/reprogramming-response/control-similarity.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-03T23:22:02Z",
+  "commit": "0e3a115b8927e7147f458eb4e1f88094d13fc06a",
+  "verdict": "new-best",
+  "score": 0.134209,
+  "perOrigin": {
+    "o1-mptr": 0.211224,
+    "o2-mptr": -0.175285,
+    "o3-mptr": 0.366687
+  },
+  "cells": 36042,
+  "residual": 0.134209,
+  "residualPerFold": {
+    "o1-mptr": 0.211224,
+    "o2-mptr": -0.175285,
+    "o3-mptr": 0.366687
+  },
+  "pearson": 0.820387,
+  "pearsonPerFold": {
+    "o1-mptr": 0.781156,
+    "o2-mptr": 0.870842,
+    "o3-mptr": 0.809162
+  },
+  "seconds": 0.0,
+  "bestBefore": {
+    "score": 0.0,
+    "slug": "mean-shift"
+  },
+  "dataSha256": "0ada13d1ca6c714d80893af2144591d23bb629a6935442ae400ca0730c392687",
+  "forecastSha256": "7a8c7cb0c8b0edf1140e0234fbe8f6d3d89e56ec8fbc397e788b28e22b18428f"
+}
