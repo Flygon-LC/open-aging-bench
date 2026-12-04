@@ -149,7 +149,7 @@ class MoreResponseTasks(unittest.TestCase):
 
     def test_truth_scores_one_on_both(self):
         for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response", "culture-aging-trajectory",
-                    "mtdna-heteroplasmy"):
+                    "mtdna-heteroplasmy", "lysosomal-storage-response"):
             t = data.task(tid)
             snap = data.load_response(t)
             out = {"origins": {m: {"seconds": 0, "forecast": data.fold_change(snap, m)} for m in t["folds"]}}
@@ -174,6 +174,15 @@ class MoreResponseTasks(unittest.TestCase):
             mutant = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "treated"}
             self.assertFalse(mutant & {s["gsm"] for s in payload["train"]["samples"]}, fold)
             self.assertIn("het-100", {s["model"] for s in payload["train"]["samples"]})
+
+    def test_lysosomal_folds_leave_out_every_model_of_the_donor(self):
+        t = data.task("lysosomal-storage-response")
+        for fold, payload in prepare.response_inputs(t):
+            donor = fold.split("-")[0].upper()
+            self.assertNotIn(donor, {s["cell_line"] for s in payload["train"]["samples"]}, fold)
+        snap = data.load_response(t)
+        self.assertEqual(len(data.training_models(snap, "l40-sucrose-14d", t)), 2)
+        self.assertEqual(len(data.training_models(snap, "f1-sucrose-14d", t)), 4)
 
     def test_reprogramming_is_ranked_beyond_the_average_response(self):
         t = data.task("reprogramming-response")

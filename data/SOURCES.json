@@ -179,5 +179,26 @@
     "values": "RPKM per run as deposited; library_size 1e6",
     "sha256": "431ebe828caf362bd1a09bd8f565da5d221a9cb4471d899e0b319a16e332f814",
     "samplesSha256": "cf49228d604aed6275bb681fcb5c2171c14d802378c9503cf3745a8b53ebb47a"
+  },
+  "samarani2018-sucrose": {
+    "file": "data/samarani2018/counts.csv.gz",
+    "samples": "data/samarani2018/samples.csv",
+    "title": "GSE106928, Samarani et al. 2018: RNA-seq of three healthy donors' skin fibroblasts loaded with sucrose (lysosomal storage) for 2 or 14 days",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106928",
+    "paper": "https://doi.org/10.1096/fj.201701512RR",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106928/suppl/",
+    "rawSha256": {
+      "GSE106928_CPM_TABLE_14d_3lines.txt.gz": "2db699a4946b7d8a5956eed3271dc8e7b68dab5420f44307c42d217de057b65b",
+      "GSE106928_CPM_TABLE_L40.txt.gz": "950666cbc0eac8c93a863c44a608468339ba8d489d72c320c46f6a9258b928ea"
+    },
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Samarani et al., FASEB J. 32(10):5685-5702 (2018). HGNC symbols are CC0.",
+    "retrieved": "2026-12-04T00:06:35Z",
+    "genes": 11725,
+    "geneFilter": "HGNC protein-coding (approved or unambiguous previous symbol), mean CPM >= 1 over the 13 untreated samples",
+    "values": "deposited CPM; library_size 1e6",
+    "sha256": "cdce192c21229ce0f9a7d0dc2f4d17f166e2b5fd4dfc761f45e2a0d4297692ea",
+    "samplesSha256": "5e9dce174e0e539d706487b64ae33a41c515c8231dc068226e4f4b27abf5df70"
   }
 }

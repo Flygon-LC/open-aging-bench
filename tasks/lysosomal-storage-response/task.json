@@ -1,0 +1,32 @@
+{
+  "id": "lysosomal-storage-response",
+  "block": "intracellular-aggregates",
+  "rung": 1,
+  "title": "Predict how a new donor's fibroblasts respond to indigestible material accumulating in their lysosomes",
+  "kind": "backtest",
+  "type": "response",
+  "status": "open",
+  "opened": "2026-12-03",
+  "data": "samarani2018-sucrose",
+  "holdOutSame": ["cell_line"],
+  "folds": [
+    "f1-sucrose-14d",
+    "l37-sucrose-14d",
+    "l40-sucrose-14d"
+  ],
+  "metric": {
+    "name": "mean_pearson_lfc",
+    "lowerIsBetter": false,
+    "definition": "mean over the 3 held-out donors of the Pearson correlation, across the scored genes, between the predicted and the measured change after 14 days of sucrose loading (log2(CPM+1), sucrose minus untreated); a constant prediction scores 0"
+  },
+  "limits": {
+    "seconds": 600,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "predict(train, target) -> array (n_genes,) of predicted log2 fold changes; see bench/sandbox.py",
+  "record": {
+    "absoluteImprovement": 0.005,
+    "rule": "a new best must beat the current best mean correlation by at least 0.005"
+  }
+}

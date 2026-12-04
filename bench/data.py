@@ -130,6 +130,10 @@ def training_models(snap, held_out, t=None):
     restrict training to some studies ("trainOn": [source names]), so it is scored on a lab it never saw."""
     only = set((t or {}).get("trainOn") or [])
     models = sorted({s["model"] for s in snap["samples"] if not only or s["study"] in only})
+    same = (t or {}).get("holdOutSame") or []  # e.g. ["cell_line"]: leave out every model of the held-out donor
+    if same:
+        desc = {s["model"]: s for s in snap["samples"]}
+        models = [m for m in models if m == held_out or all(desc[m][k] != desc[held_out][k] for k in same)]
     if (t or {}).get("allowSharedControls"):  # one reference for every model (e.g. a wild-type line)
         return [m for m in models if m != held_out]
     c = controls_of(snap, held_out)
