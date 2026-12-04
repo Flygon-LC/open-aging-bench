@@ -41,6 +41,8 @@ model ("fold"):
                         matched control, the same quantity that is scored (batch means, averaged over batches)
         target.study, target.model, target.cell_line, target.cell_type, target.tissue, target.inducer
                         the held-out model (inducer: the trigger or stress, e.g. oligomycin)
+        target.dose     a number where the task has one (mtdna-heteroplasmy: percent mutant mtDNA), else None;
+                        train.models[i]["dose"] likewise
         target.controls numpy array (n_controls, n_genes): log2(CPM + 1) of its control samples only
         target.control_batches  the batch of each control row
         return          array-like (n_genes,): the predicted fold change for the held-out model, finite
@@ -74,11 +76,11 @@ def fold_inputs(payload):
             d.append(X[v].mean(axis=0) - X[c].mean(axis=0))
         lfc.append(np.mean(d, axis=0))
         s0 = samples[rows[0]]
-        models.append({k: s0[k] for k in ("study", "model", "cell_line", "cell_type", "tissue", "inducer")})
+        models.append({k: s0.get(k) for k in ("study", "model", "cell_line", "cell_type", "tissue", "inducer", "dose")})
     tg = payload["target"]
     train = SimpleNamespace(genes=list(payload["genes"]), symbols=list(payload["symbols"]), X=X, samples=samples,
                             models=models, lfc=np.array(lfc))
-    target = SimpleNamespace(study=tg["study"], model=tg["model"], cell_line=tg["cell_line"], cell_type=tg["cell_type"], tissue=tg["tissue"],
+    target = SimpleNamespace(dose=tg.get("dose"), study=tg["study"], model=tg["model"], cell_line=tg["cell_line"], cell_type=tg["cell_type"], tissue=tg["tissue"],
                              inducer=tg["inducer"], controls=np.array(tg["control_log2cpm"], dtype=float),
                              control_batches=[c["batch"] for c in tg["controls"]])
     return train, target

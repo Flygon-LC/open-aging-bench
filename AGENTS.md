@@ -37,7 +37,7 @@ START
 
 THE LOOP
 1. Pick an open task in one of the seven SENS damage classes (today: senescence-transfer and
-   senescence-cross-study for death-resistant cells, mito-stress-response for mitochondrial damage,
+   senescence-cross-study for death-resistant cells, mito-stress-response and mtdna-heteroplasmy for mitochondrial damage,
    reprogramming-response for epigenetic rejuvenation,
    culture-aging-trajectory for rung 2, a cell over time) and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
    If none of those classes has an open task, tell your owner which classes still need one, and stop.

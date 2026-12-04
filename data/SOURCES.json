@@ -161,5 +161,23 @@
     "geneFilter": "HGNC protein-coding (approved symbol), mean CPM >= 1 over the 18 early samples",
     "sha256": "1d00030c90b0136c11919381b028c1cd09a735a74deeb2fe18a6554571cb28b6",
     "samplesSha256": "7c77bbc56f33cf92da70be5c2c503cad09b30751fd4012131bec86d8e095e2ee"
+  },
+  "picard2014-heteroplasmy": {
+    "file": "data/picard2014/counts.csv.gz",
+    "samples": "data/picard2014/samples.csv",
+    "title": "GSE56158, Picard et al. 2014: RNA-seq of 143B cybrids with 0-100% m.3243A>G mtDNA and the rho0 parent, three runs each",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56158",
+    "paper": "https://doi.org/10.1073/pnas.1414028111",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56158/suppl/GSE56158_RPKM_cybrids_normalized_readgroups.txt.gz",
+    "rawSha256": "00e186decc55a0ea394f981897b3d13a795eae8478f87c84392314a3e17d24cd",
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Picard et al., PNAS 111:E4033-E4042 (2014). HGNC symbols are CC0.",
+    "retrieved": "2026-12-04T00:00:38Z",
+    "genes": 7719,
+    "geneFilter": "HGNC protein-coding (approved or unambiguous previous symbol), mean RPKM >= 1 over the three 0% runs",
+    "values": "RPKM per run as deposited; library_size 1e6",
+    "sha256": "431ebe828caf362bd1a09bd8f565da5d221a9cb4471d899e0b319a16e332f814",
+    "samplesSha256": "cf49228d604aed6275bb681fcb5c2171c14d802378c9503cf3745a8b53ebb47a"
   }
 }

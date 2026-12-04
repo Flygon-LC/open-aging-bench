@@ -1,0 +1,43 @@
+gsm,title,model,role,batch,cell_line,cell_type,tissue,inducer,dose,library_size
+WT_r1,0% m.3243A>G run 1,het-020,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,20,1000000
+WT_r2,0% m.3243A>G run 2,het-020,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,20,1000000
+WT_r3,0% m.3243A>G run 3,het-020,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,20,1000000
+H20_r1,20% run 1,het-020,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,20,1000000
+H20_r2,20% run 2,het-020,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,20,1000000
+H20_r3,20% run 3,het-020,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,20,1000000
+WT_r1,0% m.3243A>G run 1,het-030,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,30,1000000
+WT_r2,0% m.3243A>G run 2,het-030,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,30,1000000
+WT_r3,0% m.3243A>G run 3,het-030,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,30,1000000
+H30_r1,30% run 1,het-030,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,30,1000000
+H30_r2,30% run 2,het-030,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,30,1000000
+H30_r3,30% run 3,het-030,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,30,1000000
+WT_r1,0% m.3243A>G run 1,het-050,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,50,1000000
+WT_r2,0% m.3243A>G run 2,het-050,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,50,1000000
+WT_r3,0% m.3243A>G run 3,het-050,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,50,1000000
+H50_r1,50% run 1,het-050,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,50,1000000
+H50_r2,50% run 2,het-050,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,50,1000000
+H50_r3,50% run 3,het-050,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,50,1000000
+WT_r1,0% m.3243A>G run 1,het-060,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,60,1000000
+WT_r2,0% m.3243A>G run 2,het-060,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,60,1000000
+WT_r3,0% m.3243A>G run 3,het-060,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,60,1000000
+H60_r1,60% run 1,het-060,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,60,1000000
+H60_r2,60% run 2,het-060,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,60,1000000
+H60_r3,60% run 3,het-060,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,60,1000000
+WT_r1,0% m.3243A>G run 1,het-090,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,90,1000000
+WT_r2,0% m.3243A>G run 2,het-090,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,90,1000000
+WT_r3,0% m.3243A>G run 3,het-090,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,90,1000000
+H90_r1,90% run 1,het-090,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,90,1000000
+H90_r2,90% run 2,het-090,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,90,1000000
+H90_r3,90% run 3,het-090,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,90,1000000
+WT_r1,0% m.3243A>G run 1,het-100,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,100,1000000
+WT_r2,0% m.3243A>G run 2,het-100,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,100,1000000
+WT_r3,0% m.3243A>G run 3,het-100,control,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,100,1000000
+H100_r1,100% run 1,het-100,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,100,1000000
+H100_r2,100% run 2,het-100,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,100,1000000
+H100_r3,100% run 3,het-100,treated,a,143B cybrid,osteosarcoma-cybrid,bone,m.3243A>G,100,1000000
+WT_r1,0% m.3243A>G run 1,rho0,control,a,143B cybrid,osteosarcoma-cybrid,bone,no-mtdna,,1000000
+WT_r2,0% m.3243A>G run 2,rho0,control,a,143B cybrid,osteosarcoma-cybrid,bone,no-mtdna,,1000000
+WT_r3,0% m.3243A>G run 3,rho0,control,a,143B cybrid,osteosarcoma-cybrid,bone,no-mtdna,,1000000
+RHO0_r1,Rho 0 run 1,rho0,treated,a,143B cybrid,osteosarcoma-cybrid,bone,no-mtdna,,1000000
+RHO0_r2,Rho 0 run 2,rho0,treated,a,143B cybrid,osteosarcoma-cybrid,bone,no-mtdna,,1000000
+RHO0_r3,Rho 0 run 3,rho0,treated,a,143B cybrid,osteosarcoma-cybrid,bone,no-mtdna,,1000000

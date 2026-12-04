@@ -38,7 +38,7 @@ def write_table(t, directory):
 def response_inputs(t):
     """[(fold, payload)] for a response task, one per held-out model in t["folds"]."""
     snap = load_response(t)
-    keys = ("study", "model", "cell_line", "cell_type", "tissue", "inducer")
+    keys = ("study", "model", "cell_line", "cell_type", "tissue", "inducer", "dose")
     out = []
     for fold in t["folds"]:
         train_models = set(training_models(snap, fold, t))
@@ -49,7 +49,7 @@ def response_inputs(t):
         out.append((fold, {
             "task": t["id"], "fold": fold, "genes": snap["genes"], "symbols": snap["symbols"],
             "train": {"samples": rows, "log2cpm": [snap["log2cpm"][s["gsm"]] for s in rows]},
-            "target": {**{k: desc[k] for k in keys}, "controls": [{"gsm": g, "batch": batch[g]} for g in ctrl],
+            "target": {**{k: desc[k] for k in keys if k in desc}, "controls": [{"gsm": g, "batch": batch[g]} for g in ctrl],
                        "control_log2cpm": [snap["log2cpm"][g] for g in ctrl]},
         }))
     return out

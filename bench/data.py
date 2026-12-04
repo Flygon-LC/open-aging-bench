@@ -114,7 +114,9 @@ def load_response(t):
             if g in cols:
                 raise ValueError(f"sample {g} appears in two sources")
             cols[g] = [by_gene[x][1][idx[g]] for x in genes]
-        samples += [{**{k: s[k] for k in keys}, "study": name} for s in meta]
+        # "dose" is optional (e.g. a mutant mtDNA fraction); it is only present where the sample table has it
+        samples += [{**{k: s[k] for k in keys}, "study": name, **({"dose": float(s["dose"]) if s["dose"] else None} if "dose" in s else {})}
+                    for s in meta]
     return {"genes": genes, "symbols": [read[0][2][g][0] for g in genes], "log2cpm": cols, "samples": samples}
 
 
@@ -128,6 +130,8 @@ def training_models(snap, held_out, t=None):
     restrict training to some studies ("trainOn": [source names]), so it is scored on a lab it never saw."""
     only = set((t or {}).get("trainOn") or [])
     models = sorted({s["model"] for s in snap["samples"] if not only or s["study"] in only})
+    if (t or {}).get("allowSharedControls"):  # one reference for every model (e.g. a wild-type line)
+        return [m for m in models if m != held_out]
     c = controls_of(snap, held_out)
     return [m for m in models if m != held_out and not (controls_of(snap, m) & c)]
 

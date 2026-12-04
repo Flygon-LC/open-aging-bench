@@ -148,7 +148,8 @@ class MoreResponseTasks(unittest.TestCase):
             self.assertFalse(treated & given, fold)
 
     def test_truth_scores_one_on_both(self):
-        for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response", "culture-aging-trajectory"):
+        for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response", "culture-aging-trajectory",
+                    "mtdna-heteroplasmy"):
             t = data.task(tid)
             snap = data.load_response(t)
             out = {"origins": {m: {"seconds": 0, "forecast": data.fold_change(snap, m)} for m in t["folds"]}}
@@ -164,6 +165,15 @@ class MoreResponseTasks(unittest.TestCase):
             self.assertEqual(given, sorted(given, key=order.index), fold)
             late = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "late"}
             self.assertFalse(late & ({s["gsm"] for s in payload["train"]["samples"]} | set(given)))
+
+    def test_heteroplasmy_folds_hide_their_line_and_carry_its_dose(self):
+        t = data.task("mtdna-heteroplasmy")
+        snap = data.load_response(t)
+        for fold, payload in prepare.response_inputs(t):
+            self.assertEqual(payload["target"]["dose"], float(fold.split("-")[1]))
+            mutant = {s["gsm"] for s in snap["samples"] if s["model"] == fold and s["role"] == "treated"}
+            self.assertFalse(mutant & {s["gsm"] for s in payload["train"]["samples"]}, fold)
+            self.assertIn("het-100", {s["model"] for s in payload["train"]["samples"]})
 
     def test_reprogramming_is_ranked_beyond_the_average_response(self):
         t = data.task("reprogramming-response")
