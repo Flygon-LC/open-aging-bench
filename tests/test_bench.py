@@ -149,7 +149,7 @@ class MoreResponseTasks(unittest.TestCase):
 
     def test_truth_scores_one_on_both(self):
         for tid in ("senescence-cross-study", "mito-stress-response", "reprogramming-response", "culture-aging-trajectory",
-                    "mtdna-heteroplasmy", "lysosomal-storage-response"):
+                    "mtdna-heteroplasmy", "lysosomal-storage-response", "senescence-onset"):
             t = data.task(tid)
             snap = data.load_response(t)
             out = {"origins": {m: {"seconds": 0, "forecast": data.fold_change(snap, m)} for m in t["folds"]}}
@@ -183,6 +183,14 @@ class MoreResponseTasks(unittest.TestCase):
         snap = data.load_response(t)
         self.assertEqual(len(data.training_models(snap, "l40-sucrose-14d", t)), 2)
         self.assertEqual(len(data.training_models(snap, "f1-sucrose-14d", t)), 4)
+
+    def test_onset_folds_never_train_on_their_day_or_later(self):
+        t = data.task("senescence-onset")
+        for fold, payload in prepare.response_inputs(t):
+            day = payload["target"]["dose"]
+            days = {s["dose"] for s in payload["train"]["samples"] if s.get("dose") is not None}
+            self.assertTrue(days and max(days) < day, (fold, days))
+            self.assertIn("rs-pdl57", {s["model"] for s in payload["train"]["samples"]})
 
     def test_reprogramming_is_ranked_beyond_the_average_response(self):
         t = data.task("reprogramming-response")

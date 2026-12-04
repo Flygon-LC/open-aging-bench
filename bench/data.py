@@ -134,6 +134,9 @@ def training_models(snap, held_out, t=None):
     if same:
         desc = {s["model"]: s for s in snap["samples"]}
         models = [m for m in models if m == held_out or all(desc[m][k] != desc[held_out][k] for k in same)]
+    if (t or {}).get("trainBeforeDose"):  # time folds: only earlier time points (and models without a time)
+        dose = {s["model"]: s.get("dose") for s in snap["samples"]}
+        models = [m for m in models if m == held_out or dose[m] is None or dose[m] < dose[held_out]]
     if (t or {}).get("allowSharedControls"):  # one reference for every model (e.g. a wild-type line)
         return [m for m in models if m != held_out]
     c = controls_of(snap, held_out)

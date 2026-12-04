@@ -200,5 +200,92 @@
     "values": "deposited CPM; library_size 1e6",
     "sha256": "cdce192c21229ce0f9a7d0dc2f4d17f166e2b5fd4dfc761f45e2a0d4297692ea",
     "samplesSha256": "5e9dce174e0e539d706487b64ae33a41c515c8231dc068226e4f4b27abf5df70"
+  },
+  "wechter2023-sc": {
+    "file": "data/wechter2023/counts.csv.gz",
+    "samples": "data/wechter2023/samples.csv",
+    "title": "GSE226225, Wechter et al. 2023: single-cell RNA-seq of WI-38 fibroblasts over 10 days of etoposide, and replicative and irradiation-induced senescence, summed per sample",
+    "page": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226225",
+    "paper": "https://doi.org/10.18632/aging.204666",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7068nnn/",
+    "rawSha256": {
+      "ETO_day_0": {
+        "features.tsv.gz": "83928c28a4840f06c605bcf20207240a767255247e7701df35018b63a3134fcc",
+        "barcodes.tsv.gz": "7ccf5877712699fad123c3a6103d4641929bdc3143c437ee3392d91c0f6aaaa7",
+        "matrix.mtx.gz": "494a99b76587bfdaff2e4b8cb942188434213a9535c691b3f4a12254932cf728"
+      },
+      "ETO_day_1": {
+        "features.tsv.gz": "bb86940343cbb1520ad07c304d86a9291c5b72af95e11aa87d0ed30c46790c04",
+        "barcodes.tsv.gz": "a2481c9adeda201151134a0f17bb253df1f9ab0e17aa7647f42c8a3c9497608d",
+        "matrix.mtx.gz": "8af75d195216e334594543261e8273a0441231f80ff8e16061542a1a9f585fc3"
+      },
+      "ETO_day_2": {
+        "features.tsv.gz": "1cad2f8caf1b9f88c7443081d9e48b9a3531ee2603567505fc58103f95d65c2d",
+        "barcodes.tsv.gz": "918ce218c9b34dfc872d7d7fdbf3bdd6a852e86565f3158f2d13bb41a994cb43",
+        "matrix.mtx.gz": "cf6b11ead86e6f64185a4108dc60a6197d53f441114792939aac9e5424812a7e"
+      },
+      "ETO_day_4": {
+        "features.tsv.gz": "459f11a32584b4440a158b3c0a37710d7dcb70f12cf777e0aecda42de007988b",
+        "barcodes.tsv.gz": "80cbd24444a93a082bc80a588b42e132cc87c54a163b81e78f838e2d8e90ef56",
+        "matrix.mtx.gz": "eacdec92723a467d8142e38f76dc6eee15c03ca2e7c0b7864db9cb2e54805b0c"
+      },
+      "ETO_day_7": {
+        "features.tsv.gz": "40674eba10d8403514183e9d219027891e270e3c87143b7dfe4c14f89e1f9272",
+        "barcodes.tsv.gz": "9183658f2da7532a02adc3500f00116176889ffb3440e82acc0975bc17545c59",
+        "matrix.mtx.gz": "99be0d24afa5a68bfa14a58f7d261bc780aee45c2f13f3f9116f03163367fce7"
+      },
+      "ETO_day_10": {
+        "features.tsv.gz": "96ff68085409da2cacea8d04c6259b48e310e5f583425ab983cf5b7eddbce094",
+        "barcodes.tsv.gz": "e4621cf7f48f710c7eadc11df53ee3d08a583a88f5dba3726415b1db663441dd",
+        "matrix.mtx.gz": "3ba9f562c5575dd2218e372dc5b2049fcb0b31f3c7c919a0eb22c343633d36da"
+      },
+      "CTRL_2": {
+        "features.tsv.gz": "83a45b4b64208815505110afd779b93d4f504a22f6251f27720b8d38d89f7f54",
+        "barcodes.tsv.gz": "429ef8968faa264e5b791b977ab1d5f09665639e42376fb343999998a19d8047",
+        "matrix.mtx.gz": "bd7f8562214f9c3d27cfac5517e8aece737e50b27bfdb311edc8a516e4c676ed"
+      },
+      "RS_1": {
+        "features.tsv.gz": "81be7399e8b4ae9e17a6f390ee9ef3b5bca93acd6ef935b079a21b55416a6f61",
+        "barcodes.tsv.gz": "862f7eab9b1f58e1ba674267e41692c16c201828687b3620e800ae0ea3333850",
+        "matrix.mtx.gz": "667679fd9a78203a5c67426cacf0f9586633ad1d451e1a7f9f5f92de8d79e302"
+      },
+      "RS_2": {
+        "features.tsv.gz": "9415996359955bac65c1d04a01407b9d8ea3d4be56f0e292fd1a23f329d04508",
+        "barcodes.tsv.gz": "dcc4f749a302c565eef385ff3e1519fbb2757fc0bd6312a48ad06eb8c69e7abb",
+        "matrix.mtx.gz": "eb72ccfd3858bed3773deb11c71fb9ead900c519eca0ce64ba67bec751f978b4"
+      },
+      "IR_1": {
+        "features.tsv.gz": "8c5efcd0c595ca9a037aa0a4fb5936c0b1d78cd0c5733e3ada123dae53a878cf",
+        "barcodes.tsv.gz": "d3c4b252151203c9727bec52a85fd188f8de637feb039df13a9b616a52a78f22",
+        "matrix.mtx.gz": "c76fd830c06ba48e7f31e8d2efbbb6f2076990c63ac13352dc8289f4887e4fc3"
+      },
+      "IR_2": {
+        "features.tsv.gz": "29f44bdd2f5790ab50815365d9169acf53916b2740a2b8a0f0c94b2c6ecc2016",
+        "barcodes.tsv.gz": "57e7a6921a63a3ecbc2dbf4c27f5812c62b9f33f6f35a2e5a259db0074069442",
+        "matrix.mtx.gz": "4fc8f46dde54304e48239038c13e0c56eef9c2ea08c4ad90ab7e173f4d24e3ae"
+      }
+    },
+    "cells": {
+      "ETO_day_0": 6518,
+      "ETO_day_1": 4221,
+      "ETO_day_2": 5135,
+      "ETO_day_4": 4700,
+      "ETO_day_7": 4749,
+      "ETO_day_10": 3858,
+      "CTRL_2": 5608,
+      "RS_1": 2920,
+      "RS_2": 2670,
+      "IR_1": 5173,
+      "IR_2": 3519
+    },
+    "annotation": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+    "annotationSha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+    "license": "NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the paper is CC BY. Cite Wechter et al., Aging 15(8):2824-2851 (2023). HGNC symbols are CC0.",
+    "retrieved": "2026-12-04T00:14:25Z",
+    "genes": 11917,
+    "geneFilter": "HGNC protein-coding Ensembl ids, mean CPM >= 1 over the two control samples",
+    "values": "pseudobulk: UMI counts summed over every deposited cell of a sample",
+    "sha256": "b7fc0fa9e7c2b085ab7790b3c4bc5410ee26c4f05aad4ed2c3835e25f38f1ad1",
+    "samplesSha256": "ebe209220057a9999686bb2ba7b420854dffa283b1d4fa8916a0ca1a8c509d90"
   }
 }

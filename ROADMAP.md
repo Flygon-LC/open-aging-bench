@@ -36,6 +36,9 @@ issues. Do not open a pull request that adds a task before that issue.
 - `mtdna-heteroplasmy` (opened 2026-12-03): mitochondrial mutations, rung 1, with real mtDNA
   mutations. Predict a cybrid's expression at a held-out fraction of m.3243A>G (GSE56158, Picard et
   al. 2014). Linear interpolation 0.517, but it fails at 90%, where the cells jump to another state.
+- `senescence-onset` (opened 2026-12-03): rung 2, single-cell data summed per sample. Predict days 7 and
+  10 of etoposide-induced senescence in WI-38 cells from days 1-4 (GSE226225, Wechter et al. 2023).
+  Ranked on the residual: latest day 0.738, linear in log time 0.761.
 - `culture-aging-trajectory` (opened 2026-12-03): rung 2, a cell over time. A held-out fibroblast
   line's change from early to late culture, three healthy and three SURF1-mutant lines (GSE179848).
   Mean shift 0.564; nothing beats it yet.
@@ -54,13 +57,15 @@ on data the method never saw, and a method on one rung may call a method from th
 | Rung | Level | Question | SENS classes | Status |
 |---|---|---|---|---|
 | 1 | One cell | How a cell's expression changes under damage and repair: senescence, mitochondrial stress, lysosomal overload, partial reprogramming, in cell types not seen in training | ApoptoSENS, MitoSENS, LysoSENS | Open: `senescence-transfer`, `senescence-cross-study`, `mito-stress-response`, `mtdna-heteroplasmy`, `lysosomal-storage-response`, `reprogramming-response` |
-| 2 | A cell over time | The path into senescence, or back out under partial reprogramming, scored on held-out time points | ApoptoSENS, epigenetic | Open: `culture-aging-trajectory` |
+| 2 | A cell over time | The path into senescence, or back out under partial reprogramming, scored on held-out time points | ApoptoSENS, epigenetic | Open: `culture-aging-trajectory`, `senescence-onset` |
 | 3 | Cells together | What damaged cells do to their neighbours: senescence secretions, aged tissue neighbourhoods (conditioned-medium and spatial data) | ApoptoSENS | Planned |
 | 4 | Tissue | Cell loss, composition and matrix stiffening in aged tissue, predicted from cell-level models | RepleniSENS, GlycoSENS, AmyloSENS | Planned |
 | 5 | Organism | A published intervention's effect on mouse health and lifespan, scored against results reproduced from the raw data | all | Planned |
 | 6 | Human | Damage readouts and function in held-out human cohorts | all | Planned |
 
-Next for rung 1: real lysosomal waste (lipofuscin, A2E) in place of sucrose, and a single-cell senescence dataset (GSE226225, WI-38 under four triggers and an etoposide time course). Rung 2
+Next for rung 1: real lysosomal waste (lipofuscin, A2E) in place of sucrose. Next for rung 2: a
+cell-level version of `senescence-onset` that scores the predicted distribution of cell states, not
+the mean, and the full time courses of the Cellular Lifespan Study instead of two windows. Rung 2
 can start from the same Cellular Lifespan Study: its time courses are already pinned in
 `data/sturm2022/` for days 21-115.
 

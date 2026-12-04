@@ -1,0 +1,17 @@
+gsm,title,model,role,batch,cell_line,cell_type,tissue,inducer,dose,library_size
+GSM7068361,ETO_day_0 (6518 cells),eto-d01,control,a,WI-38,fibroblast,lung,etoposide,1,179678312
+GSM7068362,ETO_day_1 (4221 cells),eto-d01,treated,a,WI-38,fibroblast,lung,etoposide,1,157124172
+GSM7068361,ETO_day_0 (6518 cells),eto-d02,control,a,WI-38,fibroblast,lung,etoposide,2,179678312
+GSM7068363,ETO_day_2 (5135 cells),eto-d02,treated,a,WI-38,fibroblast,lung,etoposide,2,176014204
+GSM7068361,ETO_day_0 (6518 cells),eto-d04,control,a,WI-38,fibroblast,lung,etoposide,4,179678312
+GSM7068364,ETO_day_4 (4700 cells),eto-d04,treated,a,WI-38,fibroblast,lung,etoposide,4,135369632
+GSM7068361,ETO_day_0 (6518 cells),eto-d07,control,a,WI-38,fibroblast,lung,etoposide,7,179678312
+GSM7068365,ETO_day_7 (4749 cells),eto-d07,treated,a,WI-38,fibroblast,lung,etoposide,7,145812251
+GSM7068361,ETO_day_0 (6518 cells),eto-d10,control,a,WI-38,fibroblast,lung,etoposide,10,179678312
+GSM7068366,ETO_day_10 (3858 cells),eto-d10,treated,a,WI-38,fibroblast,lung,etoposide,10,107647963
+GSM7068354,CTRL_2 (5608 cells),rs-pdl57,control,a,WI-38,fibroblast,lung,replicative-exhaustion,,129945482
+GSM7068355,RS_1 (2920 cells),rs-pdl57,treated,a,WI-38,fibroblast,lung,replicative-exhaustion,,95762075
+GSM7068356,RS_2 (2670 cells),rs-pdl57,treated,a,WI-38,fibroblast,lung,replicative-exhaustion,,95183130
+GSM7068354,CTRL_2 (5608 cells),ir-10gy,control,a,WI-38,fibroblast,lung,ionizing-radiation,,129945482
+GSM7068357,IR_1 (5173 cells),ir-10gy,treated,a,WI-38,fibroblast,lung,ionizing-radiation,,73087705
+GSM7068358,IR_2 (3519 cells),ir-10gy,treated,a,WI-38,fibroblast,lung,ionizing-radiation,,76003523

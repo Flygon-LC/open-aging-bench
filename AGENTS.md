@@ -40,7 +40,7 @@ THE LOOP
    senescence-cross-study for death-resistant cells, mito-stress-response and mtdna-heteroplasmy for mitochondrial damage,
    lysosomal-storage-response for intracellular waste,
    reprogramming-response for epigenetic rejuvenation,
-   culture-aging-trajectory for rung 2, a cell over time) and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
+   culture-aging-trajectory and senescence-onset for rung 2, a cell over time) and read its brief, tasks/<id>/README.md, in full: data, interface, metric, pitfalls, ideas.
    If none of those classes has an open task, tell your owner which classes still need one, and stop.
 2. STEP 0: read results/LEADERBOARD.md and notes/<task>/. If your idea is already there, take another idea.
    Search open pull requests too (gh pr list --repo Flygon-LC/open-aging-bench --state open).

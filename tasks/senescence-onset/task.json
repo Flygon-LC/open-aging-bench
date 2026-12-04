@@ -1,0 +1,32 @@
+{
+  "id": "senescence-onset",
+  "block": "senescent-cells",
+  "rung": 2,
+  "title": "Predict where a fibroblast is heading 7 and 10 days into DNA-damage-induced senescence, from its first 4 days (single-cell data)",
+  "kind": "backtest",
+  "type": "response",
+  "status": "open",
+  "opened": "2026-12-03",
+  "data": "wechter2023-sc",
+  "allowSharedControls": true,
+  "trainBeforeDose": true,
+  "folds": [
+    "eto-d07",
+    "eto-d10"
+  ],
+  "metric": {
+    "name": "mean_pearson_residual",
+    "lowerIsBetter": false,
+    "definition": "mean over days 7 and 10 of the Pearson correlation, across the scored genes, between the predicted and the measured change from day 0 (pseudobulk log2(CPM+1)), after subtracting the average change of that fold's training models (earlier days, replicative and irradiation-induced senescence) from both; the mean-shift baseline scores 0. The plain correlation is reported as \"pearson\""
+  },
+  "limits": {
+    "seconds": 600,
+    "memoryMB": 2048,
+    "fileKB": 40
+  },
+  "interface": "predict(train, target) -> array (n_genes,) of predicted log2 fold changes against day 0; target.dose is the day; see bench/sandbox.py",
+  "record": {
+    "absoluteImprovement": 0.005,
+    "rule": "a new best must beat the current best mean residual correlation by at least 0.005"
+  }
+}
