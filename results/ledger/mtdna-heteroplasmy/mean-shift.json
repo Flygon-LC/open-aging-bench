@@ -1,0 +1,42 @@
+{
+  "task": "mtdna-heteroplasmy",
+  "slug": "mean-shift",
+  "file": "submissions/mtdna-heteroplasmy/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-04T00:03:03Z",
+  "commit": "8a2ffa709c76a93173362f35c9323fb9c3170307",
+  "verdict": "new-best",
+  "score": 0.0,
+  "perOrigin": {
+    "het-020": 0.0,
+    "het-030": 0.0,
+    "het-050": 0.0,
+    "het-060": 0.0,
+    "het-090": 0.0
+  },
+  "cells": 38595,
+  "residual": 0.0,
+  "residualPerFold": {
+    "het-020": 0.0,
+    "het-030": 0.0,
+    "het-050": 0.0,
+    "het-060": 0.0,
+    "het-090": 0.0
+  },
+  "pearson": 0.617862,
+  "pearsonPerFold": {
+    "het-020": 0.553177,
+    "het-030": 0.683752,
+    "het-050": 0.658306,
+    "het-060": 0.538265,
+    "het-090": 0.655812
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "431ebe828caf362bd1a09bd8f565da5d221a9cb4471d899e0b319a16e332f814",
+  "forecastSha256": "11d440c5747ba2018dd17467e968cd531c2b5b761fc66be1fe097641597d0691"
+}

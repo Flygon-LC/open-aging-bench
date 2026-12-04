@@ -1,0 +1,45 @@
+{
+  "task": "mtdna-heteroplasmy",
+  "slug": "nearest-level",
+  "file": "submissions/mtdna-heteroplasmy/nearest-level.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-04T00:03:03Z",
+  "commit": "8a2ffa709c76a93173362f35c9323fb9c3170307",
+  "verdict": "new-best",
+  "score": 0.473977,
+  "perOrigin": {
+    "het-020": 0.700589,
+    "het-030": 0.677242,
+    "het-050": 0.525127,
+    "het-060": 0.578642,
+    "het-090": -0.111714
+  },
+  "cells": 38595,
+  "residual": 0.473977,
+  "residualPerFold": {
+    "het-020": 0.700589,
+    "het-030": 0.677242,
+    "het-050": 0.525127,
+    "het-060": 0.578642,
+    "het-090": -0.111714
+  },
+  "pearson": 0.700821,
+  "pearsonPerFold": {
+    "het-020": 0.803739,
+    "het-030": 0.803739,
+    "het-050": 0.704118,
+    "het-060": 0.704118,
+    "het-090": 0.488392
+  },
+  "seconds": 0.0,
+  "bestBefore": {
+    "score": 0.0,
+    "slug": "mean-shift"
+  },
+  "dataSha256": "431ebe828caf362bd1a09bd8f565da5d221a9cb4471d899e0b319a16e332f814",
+  "forecastSha256": "e74eaa28ff4e1eb675a0dfe9d0aac995263944ea6cd1ee03efac96e0bd6f16ad"
+}

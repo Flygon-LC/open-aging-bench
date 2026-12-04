@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-03T23:59:22Z",
+  "asOf": "2026-12-04T00:03:03Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -363,6 +363,81 @@
         }
       ],
       "best": "shared-traits",
+      "notes": []
+    },
+    {
+      "id": "mtdna-heteroplasmy",
+      "title": "Predict a cell's expression at a mutant mtDNA fraction the method has not seen (m.3243A>G, 0-100%)",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_residual",
+      "lowerIsBetter": false,
+      "block": "mito-mutations",
+      "entries": [
+        {
+          "slug": "linear-interpolation",
+          "file": "submissions/mtdna-heteroplasmy/linear-interpolation.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:03:03Z",
+          "verdict": "new-best",
+          "score": 0.517371,
+          "perOrigin": {
+            "het-020": 0.722758,
+            "het-030": 0.632107,
+            "het-050": 0.450243,
+            "het-060": 0.667004,
+            "het-090": 0.114744
+          },
+          "residual": 0.517371
+        },
+        {
+          "slug": "nearest-level",
+          "file": "submissions/mtdna-heteroplasmy/nearest-level.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:03:03Z",
+          "verdict": "new-best",
+          "score": 0.473977,
+          "perOrigin": {
+            "het-020": 0.700589,
+            "het-030": 0.677242,
+            "het-050": 0.525127,
+            "het-060": 0.578642,
+            "het-090": -0.111714
+          },
+          "residual": 0.473977
+        },
+        {
+          "slug": "mean-shift",
+          "file": "submissions/mtdna-heteroplasmy/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:03:03Z",
+          "verdict": "new-best",
+          "score": 0.0,
+          "perOrigin": {
+            "het-020": 0.0,
+            "het-030": 0.0,
+            "het-050": 0.0,
+            "het-060": 0.0,
+            "het-090": 0.0
+          },
+          "residual": 0.0
+        }
+      ],
+      "best": "linear-interpolation",
       "notes": []
     },
     {

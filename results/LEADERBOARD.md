@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-03T23:59:22Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-04T00:03:03Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -58,6 +58,16 @@ Backtest task in `mito-mutations`, open. Metric: `mean_pearson_lfc` (higher is b
 | 1 | [`shared-traits`](../submissions/mito-stress-response/shared-traits.py) | 0.482822 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 2 | [`control-similarity`](../submissions/mito-stress-response/control-similarity.py) | 0.392035 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 3 | [`mean-shift`](../submissions/mito-stress-response/mean-shift.py) | 0.390294 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+
+### `mtdna-heteroplasmy`: Predict a cell's expression at a mutant mtDNA fraction the method has not seen (m.3243A>G, 0-100%)
+
+Backtest task in `mito-mutations`, open. Metric: `mean_pearson_residual` (higher is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`linear-interpolation`](../submissions/mtdna-heteroplasmy/linear-interpolation.py) | 0.517371 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
+| 2 | [`nearest-level`](../submissions/mtdna-heteroplasmy/nearest-level.py) | 0.473977 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
+| 3 | [`mean-shift`](../submissions/mtdna-heteroplasmy/mean-shift.py) | 0.000000 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
 
 ### `reprogramming-response`: Predict how transient reprogramming changes a new donor's fibroblasts
 
