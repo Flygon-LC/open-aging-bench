@@ -1,0 +1,36 @@
+{
+  "task": "senescence-onset",
+  "slug": "linear-in-log-time",
+  "file": "submissions/senescence-onset/linear-in-log-time.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-04T00:16:34Z",
+  "commit": "d4c96554aefeb9f2a87cc7c5f0ffa53a1b83d973",
+  "verdict": "new-best",
+  "score": 0.760673,
+  "perOrigin": {
+    "eto-d07": 0.702571,
+    "eto-d10": 0.818775
+  },
+  "cells": 23834,
+  "residual": 0.760673,
+  "residualPerFold": {
+    "eto-d07": 0.702571,
+    "eto-d10": 0.818775
+  },
+  "pearson": 0.966436,
+  "pearsonPerFold": {
+    "eto-d07": 0.956842,
+    "eto-d10": 0.976031
+  },
+  "seconds": 0.0,
+  "bestBefore": {
+    "score": 0.738096,
+    "slug": "latest-day"
+  },
+  "dataSha256": "b7fc0fa9e7c2b085ab7790b3c4bc5410ee26c4f05aad4ed2c3835e25f38f1ad1",
+  "forecastSha256": "4d3873342e4a0c57c090a19ad9a43ae1f38bffc009cd1c26dbf9b41d947fcc1e"
+}

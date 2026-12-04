@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04T00:09:01Z",
+  "asOf": "2026-12-04T00:16:34Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -615,6 +615,72 @@
         }
       ],
       "best": "mean-shift",
+      "notes": []
+    },
+    {
+      "id": "senescence-onset",
+      "title": "Predict where a fibroblast is heading 7 and 10 days into DNA-damage-induced senescence, from its first 4 days (single-cell data)",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_residual",
+      "lowerIsBetter": false,
+      "block": "senescent-cells",
+      "entries": [
+        {
+          "slug": "linear-in-log-time",
+          "file": "submissions/senescence-onset/linear-in-log-time.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:16:34Z",
+          "verdict": "new-best",
+          "score": 0.760673,
+          "perOrigin": {
+            "eto-d07": 0.702571,
+            "eto-d10": 0.818775
+          },
+          "residual": 0.760673
+        },
+        {
+          "slug": "latest-day",
+          "file": "submissions/senescence-onset/latest-day.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:16:34Z",
+          "verdict": "new-best",
+          "score": 0.738096,
+          "perOrigin": {
+            "eto-d07": 0.685512,
+            "eto-d10": 0.79068
+          },
+          "residual": 0.738096
+        },
+        {
+          "slug": "mean-shift",
+          "file": "submissions/senescence-onset/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:16:34Z",
+          "verdict": "new-best",
+          "score": 0.0,
+          "perOrigin": {
+            "eto-d07": 0.0,
+            "eto-d10": 0.0
+          },
+          "residual": 0.0
+        }
+      ],
+      "best": "linear-in-log-time",
       "notes": []
     },
     {

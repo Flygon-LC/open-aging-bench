@@ -66,9 +66,10 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`mtdna-heteroplasmy`** (backtest, open): 3 entries, best `0.517371` by `linear-interpolation`.
 - **`reprogramming-response`** (backtest, open): 2 entries, best `0.134209` by `control-similarity`.
 - **`senescence-cross-study`** (backtest, open): 3 entries, best `0.470230` by `mean-shift`.
+- **`senescence-onset`** (backtest, open): 3 entries, best `0.760673` by `linear-in-log-time`.
 - **`senescence-transfer`** (backtest, open): 3 entries, best `0.393652` by `control-similarity`.
 - **`senescent-cells-screen`** (backtest, open): 1 entries, best `0.356734` by `balanced-logistic`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-04T00:09:01Z)
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-04T00:16:34Z)
 <!-- results:end -->
 
 ## How it works

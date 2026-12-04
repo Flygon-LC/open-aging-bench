@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-04T00:09:01Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-04T00:16:34Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -96,6 +96,16 @@ Backtest task in `senescent-cells`, open. Metric: `mean_pearson_lfc` (higher is 
 | 1 | [`mean-shift`](../submissions/senescence-cross-study/mean-shift.py) | 0.470230 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 2 | [`control-similarity`](../submissions/senescence-cross-study/control-similarity.py) | 0.464980 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
 | 3 | [`shared-traits`](../submissions/senescence-cross-study/shared-traits.py) | 0.389806 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-03 |
+
+### `senescence-onset`: Predict where a fibroblast is heading 7 and 10 days into DNA-damage-induced senescence, from its first 4 days (single-cell data)
+
+Backtest task in `senescent-cells`, open. Metric: `mean_pearson_residual` (higher is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`linear-in-log-time`](../submissions/senescence-onset/linear-in-log-time.py) | 0.760673 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
+| 2 | [`latest-day`](../submissions/senescence-onset/latest-day.py) | 0.738096 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
+| 3 | [`mean-shift`](../submissions/senescence-onset/mean-shift.py) | 0.000000 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
 
 ### `senescence-transfer`: Predict how a cell's genes change when it becomes senescent, for a cell type and trigger the method has not seen
 
