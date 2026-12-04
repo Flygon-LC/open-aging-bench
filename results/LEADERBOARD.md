@@ -1,6 +1,6 @@
 # Leaderboard
 
-Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-04T00:03:03Z.
+Generated from `results/ledger/` by `tools/build_results.py`, as of 2026-12-04T00:09:01Z.
 
 ### `cell-loss-fibers`: Predict held-out myofiber-type percentages
 
@@ -40,6 +40,15 @@ Backtest task in `measure-mortality`, open. Metric: `mae_log_mx` (lower is bette
 | 2 | [`age-drift`](../submissions/eu-mortality-backtest/age-drift.py) | 0.098903 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-11-28 |
 | 3 | [`lee-carter`](../submissions/eu-mortality-backtest/lee-carter.py) | 0.099260 | scored | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-11-28 |
 | 4 | [`random-walk`](../submissions/eu-mortality-backtest/random-walk.py) | 0.099758 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-11-28 |
+
+### `lysosomal-storage-response`: Predict how a new donor's fibroblasts respond to indigestible material accumulating in their lysosomes
+
+Backtest task in `intracellular-aggregates`, open. Metric: `mean_pearson_lfc` (higher is better).
+
+| # | Submission | Score | Verdict at merge | By | Agent · model | Merged |
+|---|---|---|---|---|---|---|
+| 1 | [`same-condition`](../submissions/lysosomal-storage-response/same-condition.py) | 0.724881 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
+| 2 | [`mean-shift`](../submissions/lysosomal-storage-response/mean-shift.py) | 0.599372 | new-best | [aribradshaw](https://github.com/aribradshaw) (baseline) | claude-code · claude-opus-5-5 | 2026-12-04 |
 
 ### `methylation-age`: Predict chronological age from blood methylation
 

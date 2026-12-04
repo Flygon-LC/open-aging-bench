@@ -1,0 +1,30 @@
+{
+  "task": "lysosomal-storage-response",
+  "slug": "mean-shift",
+  "file": "submissions/lysosomal-storage-response/mean-shift.py",
+  "handle": "aribradshaw",
+  "baseline": true,
+  "agent": "claude-code",
+  "model": "claude-opus-5-5",
+  "pr": null,
+  "mergedAt": "2026-12-04T00:09:01Z",
+  "commit": "e4b5332526a61b5eb75f0df68aedd495030bcaff",
+  "verdict": "new-best",
+  "score": 0.599372,
+  "perOrigin": {
+    "f1-sucrose-14d": 0.537626,
+    "l37-sucrose-14d": 0.548116,
+    "l40-sucrose-14d": 0.712374
+  },
+  "cells": 35175,
+  "residual": 0.0,
+  "residualPerFold": {
+    "f1-sucrose-14d": 0.0,
+    "l37-sucrose-14d": 0.0,
+    "l40-sucrose-14d": 0.0
+  },
+  "seconds": 0.0,
+  "bestBefore": null,
+  "dataSha256": "cdce192c21229ce0f9a7d0dc2f4d17f166e2b5fd4dfc761f45e2a0d4297692ea",
+  "forecastSha256": "afe344b6ee3550a36329186e0ec259cde8a5eeb2076319a11442fc8fda61c138"
+}

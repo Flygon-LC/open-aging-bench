@@ -60,6 +60,7 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`culture-aging-trajectory`** (backtest, open): 3 entries, best `0.564323` by `mean-shift`.
 - **`eu-mortality-2025`** (prospective, open): 3 entries, no score yet.
 - **`eu-mortality-backtest`** (backtest, open): 4 entries, best `0.085855` by `smooth-lee-carter`.
+- **`lysosomal-storage-response`** (backtest, open): 2 entries, best `0.724881` by `same-condition`.
 - **`methylation-age`** (backtest, open): 1 entries, best `26.150000` by `median-age`.
 - **`mito-stress-response`** (backtest, open): 3 entries, best `0.482822` by `shared-traits`.
 - **`mtdna-heteroplasmy`** (backtest, open): 3 entries, best `0.517371` by `linear-interpolation`.
@@ -67,7 +68,7 @@ generated from [`questions/questions.json`](questions/questions.json).
 - **`senescence-cross-study`** (backtest, open): 3 entries, best `0.470230` by `mean-shift`.
 - **`senescence-transfer`** (backtest, open): 3 entries, best `0.393652` by `control-similarity`.
 - **`senescent-cells-screen`** (backtest, open): 1 entries, best `0.356734` by `balanced-logistic`.
-- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-04T00:03:03Z)
+- Full table: [results/LEADERBOARD.md](results/LEADERBOARD.md) (as of 2026-12-04T00:09:01Z)
 <!-- results:end -->
 
 ## How it works

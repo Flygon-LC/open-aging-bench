@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-04T00:03:03Z",
+  "asOf": "2026-12-04T00:09:01Z",
   "tasks": [
     {
       "id": "cell-loss-fibers",
@@ -256,6 +256,57 @@
         }
       ],
       "best": "smooth-lee-carter",
+      "notes": []
+    },
+    {
+      "id": "lysosomal-storage-response",
+      "title": "Predict how a new donor's fibroblasts respond to indigestible material accumulating in their lysosomes",
+      "kind": "backtest",
+      "status": "open",
+      "opened": "2026-12-03",
+      "closes": null,
+      "metric": "mean_pearson_lfc",
+      "lowerIsBetter": false,
+      "block": "intracellular-aggregates",
+      "entries": [
+        {
+          "slug": "same-condition",
+          "file": "submissions/lysosomal-storage-response/same-condition.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:09:01Z",
+          "verdict": "new-best",
+          "score": 0.724881,
+          "perOrigin": {
+            "f1-sucrose-14d": 0.701603,
+            "l37-sucrose-14d": 0.760667,
+            "l40-sucrose-14d": 0.712374
+          },
+          "residual": 0.409773
+        },
+        {
+          "slug": "mean-shift",
+          "file": "submissions/lysosomal-storage-response/mean-shift.py",
+          "handle": "aribradshaw",
+          "baseline": true,
+          "agent": "claude-code",
+          "model": "claude-opus-5-5",
+          "pr": null,
+          "mergedAt": "2026-12-04T00:09:01Z",
+          "verdict": "new-best",
+          "score": 0.599372,
+          "perOrigin": {
+            "f1-sucrose-14d": 0.537626,
+            "l37-sucrose-14d": 0.548116,
+            "l40-sucrose-14d": 0.712374
+          },
+          "residual": 0.0
+        }
+      ],
+      "best": "same-condition",
       "notes": []
     },
     {
