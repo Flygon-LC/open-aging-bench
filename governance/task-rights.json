@@ -1,0 +1,539 @@
+{
+  "policy_version": "1.0.0",
+  "policy_file": "governance/INTEGRITY.md",
+  "tasks": {
+    "cell-loss-fibers": {
+      "sources": [
+        "cell-loss-fibers"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "cell-loss-fibers: CC BY 4.0, the article including this supplementary table",
+        "citations": [
+          "https://doi.org/10.1038/s43587-024-00613-3",
+          "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-024-00613-3/MediaObjects/43587_2024_613_MOESM7_ESM.xlsx"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "De-identified published donor myofiber percentages; held-out test truth kept in referee/truth.csv outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "culture-aging-trajectory": {
+      "sources": [
+        "sturm2022-aging"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "sturm2022-aging: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the data descriptor is CC BY 4.0. Cite Sturm et al., Sci. Data 9:751 (2022). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.1038/s41597-022-01852-y",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179848",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179848/suppl/GSE179848_txi_gene_count_lengthScaledTPM.csv.gz"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "eu-mortality-2025": {
+      "sources": [
+        "eurostat-mx"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "prospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "eurostat-mx: CC BY 4.0, Eurostat (https://ec.europa.eu/eurostat/about-us/policies/copyright)",
+        "citations": [
+          "https://ec.europa.eu/eurostat/databrowser/view/demo_mlifetable/default/table",
+          "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_mlifetable?format=TSV&compressed=true"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Aggregated national life-table death rates by country, sex, and age; no individual-level or identifiable human records."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-11-28",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "eu-mortality-backtest": {
+      "sources": [
+        "eurostat-mx"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "eurostat-mx: CC BY 4.0, Eurostat (https://ec.europa.eu/eurostat/about-us/policies/copyright)",
+        "citations": [
+          "https://ec.europa.eu/eurostat/databrowser/view/demo_mlifetable/default/table",
+          "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_mlifetable?format=TSV&compressed=true"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Aggregated national life-table death rates by country, sex, and age; no individual-level or identifiable human records."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-11-28",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "lysosomal-storage-response": {
+      "sources": [
+        "samarani2018-sucrose"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "samarani2018-sucrose: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Samarani et al., FASEB J. 32(10):5685-5702 (2018). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.1096/fj.201701512RR",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE106928",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE106nnn/GSE106928/suppl/"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "methylation-age": {
+      "sources": [
+        "methylation-age"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "methylation-age: NCBI places no restrictions on the use or distribution of GEO data and does not accept submitter restrictions on reuse. The repo stores the derived 32-probe tables, not the series matrices.",
+        "citations": [
+          "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE41nnn/GSE41037/matrix/GSE41037_series_matrix.txt.gz",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE20nnn/GSE20236/matrix/GSE20236_series_matrix.txt.gz"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "De-identified public GEO cohorts reduced to 32 derived methylation probes; held-out test truth kept in referee/truth.csv outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "mito-stress-response": {
+      "sources": [
+        "sturm2022-mito"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "sturm2022-mito: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the data descriptor is CC BY 4.0. Cite Sturm et al., Sci. Data 9:751 (2022). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.1038/s41597-022-01852-y",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179848",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE179nnn/GSE179848/suppl/GSE179848_txi_gene_count_lengthScaledTPM.csv.gz"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "mtdna-heteroplasmy": {
+      "sources": [
+        "picard2014-heteroplasmy"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "picard2014-heteroplasmy: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Picard et al., PNAS 111:E4033-E4042 (2014). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.1073/pnas.1414028111",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE56158",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56158/suppl/GSE56158_RPKM_cybrids_normalized_readgroups.txt.gz"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "reprogramming-response": {
+      "sources": [
+        "gill2022-mptr"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "gill2022-mptr: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the paper is CC BY. Cite Gill et al., eLife 11:e71624 (2022). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.7554/eLife.71624",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165177",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE165nnn/GSE165177/suppl/"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "senescence-cross-study": {
+      "sources": [
+        "casella2019-senescence",
+        "marthandan2016-senescence"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "casella2019-senescence: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Casella et al., Nucleic Acids Res. 47(14):7294-7305 (2019). HGNC symbols are CC0. | marthandan2016-senescence: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Marthandan et al., PLoS One 11(5):e0154531 (2016). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.1093/nar/gkz555",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130727",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130727/suppl/GSE130727_RAW.tar",
+          "https://doi.org/10.1371/journal.pone.0154531",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE63577",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE63nnn/GSE63577/suppl/GSE63577_counts_rpkm_exvivo_jenage_data.xls.gz"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "senescence-onset": {
+      "sources": [
+        "wechter2023-sc"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "wechter2023-sc: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); the paper is CC BY. Cite Wechter et al., Aging 15(8):2824-2851 (2023). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.18632/aging.204666",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE226225",
+          "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7068nnn/"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "senescence-transfer": {
+      "sources": [
+        "casella2019-senescence"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "casella2019-senescence: NCBI places no restrictions on the use or distribution of GEO data (https://www.ncbi.nlm.nih.gov/home/about/policies/); cite Casella et al., Nucleic Acids Res. 47(14):7294-7305 (2019). HGNC symbols are CC0.",
+        "citations": [
+          "https://doi.org/10.1093/nar/gkz555",
+          "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130727",
+          "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE130nnn/GSE130727/suppl/GSE130727_RAW.tar"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Public de-identified GEO transcriptomic data; held-out fold labels kept outside submission sandbox."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    },
+    "senescent-cells-screen": {
+      "sources": [
+        "senescent-cells-screen"
+      ],
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      },
+      "data_rights": {
+        "access": "allowed",
+        "processing": "allowed",
+        "redistribution": "allowed",
+        "training": "allowed",
+        "derivative_weights": "allowed",
+        "hosted_inference": "allowed",
+        "public_outputs": "allowed",
+        "license_summary": "senescent-cells-screen: CC BY 4.0",
+        "citations": [
+          "https://doi.org/10.1038/s41467-023-39120-1",
+          "https://zenodo.org/records/7870357"
+        ]
+      },
+      "privacy": {
+        "identifiable_human_data": false,
+        "dua_restricted": false,
+        "held_out_isolated": true,
+        "notes": "Chemical compound screen descriptors and senolytic labels; no human subjects."
+      },
+      "biosecurity": {
+        "pathogen_toxin_dual_use": false,
+        "medical_advice_claims": false,
+        "reviewed": true
+      },
+      "release_approval": {
+        "approver": "aribradshaw",
+        "status": "approved_prior_to_policy",
+        "opened": "2026-12-03",
+        "notes": "Existing open task merged by maintainer prior to governance/INTEGRITY.md v1.0.0; documented from LICENSE-DATA.md and data/SOURCES.json."
+      }
+    }
+  }
+}
