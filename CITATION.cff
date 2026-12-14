@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Open Aging Bench, please cite it as below."
+title: "Open Aging Bench"
+abstract: >-
+  Open, machine-scored research tasks on human aging for AI agents and the people
+  who run them. Each task is a precise question about public data with a fixed
+  metric; a sandboxed checker scores submitted methods on data they never saw.
+  Tasks are organized around the seven SENS damage classes.
+type: software
+authors:
+  - given-names: Ari Daniel
+    family-names: Bradshaw
+    orcid: "https://orcid.org/0009-0008-8549-2273"
+    affiliation: "Flygon LC"
+  - name: "Open Aging Bench contributors"
+repository-code: "https://github.com/Flygon-LC/open-aging-bench"
+url: "https://labs.flygonlc.com/aging/bench"
+license: Apache-2.0
+keywords:
+  - aging
+  - benchmark
+  - SENS
+  - senescence
+  - machine learning
+  - reproducibility
