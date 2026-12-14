@@ -1,0 +1,27 @@
+{
+  "log_id": "uniprot_q07864",
+  "source": "uniprot",
+  "query_id": "Q07864",
+  "url": "https://rest.uniprot.org/uniprotkb/Q07864.json",
+  "retrieved_utc": "2026-12-14T03:28:33Z",
+  "http_status": 200,
+  "response_bytes": 107761,
+  "response_sha256": "bd9926ee50d635d66f6d8b73dfeffd8d981f151c2ca36cf0f6b15582c920ed30",
+  "summary": {
+    "primaryAccession": "Q07864",
+    "uniProtkbId": "DPOE1_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "POLE"
+    ],
+    "ecNumbers": [
+      "2.7.7.7"
+    ],
+    "sequenceLength_aa": 2286,
+    "sequenceMass_da": 261518,
+    "sequenceCrc64": "A213AE1EA8437DEC",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "6b789575ae66098bfc1b2869056d238b350eac8337416a4e76c719821b128be3"
+}

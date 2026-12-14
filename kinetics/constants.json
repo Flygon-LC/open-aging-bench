@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0.0",
+  "updated_utc": "2026-12-14T03:35:00Z",
+  "policy_ref": "governance/INTEGRITY.md",
+  "constants": [
+    {
+      "id": "human_pol_delta4_synthesis_kcat",
+      "name": "Human Pol-delta4 holoenzyme DNA synthesis kcat",
+      "domain": "dna_polymerase",
+      "value": 87.0,
+      "unit": "s^-1",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Single kcat rate constant reported in UniProt P28340 BIOPHYSICOCHEMICAL PROPERTIES kineticParameters note (citing PMID:20334433)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "reconstituted recombinant four-subunit holoenzyme",
+      "assay_method": "pre-steady-state burst DNA synthesis kinetics (UniProt P28340 kineticParameters)",
+      "doi": "10.1021/bi100042b",
+      "source_ref": "UniProtKB P28340 BIOPHYSICOCHEMICAL PROPERTIES kineticParameters.note; Zhou et al. (PMID:20334433)",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_p28340",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_pol_delta3_synthesis_kcat",
+      "name": "Human Pol-delta3 (p12-deficient) DNA synthesis kcat",
+      "domain": "dna_polymerase",
+      "value": 19.0,
+      "unit": "s^-1",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Single kcat rate constant reported in UniProt P28340 BIOPHYSICOCHEMICAL PROPERTIES kineticParameters note (citing PMID:20334433)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "reconstituted recombinant three-subunit complex lacking p12",
+      "assay_method": "pre-steady-state burst DNA synthesis kinetics (UniProt P28340 kineticParameters)",
+      "doi": "10.1021/bi100042b",
+      "source_ref": "UniProtKB P28340 BIOPHYSICOCHEMICAL PROPERTIES kineticParameters.note; Zhou et al. (PMID:20334433)",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_p28340",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_pol_delta4_exonuclease_kcat",
+      "name": "Human Pol-delta4 3'-to-5' exonuclease kcat (26mer/40mer duplex)",
+      "domain": "dna_polymerase",
+      "value": 0.003,
+      "unit": "s^-1",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Single kcat value reported for 26mer/40mer duplex DNA in UniProt P28340 kineticParameters note."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "reconstituted recombinant four-subunit holoenzyme",
+      "assay_method": "3'-to-5' exonuclease assay on 26mer/40mer duplex DNA (UniProt P28340)",
+      "doi": "10.1021/bi100042b",
+      "source_ref": "UniProtKB P28340 BIOPHYSICOCHEMICAL PROPERTIES kineticParameters.note; Zhou et al. (PMID:20334433)",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_p28340",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_pol_delta3_exonuclease_kcat",
+      "name": "Human Pol-delta3 3'-to-5' exonuclease kcat (26mer/40mer duplex)",
+      "domain": "dna_polymerase",
+      "value": 0.026,
+      "unit": "s^-1",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Single kcat value reported for 26mer/40mer duplex DNA in UniProt P28340 kineticParameters note."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "reconstituted recombinant three-subunit complex lacking p12",
+      "assay_method": "3'-to-5' exonuclease assay on 26mer/40mer duplex DNA (UniProt P28340)",
+      "doi": "10.1021/bi100042b",
+      "source_ref": "UniProtKB P28340 BIOPHYSICOCHEMICAL PROPERTIES kineticParameters.note; Zhou et al. (PMID:20334433)",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_p28340",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_shelterin_ds_ss_junction_kd",
+      "name": "Human Shelterin complex apparent dissociation constant (Kd) for telomeric ds/ss junction D4",
+      "domain": "shelterin",
+      "value": 1.5,
+      "unit": "nM",
+      "uncertainty": {
+        "type": "sd",
+        "low": 1.3,
+        "high": 1.5,
+        "sd": 0.3,
+        "notes": "Fig. 4E reports Kd = 1.5 +/- 0.3 nM; Results text reports Exp 1: 1.5 nM, Exp 2: 1.3 nM."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "HT1080 fibrosarcoma nuclear/whole-cell extract (Flag-TIN2 complex)",
+      "assay_method": "quantitative electrophoretic mobility shift assay (EMSA) saturation binding on radiolabeled probe D4",
+      "doi": "10.1093/nar/gkr665",
+      "source_ref": "PMC3241663 (PMID:21852327) Figure 4E legend and Results ('Apparent Kd of Flag-TIN2 complexes for probe D4')",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "pmc_pmc3241663",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_shelterin_ds_ss_junction_bmax",
+      "name": "Human Shelterin complex maximum telomeric ds/ss junction binding capacity (Bmax, probe D4)",
+      "domain": "shelterin",
+      "value": 2.3,
+      "unit": "fmol/reaction",
+      "uncertainty": {
+        "type": "sd",
+        "low": 2.1,
+        "high": 2.5,
+        "sd": 0.2,
+        "notes": "Fig. 4E legend reports Bmax = 2.3 +/- 0.2 fmol/reaction by nonlinear one-site saturation regression."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "HT1080 fibrosarcoma cell extract (Flag-TIN2 complex)",
+      "assay_method": "quantitative EMSA saturation binding curve on radiolabeled telomeric probe D4",
+      "doi": "10.1093/nar/gkr665",
+      "source_ref": "PMC3241663 (PMID:21852327) Figure 4E legend",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "pmc_pmc3241663",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_tert_canonical_length_aa",
+      "name": "Human TERT canonical polypeptide length",
+      "domain": "telomerase",
+      "value": 1132,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=94E35469C4CA33A0)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/O14746.json",
+      "source_ref": "UniProtKB O14746 (TERT_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_o14746",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_pold1_canonical_length_aa",
+      "name": "Human POLD1 catalytic subunit canonical polypeptide length",
+      "domain": "dna_polymerase",
+      "value": 1107,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=9D04D34AB4AEE810)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/P28340.json",
+      "source_ref": "UniProtKB P28340 (DPOD1_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_p28340",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_pole_canonical_length_aa",
+      "name": "Human POLE catalytic subunit canonical polypeptide length",
+      "domain": "dna_polymerase",
+      "value": 2286,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=A213AE1EA8437DEC)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/Q07864.json",
+      "source_ref": "UniProtKB Q07864 (DPOE1_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_q07864",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_terf1_canonical_length_aa",
+      "name": "Human TRF1 (TERF1) canonical polypeptide length",
+      "domain": "shelterin",
+      "value": 439,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=AB548E7D3124A211)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/P54274.json",
+      "source_ref": "UniProtKB P54274 (TERF1_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_p54274",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_terf2_canonical_length_aa",
+      "name": "Human TRF2 (TERF2) canonical polypeptide length",
+      "domain": "shelterin",
+      "value": 542,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=3A278AC6B594C43A)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/Q15554.json",
+      "source_ref": "UniProtKB Q15554 (TERF2_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_q15554",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_pot1_canonical_length_aa",
+      "name": "Human POT1 canonical polypeptide length",
+      "domain": "shelterin",
+      "value": 634,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=123A12CABE708C91)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/Q9NUX5.json",
+      "source_ref": "UniProtKB Q9NUX5 (POTE1_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_q9nux5",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_tpp1_acd_canonical_length_aa",
+      "name": "Human TPP1 (ACD) canonical polypeptide length",
+      "domain": "shelterin",
+      "value": 458,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=6EA98FFC753E9A10)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/Q96AP0.json",
+      "source_ref": "UniProtKB Q96AP0 (ACD_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_q96ap0",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    },
+    {
+      "id": "human_tinf2_canonical_length_aa",
+      "name": "Human TIN2 (TINF2) canonical polypeptide length",
+      "domain": "shelterin",
+      "value": 451,
+      "unit": "amino_acids",
+      "uncertainty": {
+        "type": "exact",
+        "low": null,
+        "high": null,
+        "sd": null,
+        "notes": "Canonical UniProtKB isoform sequence length (CRC64=E5A7FD11CE523979)."
+      },
+      "organism": "Homo sapiens",
+      "cell_type": "canonical reference proteome entry",
+      "assay_method": "curated UniProtKB/Swiss-Prot canonical sequence entry",
+      "doi": "https://rest.uniprot.org/uniprotkb/Q9BSI4.json",
+      "source_ref": "UniProtKB Q9BSI4 (TINF2_HUMAN) sequence.length",
+      "date_verified": "2026-12-14",
+      "provenance_log_id": "uniprot_q9bsi4",
+      "evidence_class": {
+        "execution_track": "track_a_offline",
+        "evidence_timing": "retrospective"
+      }
+    }
+  ]
+}
