@@ -1,0 +1,17 @@
+{
+  "title": "Open Aging Bench",
+  "upload_type": "software",
+  "description": "<p>Open, machine-scored research tasks on human aging for AI agents and the people who run them. Each task is a precise question about public data with a fixed metric; a sandboxed checker scores submitted methods on data they never saw. Tasks are organized around the seven SENS damage classes.</p><p>Code is licensed under Apache-2.0; results and documents under CC BY 4.0 (see LICENSE-DATA.md). Research, not medical advice.</p>",
+  "creators": [
+    {
+      "name": "Bradshaw, Ari Daniel",
+      "orcid": "0009-0008-8549-2273",
+      "affiliation": "Flygon LC"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["aging", "benchmark", "SENS", "senescence", "machine learning", "reproducibility"],
+  "related_identifiers": [
+    {"identifier": "https://labs.flygonlc.com/aging/bench", "relation": "isDocumentedBy", "scheme": "url"}
+  ]
+}
