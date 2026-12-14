@@ -1,0 +1,25 @@
+{
+  "log_id": "uniprot_q9nux5",
+  "source": "uniprot",
+  "query_id": "Q9NUX5",
+  "url": "https://rest.uniprot.org/uniprotkb/Q9NUX5.json",
+  "retrieved_utc": "2026-12-14T03:28:48Z",
+  "http_status": 200,
+  "response_bytes": 83887,
+  "response_sha256": "7e97a93e203b88f3f509d09588e746d6e47e83946c7acb18f79aa54d31124259",
+  "summary": {
+    "primaryAccession": "Q9NUX5",
+    "uniProtkbId": "POTE1_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "POT1"
+    ],
+    "ecNumbers": [],
+    "sequenceLength_aa": 634,
+    "sequenceMass_da": 71442,
+    "sequenceCrc64": "123A12CABE708C91",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "e613f2b41af35fc0ba1f91abe5373b0045d6869ad09490f13c4b518e1e79be27"
+}

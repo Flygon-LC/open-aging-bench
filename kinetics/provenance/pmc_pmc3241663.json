@@ -1,0 +1,16 @@
+{
+  "log_id": "pmc_pmc3241663",
+  "source": "pmc",
+  "query_id": "PMC3241663",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=PMC3241663&retmode=xml",
+  "retrieved_utc": "2026-12-14T03:30:11Z",
+  "http_status": 200,
+  "response_bytes": 141782,
+  "response_sha256": "a2968f4f185f7f34d220556f66658b0d6cdbb2bad95f9bd9659b4096556daa9d",
+  "summary": {
+    "pmcid": "PMC3241663",
+    "doi": "10.1093/nar/gkr665",
+    "title": "Characterization of the DNA binding specificity of Shelterin complexes"
+  },
+  "log_sha256": "e1d3f98a32a90a08c3c08b0089bf59b0c1ccfc588154026f80219b167ce69067"
+}

@@ -1,0 +1,25 @@
+{
+  "log_id": "uniprot_q15554",
+  "source": "uniprot",
+  "query_id": "Q15554",
+  "url": "https://rest.uniprot.org/uniprotkb/Q15554.json",
+  "retrieved_utc": "2026-12-14T03:28:45Z",
+  "http_status": 200,
+  "response_bytes": 77539,
+  "response_sha256": "b3acd8da99c6185d2b368d0f2b1d8298f94f65b97461f6f0a4b460cedda42663",
+  "summary": {
+    "primaryAccession": "Q15554",
+    "uniProtkbId": "TERF2_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "TERF2"
+    ],
+    "ecNumbers": [],
+    "sequenceLength_aa": 542,
+    "sequenceMass_da": 59594,
+    "sequenceCrc64": "3A278AC6B594C43A",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "c2ae0eafea65f3fa0810fe56b68ecfc16c3c8a2322eb7f849fa0e7e3c0be699a"
+}

@@ -1,0 +1,17 @@
+{
+  "log_id": "pubmed_20334433_xml",
+  "source": "pubmed",
+  "query_id": "20334433",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20334433&retmode=xml",
+  "retrieved_utc": "2026-12-14T03:31:05Z",
+  "http_status": 200,
+  "response_bytes": 21698,
+  "response_sha256": "d17dd03019a7742afa04d7badf9d0c9977fea74ff936e31e3a3fbbaa72777b85",
+  "summary": {
+    "pmid": "20334433",
+    "doi": "10.1021/bi100042b",
+    "title": "The p12 subunit of human polymerase delta modulates the rate and fidelity of DNA synthesis.",
+    "abstractSnippet": "This study examines the role of the p12 subunit in the function of the human DNA polymerase delta (Pol delta) holoenzyme by comparing the kinetics of DNA synthesis and degradation catalyzed by the four-subunit complex, the three-subunit complex lacking p12, and site-directed mutants of each lacking proofreading exonuclease activity. Results show that p12 modulates the rate and fidelity of DNA synthesis by Pol delta. All four complexes synthesize DNA in a rapid burst phase and a slower, more linear phase. In the presence of p12, the burst rates of DNA synthesis are approximately 5 times faster, while the affinity of the enzyme for its DNA and dNTP substrates appears unchanged. The p12 subunit alters Pol delta fidelity by modulating the proofreading 3' to 5' exonuclease activity. In the absence of p12, Pol delta is more likely to proofread DNA synthesis because it cleaves single-stranded DNA twice as fast and transfers mismatched DNA from the polymerase to the exonuclease sites 9 times f"
+  },
+  "log_sha256": "7cbbdcfaf2b4c266f340104f205ae93beb084dae3973ffd00ea3414c0ff83e1e"
+}
