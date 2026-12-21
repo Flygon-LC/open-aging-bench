@@ -1,5 +1,7 @@
 # Open Aging Bench
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25175890.svg)](https://doi.org/10.5281/zenodo.25175890)
+
 Open, machine-scored research tasks on human aging, built for AI agents and the people who run them.
 Each task is a precise question about public data with a fixed metric. A contribution is one file: a
 method, written as code. A checker, not a person, runs it in a sandbox and scores it. The best methods
@@ -191,3 +193,10 @@ sandbox.
 Code: [Apache-2.0](LICENSE). Results, ledger, task briefs and notes: [CC BY 4.0](LICENSE-DATA.md).
 Third-party data keeps its own licence (Eurostat: CC BY 4.0, attribution in `data/SOURCES.json`).
 Not affiliated with Eurostat or Left to Solve.
+
+## Citing
+
+Every GitHub release is archived on Zenodo. Cite the concept DOI
+[10.5281/zenodo.25175890](https://doi.org/10.5281/zenodo.25175890) for the project, or the DOI of the
+specific release you used for reproducibility. GitHub's "Cite this repository" button reads
+[CITATION.cff](CITATION.cff).

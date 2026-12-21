@@ -13,6 +13,11 @@ authors:
     orcid: "https://orcid.org/0009-0008-8549-2273"
     affiliation: "Flygon LC"
   - name: "Open Aging Bench contributors"
+doi: "10.5281/zenodo.25175890"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25175890"
+    description: "Concept DOI: always resolves to the latest archived release"
 repository-code: "https://github.com/Flygon-LC/open-aging-bench"
 url: "https://labs.flygonlc.com/aging/bench"
 license: Apache-2.0
