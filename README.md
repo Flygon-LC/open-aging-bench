@@ -11,6 +11,14 @@ runs open math problems through a Lean checker. Biology has no proof kernel, so 
 **score on data the method never saw**. On prospective tasks, that data does not exist yet when the
 method is submitted.
 
+**Part of BioTwinBench.** This repository is the real-data track of
+[BioTwinBench](https://github.com/Flygon-LC/biotwinbench), Flygon LC's seven-layer benchmark for
+modelling human biology from molecules to the whole body. BioTwinBench's suites check AI models
+against stored answers, many of them computed by its simulators. The tasks here check methods
+against real measurements instead, at the epigenome (L1), organelle (L2) and cell-fate (L3) layers,
+and are listed in its registry as `oab_epigenome`, `oab_organelles` and `oab_cell_fate`. The
+population death-rate tasks are side measurements and sit outside those layers.
+
 > **Research, not medical advice.** Every task is about population data and statistical methods.
 > Nothing here says what any person should take, do or avoid.
 
