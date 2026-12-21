@@ -1,0 +1,27 @@
+{
+  "log_id": "uniprot_p28340",
+  "source": "uniprot",
+  "query_id": "P28340",
+  "url": "https://rest.uniprot.org/uniprotkb/P28340.json",
+  "retrieved_utc": "2026-12-14T03:28:29Z",
+  "http_status": 200,
+  "response_bytes": 99794,
+  "response_sha256": "3aa45edff57b975551b749d9837a0623334c28bed7251e84df59bbe4d596d268",
+  "summary": {
+    "primaryAccession": "P28340",
+    "uniProtkbId": "DPOD1_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "POLD1"
+    ],
+    "ecNumbers": [
+      "2.7.7.7"
+    ],
+    "sequenceLength_aa": 1107,
+    "sequenceMass_da": 123631,
+    "sequenceCrc64": "9D04D34AB4AEE810",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "80367717cb9cdd3503c16bc5e4f91f61d0360f85eab2f0c7d44d46da2f65703b"
+}

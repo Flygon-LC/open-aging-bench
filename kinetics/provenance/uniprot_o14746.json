@@ -1,0 +1,27 @@
+{
+  "log_id": "uniprot_o14746",
+  "source": "uniprot",
+  "query_id": "O14746",
+  "url": "https://rest.uniprot.org/uniprotkb/O14746.json",
+  "retrieved_utc": "2026-12-14T03:28:26Z",
+  "http_status": 200,
+  "response_bytes": 149665,
+  "response_sha256": "842fac0490c59e59d2d5523b47e8e4a8aa27ce51197ab2cb4f4b40eab005c280",
+  "summary": {
+    "primaryAccession": "O14746",
+    "uniProtkbId": "TERT_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "TERT"
+    ],
+    "ecNumbers": [
+      "2.7.7.49"
+    ],
+    "sequenceLength_aa": 1132,
+    "sequenceMass_da": 126997,
+    "sequenceCrc64": "94E35469C4CA33A0",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "974d87969b243e16dbe5a62404e6d34fcd0cb15e386260b54833c80d8110c151"
+}
