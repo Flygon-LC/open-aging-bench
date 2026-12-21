@@ -52,7 +52,7 @@ and four areas SENS does not cover, each question placed on a ladder from "measu
 generated from [`questions/questions.json`](questions/questions.json).
 
 <!-- questions:start (tools/build_questions.py) -->
-- **43 of 44 questions outstanding** (21 open, 22 partly answered, 1 answered), as of 2026-11-28.
+- **43 of 44 questions outstanding** (20 open, 23 partly answered, 1 answered), as of 2026-12-21.
   - Step 1, measure aging and its damage: 10 outstanding of 10
   - Step 2, repair each damage class in mice: 14 outstanding of 15
   - Step 3, robust mouse rejuvenation: 2 outstanding of 2
