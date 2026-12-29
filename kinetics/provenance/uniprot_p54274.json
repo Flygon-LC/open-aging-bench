@@ -1,0 +1,25 @@
+{
+  "log_id": "uniprot_p54274",
+  "source": "uniprot",
+  "query_id": "P54274",
+  "url": "https://rest.uniprot.org/uniprotkb/P54274.json",
+  "retrieved_utc": "2026-12-14T03:28:37Z",
+  "http_status": 200,
+  "response_bytes": 93655,
+  "response_sha256": "a0d4fb8c1cabd7b2df12b83aadbdfccf736a29279f182e18547bf01fc743888d",
+  "summary": {
+    "primaryAccession": "P54274",
+    "uniProtkbId": "TERF1_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "TERF1"
+    ],
+    "ecNumbers": [],
+    "sequenceLength_aa": 439,
+    "sequenceMass_da": 50246,
+    "sequenceCrc64": "AB548E7D3124A211",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "d7d74aa0dad8180644c968bb56cce9f032511cea3d40beab6c1f3c0897796d67"
+}

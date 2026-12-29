@@ -1,0 +1,25 @@
+{
+  "log_id": "uniprot_q96ap0",
+  "source": "uniprot",
+  "query_id": "Q96AP0",
+  "url": "https://rest.uniprot.org/uniprotkb/Q96AP0.json",
+  "retrieved_utc": "2026-12-14T03:28:51Z",
+  "http_status": 200,
+  "response_bytes": 64333,
+  "response_sha256": "9f054c22553deabd6fa4907e083d1fcce222008054ffa585f802bb7cfa7be6cb",
+  "summary": {
+    "primaryAccession": "Q96AP0",
+    "uniProtkbId": "ACD_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "ACD"
+    ],
+    "ecNumbers": [],
+    "sequenceLength_aa": 458,
+    "sequenceMass_da": 48967,
+    "sequenceCrc64": "6EA98FFC753E9A10",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "49d2a11212966e0f731a0e4236e5b21a8e2d50bf047d2c554c05abc5deadacdb"
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flygon Labs Kinetic Constants Registry",
+  "version": "1.0.0",
+  "type": "object",
+  "required": ["schema_version", "updated_utc", "policy_ref", "constants"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "updated_utc": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "policy_ref": {
+      "type": "string",
+      "const": "governance/INTEGRITY.md"
+    },
+    "constants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constant"
+      }
+    }
+  },
+  "$defs": {
+    "constant": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "domain",
+        "value",
+        "unit",
+        "uncertainty",
+        "organism",
+        "cell_type",
+        "assay_method",
+        "doi",
+        "source_ref",
+        "date_verified",
+        "provenance_log_id",
+        "evidence_class"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{2,80}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "telomere",
+            "telomerase",
+            "shelterin",
+            "dna_polymerase",
+            "dna_repair",
+            "sasp",
+            "gompertz",
+            "senescence",
+            "mitochondria",
+            "proteostasis",
+            "ecm"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uncertainty": {
+          "type": "object",
+          "required": ["type", "low", "high", "sd", "notes"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["ci95", "sd", "sem", "range", "exact", "bounds"]
+            },
+            "low": { "type": ["number", "null"] },
+            "high": { "type": ["number", "null"] },
+            "sd": { "type": ["number", "null"] },
+            "notes": { "type": "string" }
+          }
+        },
+        "organism": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Explicit single biological species; never mix species in one constant."
+        },
+        "cell_type": {
+          "type": "string",
+          "minLength": 2
+        },
+        "assay_method": {
+          "type": "string",
+          "minLength": 3
+        },
+        "doi": {
+          "type": "string",
+          "description": "Primary paper DOI (10.xxxx/...) or primary database URL (https://...)."
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Exact table, figure, field, or quote locator inside the opened primary source."
+        },
+        "date_verified": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "provenance_log_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{2,120}$"
+        },
+        "evidence_class": {
+          "type": "object",
+          "required": ["execution_track", "evidence_timing"],
+          "additionalProperties": false,
+          "properties": {
+            "execution_track": {
+              "type": "string",
+              "enum": ["track_a_offline", "track_b_hosted"]
+            },
+            "evidence_timing": {
+              "type": "string",
+              "enum": ["retrospective", "prospective"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

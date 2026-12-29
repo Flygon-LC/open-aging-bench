@@ -1,0 +1,25 @@
+{
+  "log_id": "uniprot_q9bsi4",
+  "source": "uniprot",
+  "query_id": "Q9BSI4",
+  "url": "https://rest.uniprot.org/uniprotkb/Q9BSI4.json",
+  "retrieved_utc": "2026-12-14T03:28:53Z",
+  "http_status": 200,
+  "response_bytes": 57784,
+  "response_sha256": "b1a0a345b4fea1cf564866e6e6e40947fb184808eab490486b5dbc48eff30361",
+  "summary": {
+    "primaryAccession": "Q9BSI4",
+    "uniProtkbId": "TINF2_HUMAN",
+    "organism": "Homo sapiens",
+    "taxonId": 9606,
+    "genes": [
+      "TINF2"
+    ],
+    "ecNumbers": [],
+    "sequenceLength_aa": 451,
+    "sequenceMass_da": 50023,
+    "sequenceCrc64": "E5A7FD11CE523979",
+    "samplePubMedIds": []
+  },
+  "log_sha256": "829adf36668b1d67d6bbf0d825d95aeb4ad73da442c3938e4c86bdd583317f0a"
+}
